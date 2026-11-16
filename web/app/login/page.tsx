@@ -58,26 +58,26 @@ export default function Login() {
       <LangToggle className="absolute right-5 top-5" />
       <div className="w-full max-w-[380px]">
         <div className="mb-8 flex items-center gap-2.5">
-          <span className="grid h-6 w-6 place-items-center rounded-md bg-ink font-display text-[14px] font-bold leading-none text-white">N</span>
-          <span className="font-display text-[15px] font-semibold tracking-tight">Nykaa Market Intelligence</span>
+          <span className="grid h-6 w-6 place-items-center rounded-md bg-ink font-display text-[15px] font-bold leading-none text-white">N</span>
+          <span className="font-display text-[16px] font-semibold tracking-tight">Nykaa Market Intelligence</span>
         </div>
-        <h1 className="font-display text-3xl font-semibold tracking-tight">{TITLE()[mode]}</h1>
+        <h1 className="font-serif text-[34px] font-medium tracking-[-0.015em]">{TITLE()[mode]}</h1>
         <p className="mt-2 text-sm text-ink-2">{tr("Brand and product intelligence for beauty on Nykaa India.", "Nykaa 인도 뷰티 시장의 브랜드·제품 인텔리전스")}</p>
         <form onSubmit={submit} className="mt-8 space-y-3">
           {mode !== "reset" && (
             <input type="email" required autoComplete="username" placeholder={tr("Email", "이메일")} value={email} onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-[15px] outline-none transition focus:border-accent-strong" />
+              className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-[16px] outline-none transition focus:border-accent-strong" />
           )}
           {mode !== "forgot" && (
             <input type="password" required minLength={8} autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder={mode === "reset" ? tr("New password (8+ characters)", "새 비밀번호 (8자 이상)") : tr("Password", "비밀번호")} value={pw} onChange={(e) => setPw(e.target.value)}
-              className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-[15px] outline-none transition focus:border-accent-strong" />
+              className="w-full rounded-xl border border-line bg-surface px-4 py-3 text-[16px] outline-none transition focus:border-accent-strong" />
           )}
-          <button disabled={busy} className="w-full rounded-xl bg-brand px-4 py-3 text-[15px] font-medium text-on-brand transition hover:opacity-90 disabled:opacity-50">
+          <button disabled={busy} className="w-full rounded-xl bg-brand px-4 py-3 text-[16px] font-medium text-on-brand transition hover:opacity-90 disabled:opacity-50">
             {busy ? "…" : ACTION()[mode]}
           </button>
         </form>
         {msg && <p className={`mt-4 text-sm ${msg.kind === "err" ? "text-bad" : "text-good"}`}>{msg.text}</p>}
-        {open && mode === "in" && <Link href="/" className="mt-5 block rounded-xl px-4 py-3 text-center text-[15px] font-medium text-accent-strong ring-1 ring-line transition hover:bg-sunken">{tr("Open the dashboard without an account →", "계정 없이 대시보드 열기 →")}</Link>}
+        {open && mode === "in" && <Link href="/" className="mt-5 block rounded-xl px-4 py-3 text-center text-[16px] font-medium text-accent-strong ring-1 ring-line transition hover:bg-sunken">{tr("Open the dashboard without an account →", "계정 없이 대시보드 열기 →")}</Link>}
         {mode !== "reset" && (
           <div className="mt-6 flex justify-between text-sm text-ink-2">
             <button onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="underline-offset-4 hover:underline">

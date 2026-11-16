@@ -28,7 +28,7 @@ export function useNewsFor(brand: string | null, window?: { from: string; to: st
 }
 
 export function ExternalTag() {
-  return <span className="mr-1.5 inline-flex shrink-0 items-center rounded-full bg-warn-soft px-1.5 py-px text-[10px] font-semibold uppercase tracking-[0.06em] text-warn ring-1 ring-warn/30">{tr("External", "외부")}</span>;
+  return <span className="mr-1.5 inline-flex shrink-0 items-center rounded-full bg-warn-soft px-1.5 py-px text-[11px] font-semibold uppercase tracking-[0.06em] text-warn ring-1 ring-warn/30">{tr("External", "외부")}</span>;
 }
 
 /** A short list of a brand's outside headlines about India; nothing when there are none. */
@@ -36,7 +36,7 @@ export default function ExternalNewsList({ brand, max = 3, compact = false, wind
   const items = useNewsFor(brand, window).slice(0, max);
   if (!items.length) return null;
   return (
-    <ul className={`${compact ? "mt-1 space-y-1" : "mt-2 space-y-1.5"} text-[12.5px]`}>
+    <ul className={`${compact ? "mt-1 space-y-1" : "mt-2 space-y-1.5"} text-[13.5px]`}>
       {items.map((n) => (
         <li key={n.url} className="flex items-start rounded-lg bg-warn-soft/40 px-2 py-1 ring-1 ring-warn/20">
           <ExternalTag />

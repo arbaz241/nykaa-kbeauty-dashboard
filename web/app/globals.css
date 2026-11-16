@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
-/* Nykaa Market Intelligence design system (redesign v2).
- * Editorial consulting-grade look: clean white, deep forest green, ONE blue accent (owner: white, not warm paper, 12 Oct). Fonts stay Inter + Inter Tight.
+/* Nykaa Market Intelligence design system (redesign v2; revamp 16 Nov 2026).
+ * Editorial look: clean white, deep forest green, ONE blue accent (owner: white, not warm paper, 12 Oct), and a green-tea
+ * tint for chapter marks and the hero (owner 16 Nov: "a bit of life", "easier to go through"). Headlines are set in a
+ * serif (Fraunces), everything else in Figtree; the whole type scale is one pixel larger than v2.
  * Utilities read these as bg-surface, text-ink-2, border-line, bg-brand, bg-accent ...
  * Components never use raw hex for UI chrome; data series may (lib/brands.ts SLOT_COLORS). */
 @theme {
@@ -27,6 +29,9 @@
   --color-accent: #a9c8ff;
   --color-accent-soft: #e4eeff;
   --color-accent-strong: #2456c9;
+  /* green tea: chapter numbers, the hero wash, highlights. Fill only, never text on white */
+  --color-tea: #cfe7b4;
+  --color-tea-soft: #f1f7e8;
   /* meaning */
   --color-good: #1b7f4b;
   --color-good-soft: #e1f2e8;
@@ -36,19 +41,25 @@
   --color-warn-soft: #f8ecd2;
 
   /* Korean letters fall through to Pretendard (public/fonts/pretendard, loaded in pieces by unicode range), drawn to sit with Inter */
-  --font-sans: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-display-face), var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-body), "Pretendard Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* figures and small titles: the body face, so numbers stay plain and line up */
+  --font-display: var(--font-body), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  /* page titles and each section's finding sentence */
+  --font-serif: var(--font-headline), "Pretendard Variable", Georgia, "Times New Roman", serif;
 
   --radius-card: 16px;
   --radius-inner: 12px;
-  --shadow-card: 0 1px 2px rgba(20, 32, 26, 0.04);
+  --shadow-card: 0 1px 2px rgba(20, 32, 26, 0.05), 0 10px 24px -18px rgba(20, 32, 26, 0.18);
   --shadow-lift: 0 14px 34px -14px rgba(20, 32, 26, 0.22), 0 2px 6px rgba(20, 32, 26, 0.05);
   --shadow-pop: 0 18px 44px -12px rgba(20, 32, 26, 0.24), 0 2px 8px rgba(20, 32, 26, 0.06);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html { background: var(--color-page); color: var(--color-ink); -webkit-font-smoothing: antialiased; scroll-padding-top: 128px; }
-body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
+body { font-family: var(--font-sans); }
+.font-serif { font-optical-sizing: auto; }
+/* Hangul headlines fall through to Pretendard, which needs more weight than the serif to read as a headline */
+:lang(ko) .font-serif { font-weight: 650; letter-spacing: -0.01em; }
 h1 { text-wrap: balance; }
 h2, h3, p { text-wrap: pretty; }
 .tabular { font-variant-numeric: tabular-nums; }
@@ -63,11 +74,27 @@ h2, h3, p { text-wrap: pretty; }
   outline: 2px solid var(--color-accent-strong); outline-offset: 2px; border-radius: 8px;
 }
 
-/* Page grid: content sits in the centre column (max 1272px, 24px gutters); a hero band (.bleed) spans all three. */
-.page-grid { display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 1272px) minmax(24px, 1fr); }
+/* Page grid: content sits in the centre column (max 1344px, 24px gutters); a hero band (.bleed) spans all three. */
+.page-grid { display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 1344px) minmax(24px, 1fr); }
 .page-grid > * { grid-column: 2; min-width: 0; }
 .page-grid > .bleed { grid-column: 1 / -1; }
 .page-grid > :first-child:not(.bleed) { margin-top: 32px; }
+
+/* Hero wash: green tea fading to white, with the contour lines of a terraced tea field on the right. */
+.hero-wash { background: linear-gradient(100deg, var(--color-tea-soft) 0%, #f8fbf5 46%, #ffffff 100%); position: relative; overflow: hidden; }
+.hero-wash > .contours { position: absolute; right: -40px; top: 0; height: 100%; width: min(620px, 55%); color: var(--color-brand); opacity: 0.09; pointer-events: none; }
+.hero-wash > :not(.contours) { position: relative; }
+
+/* Chapter number in front of a section's kicker: SectionNav writes the same number the contents strip shows. */
+.chapter-no:not([data-n]) { display: none; }
+.chapter-no::before { content: attr(data-n); }
+
+/* Reading progress under the top bar: how far down the page the reader is (browsers without scroll timelines show nothing). */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .progress { display: block; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%; background: var(--color-good); transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll(root); }
+}
 
 /* Motion: fast, transform + opacity only, off for reduced-motion users. */
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -76,10 +103,34 @@ h2, h3, p { text-wrap: pretty; }
 .lift { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 .lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
 .press:active { transform: scale(0.97); }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(27, 127, 75, 0.45); } 70%, 100% { box-shadow: 0 0 0 6px rgba(27, 127, 75, 0); } }
+.live-dot { animation: live 2.4s ease-out infinite; }
 .skeleton { background: linear-gradient(90deg, var(--color-sunken) 25%, #f6f4ef 50%, var(--color-sunken) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .rise, .skeleton { animation: none; }
+  .progress { display: none; }
+  .rise, .skeleton, .live-dot { animation: none; }
   .lift, .press { transition: none; }
   .lift:hover { transform: none; }
   html { scroll-behavior: auto; }
+}
+
+/* The first chapter sits right under the contents strip: no rule above it, less air. */
+[data-section-nav] + section { margin-top: 28px; border-top: 0; padding-top: 12px; }
+
+/* The green conclusion band carries the hero's contour lines, in tea, on its right. */
+.verdict { position: relative; overflow: hidden; }
+.verdict > .contours { position: absolute; right: -60px; top: 0; height: 100%; width: min(560px, 48%); color: var(--color-tea); opacity: 0.13; pointer-events: none; }
+.verdict > :not(.contours) { position: relative; }
+
+/* Stat tiles: a short tea rule above the label. */
+.stat { position: relative; }
+.stat::before { content: ""; position: absolute; left: 20px; top: 0; height: 3px; width: 28px; border-radius: 0 0 3px 3px; background: var(--color-tea); }
+
+/* Tables: a tinted header row, and a quiet highlight on the row under the pointer (utilities on a row still win). */
+thead th { background: #f6f9f3; }
+thead tr:first-child th:first-child { border-top-left-radius: 15px; }
+thead tr:first-child th:last-child { border-top-right-radius: 15px; }
+@layer base {
+  tbody tr { transition: background-color 120ms; }
+  tbody tr:hover { background: #fafcf8; }
 }

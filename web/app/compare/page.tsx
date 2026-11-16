@@ -49,10 +49,10 @@ const NAV = (): NavItem[] => [
 ];
 // owner 20 Oct 2026: brands and products should read as two clearly separate halves
 const PartHead = ({ id, n, title, sub, kind }: { id: string; n: number; title: string; sub: React.ReactNode; kind: "brands" | "products" }) => (
-  <div id={id} className={`mt-12 scroll-mt-32 rounded-2xl px-5 py-4 ${kind === "brands" ? "bg-brand text-on-brand" : "bg-ink text-page"}`}>
-    <div className="text-[12px] font-semibold uppercase tracking-[0.14em] opacity-80">{tr(`Part ${n} of 2 · ${kind === "brands" ? "brands" : "products"}`, `2부 중 ${n}부 · ${kind === "brands" ? "브랜드" : "제품"}`)}</div>
-    <h2 className="mt-1 font-display text-[26px] font-semibold tracking-tight">{title}</h2>
-    <p className="mt-1 max-w-[760px] text-[13.5px] leading-relaxed opacity-85">{sub}</p>
+  <div id={id} className={`mt-12 scroll-mt-32 rounded-[24px] px-7 py-6 ${kind === "brands" ? "bg-brand text-on-brand" : "bg-ink text-page"}`}>
+    <div className="text-[13px] font-semibold uppercase tracking-[0.14em] opacity-80">{tr(`Part ${n} of 2 · ${kind === "brands" ? "brands" : "products"}`, `2부 중 ${n}부 · ${kind === "brands" ? "브랜드" : "제품"}`)}</div>
+    <h2 className="mt-1.5 font-serif text-[30px] font-medium leading-tight tracking-[-0.015em]">{title}</h2>
+    <p className="mt-1 max-w-[760px] text-[14.5px] leading-relaxed opacity-85">{sub}</p>
   </div>
 );
 
@@ -197,7 +197,7 @@ function CompetitivePage() {
     <Shell active="Competitive Analysis" asOf={asOf ? dayMonthYear(asOf) : undefined}>
       <PageHead eyebrow={tr("Competitive analysis", "경쟁 분석")} title={tr("Competitive analysis", "경쟁 분석")} sub={tr(<>Part 1 compares Innisfree with the main rival brands, across every category. Part 2 picks one category and one Innisfree hero product and puts it against the rival products. Click anything with › for the detail.</>, <>1부: Innisfree vs 주요 경쟁 브랜드, 전체 카테고리. 2부: 카테고리와 Innisfree 히어로 제품을 골라 경쟁 제품과 비교. › 표시를 누르면 상세 표시.</>)} />
       <ScopeLine uses={["top100", "followed"]} measure={tr("Part 1, brands: places in the top 100s, written reviews and growth, and a like-for-like price basket. Part 2, products in one category: rank, price per ml or g, written reviews, and what each product page claims.", "1부 브랜드: 상위 100위 제품 수, 리뷰·성장률, 동일 조건 가격 바스켓. 2부 한 카테고리 제품: 순위, ml·g당 가격, 리뷰, 상품 페이지 주장.")} />
-      {err && <div className="mt-6 rounded-xl bg-[#fbecea] px-4 py-3 text-[13px] text-bad">{tr("Could not load data", "데이터 불러오기 실패")}: {String(err.message ?? err)}</div>}
+      {err && <div className="mt-6 rounded-xl bg-[#fbecea] px-4 py-3 text-[14px] text-bad">{tr("Could not load data", "데이터 불러오기 실패")}: {String(err.message ?? err)}</div>}
       {loading && !err ? <Loading what={tr("the comparison", "비교 데이터")} /> : !err && (
         <>
           <SectionNav items={NAV()} />
@@ -210,35 +210,35 @@ function CompetitivePage() {
           <PriceBasket facts={bfacts} anchor={anchor} />
 
           <PartHead id="part-products" n={2} kind="products" title={tr(`Product to product · ${CATEGORY_LABEL[cat]}`, `제품 대 제품 · ${CATEGORY_LABEL[cat]}`)} sub={tr(<>{hero ? <>{shortTitle(hero.anchor_name, "Innisfree")} against its rival products</> : plain && plainName ? <>{shortTitle(plainName, "Innisfree")} against each main brand&rsquo;s best-ranked product</> : <>Each brand&rsquo;s best-ranked product in {CATEGORY_LABEL[cat]}</>}: the verdict, then price, what buyers say, shelf and demand side by side, then the message. Drop a rival or add any product with the bar below.</>, <>{hero ? <>{shortTitle(hero.anchor_name, "Innisfree")} vs 경쟁 제품</> : <>{CATEGORY_LABEL[cat]} 브랜드별 최고 순위 제품</>}: 결론, 가격·구매자 반응·랭킹·수요 비교표, 그다음 메시지 순. 아래 막대에서 경쟁 제품을 빼거나 원하는 제품 추가 가능.</>)} />
-          {hero && productIds.some((p) => !tiers.inSet(p.brand)) && <p className="mt-4 rounded-xl bg-accent-soft px-4 py-2.5 text-[13px] text-ink-2">{tr(<>{[...new Set(productIds.filter((p) => !tiers.inSet(p.brand)).map((p) => p.brand))].join(", ")} {productIds.filter((p) => !tiers.inSet(p.brand)).length === 1 ? "is" : "are"} compared here because the comparison was made before your main brands were chosen; it is not one of them.</>,
+          {hero && productIds.some((p) => !tiers.inSet(p.brand)) && <p className="mt-4 rounded-xl bg-accent-soft px-4 py-2.5 text-[14px] text-ink-2">{tr(<>{[...new Set(productIds.filter((p) => !tiers.inSet(p.brand)).map((p) => p.brand))].join(", ")} {productIds.filter((p) => !tiers.inSet(p.brand)).length === 1 ? "is" : "are"} compared here because the comparison was made before your main brands were chosen; it is not one of them.</>,
             <>이 히어로의 경쟁 제품은 주요 브랜드 설정 전 AI 비교용으로 선정. {[...new Set(productIds.filter((p) => !tiers.inSet(p.brand)).map((p) => p.brand))].join(", ")}: 주요 브랜드 외, 분석 결과는 그대로 유지.</>)}</p>}
           <Card className="mt-5 px-4 py-3.5 ring-2 ring-brand/30">
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Category", "카테고리")}</div>
+            <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Category", "카테고리")}</div>
             <div className="flex flex-wrap gap-1.5">
               {ORDER.filter((c) => HERO_ORDER.includes(c) || sells(c)).map((c) => {
                 const n = (uspC.data ?? []).filter((g) => shelfCat(g.category) === c).length;
                 return (
                   <button key={c} onClick={() => { setCat(c); setHeroPick(null); }}
-                    className={`rounded-full px-3 py-1.5 text-[13px] transition ${cat === c ? "bg-brand font-medium text-on-brand" : "bg-surface text-ink-2 ring-1 ring-line hover:text-ink"}`}>
-                    {CATEGORY_LABEL[c]}{n > 0 && <span className={`ml-1.5 text-[11px] ${cat === c ? "text-on-brand-muted" : "text-muted"}`}>{tr(`${n} hero${n > 1 ? "es" : ""}`, `히어로 ${n}`)}</span>}
+                    className={`rounded-full px-3 py-1.5 text-[14px] transition ${cat === c ? "bg-brand font-medium text-on-brand" : "bg-surface text-ink-2 ring-1 ring-line hover:text-ink"}`}>
+                    {CATEGORY_LABEL[c]}{n > 0 && <span className={`ml-1.5 text-[12px] ${cat === c ? "text-on-brand-muted" : "text-muted"}`}>{tr(`${n} hero${n > 1 ? "es" : ""}`, `히어로 ${n}`)}</span>}
                   </button>
                 );
               })}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
-              <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Innisfree hero", "Innisfree 히어로")}</span>
+              <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Innisfree hero", "Innisfree 히어로")}</span>
               {plain && plainName && (
                 <button onClick={() => setHeroPick(plain)}
-                  className={`rounded-full px-3 py-1 text-[12.5px] ring-1 transition ${!hero ? "bg-brand text-on-brand ring-brand" : "bg-surface text-ink-2 ring-line hover:text-ink"}`}>
+                  className={`rounded-full px-3 py-1 text-[13.5px] ring-1 transition ${!hero ? "bg-brand text-on-brand ring-brand" : "bg-surface text-ink-2 ring-line hover:text-ink"}`}>
                   {shortTitle(plainName, "Innisfree")} <span className="opacity-75">{tr("· current", "· 현재")}</span>
                 </button>
               )}
               {heroes.length ? heroes.map((g) => (
                 <button key={g.anchor_product_id} onClick={() => setHeroPick(g.anchor_product_id)}
-                  className={`rounded-full px-3 py-1 text-[12.5px] ring-1 transition ${g === hero ? "bg-brand text-on-brand ring-brand" : "bg-surface text-ink-2 ring-line hover:text-ink"}`}>
+                  className={`rounded-full px-3 py-1 text-[13.5px] ring-1 transition ${g === hero ? "bg-brand text-on-brand ring-brand" : "bg-surface text-ink-2 ring-line hover:text-ink"}`}>
                   {shortTitle(g.anchor_name, "Innisfree")}{g === analysedCurrent && <span className="opacity-75">{tr(" · current", " · 현재")}</span>}
                 </button>
-              )) : <span className="text-[12.5px] text-muted">{tr(<>No Innisfree hero analysed in {CATEGORY_LABEL[cat]}: each brand&rsquo;s best-ranked product is compared instead, without the USP sections.</>, <>{CATEGORY_LABEL[cat]}에는 분석된 Innisfree 히어로가 없어, 브랜드별 최고 순위 제품을 소구점 섹션 없이 비교.</>)}</span>}
+              )) : <span className="text-[13.5px] text-muted">{tr(<>No Innisfree hero analysed in {CATEGORY_LABEL[cat]}: each brand&rsquo;s best-ranked product is compared instead, without the USP sections.</>, <>{CATEGORY_LABEL[cat]}에는 분석된 Innisfree 히어로가 없어, 브랜드별 최고 순위 제품을 소구점 섹션 없이 비교.</>)}</span>}
             </div>
           </Card>
 

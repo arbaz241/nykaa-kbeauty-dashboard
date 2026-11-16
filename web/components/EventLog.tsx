@@ -32,13 +32,13 @@ export default function EventLog() {
     <section id="events" className="mt-12 scroll-mt-32">
       <div className="mb-4 flex flex-wrap items-baseline gap-3">
         <h2 className="font-display text-[17px] font-semibold tracking-tight">{tr("What was happening", "시장에서 있었던 일")}</h2>
-        <p className="text-[13px] text-muted">
+        <p className="text-[14px] text-muted">
           {tr("Sales, launches and campaigns you log here get marked on every chart, so a jump has a reason beside it.", "여기 기록한 세일·출시·캠페인은 모든 차트에 표시 → 급등락 옆에서 이유를 함께 확인.")}
         </p>
         {isAdmin && (
           <button
             onClick={() => setOpen((v) => !v)}
-            className="ml-auto rounded-lg bg-brand px-3 py-1.5 text-[13px] font-medium text-on-brand transition hover:opacity-90"
+            className="ml-auto rounded-lg bg-brand px-3 py-1.5 text-[14px] font-medium text-on-brand transition hover:opacity-90"
           >
             {open ? tr("Cancel", "취소") : tr("Log an event", "이벤트 기록")}
           </button>
@@ -49,11 +49,11 @@ export default function EventLog() {
 
       <Card>
         {isLoading ? (
-          <p className="px-5 py-6 text-[13px] text-muted">{tr("Loading events…", "이벤트 불러오는 중…")}</p>
+          <p className="px-5 py-6 text-[14px] text-muted">{tr("Loading events…", "이벤트 불러오는 중…")}</p>
         ) : !events?.length ? (
           <div className="px-5 py-8 text-center">
-            <p className="text-[14px] font-medium">{tr("Nothing logged yet", "아직 기록된 이벤트 없음")}</p>
-            <p className="mx-auto mt-1 max-w-[52ch] text-[13px] text-muted">
+            <p className="text-[15px] font-medium">{tr("Nothing logged yet", "아직 기록된 이벤트 없음")}</p>
+            <p className="mx-auto mt-1 max-w-[52ch] text-[14px] text-muted">
               {isAdmin
                 ? tr("Add the next Nykaa sale, an Innisfree campaign, or a rival's launch. The data can show you a spike; only you can say what caused it.", "다음 Nykaa 세일, Innisfree 캠페인, 경쟁사 출시 등을 추가. 데이터는 급등을 보여줄 뿐, 원인은 직접 기록해야 알 수 있음.")
                 : tr("The dashboard owner hasn't logged any market events yet.", "대시보드 관리자가 아직 기록한 시장 이벤트 없음.")}
@@ -77,15 +77,15 @@ function EventRow({ e, admin, onChange }: { e: MarketEvent; admin: boolean; onCh
   return (
     <li className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
       <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: KIND_COLOR[e.kind] ?? KIND_COLOR.other }} />
-      <span className="w-[150px] shrink-0 text-[12.5px] tabular-nums text-muted">
+      <span className="w-[150px] shrink-0 text-[13.5px] tabular-nums text-muted">
         {when}{until ? ` – ${until}` : ""}
       </span>
-      <span className="text-[13.5px] font-medium">{tx(e.label)}</span>
-      {e.brand && <span className="text-[12.5px] text-ink-2">{e.brand}</span>}
-      {e.status === "estimated" && <span className="rounded bg-[#fbeee4] px-1.5 py-px text-[10.5px] font-semibold uppercase text-[#a8521c]">{tr("estimated", "추정")}</span>}
-      {e.source === "homepage" && <span className="rounded bg-sunken px-1.5 py-px text-[10.5px] font-semibold uppercase text-muted">{tr("from Nykaa's homepage", "Nykaa 홈페이지")}</span>}
-      {admin && e.status === "estimated" && <button onClick={confirm} className="text-[12px] font-medium text-accent-strong underline underline-offset-2">{tr("Confirm dates", "날짜 확인")}</button>}
-      {e.note && <span className="w-full pl-[166px] text-[12.5px] text-muted">{tx(e.note)}</span>}
+      <span className="text-[14.5px] font-medium">{tx(e.label)}</span>
+      {e.brand && <span className="text-[13.5px] text-ink-2">{e.brand}</span>}
+      {e.status === "estimated" && <span className="rounded bg-[#fbeee4] px-1.5 py-px text-[11.5px] font-semibold uppercase text-[#a8521c]">{tr("estimated", "추정")}</span>}
+      {e.source === "homepage" && <span className="rounded bg-sunken px-1.5 py-px text-[11.5px] font-semibold uppercase text-muted">{tr("from Nykaa's homepage", "Nykaa 홈페이지")}</span>}
+      {admin && e.status === "estimated" && <button onClick={confirm} className="text-[13px] font-medium text-accent-strong underline underline-offset-2">{tr("Confirm dates", "날짜 확인")}</button>}
+      {e.note && <span className="w-full pl-[166px] text-[13.5px] text-muted">{tx(e.note)}</span>}
     </li>
   );
 }
@@ -121,49 +121,49 @@ function EventForm({ onDone }: { onDone: () => void }) {
     else onDone();
   }
 
-  const field = "w-full rounded-lg border border-line bg-surface px-3 py-2 text-[13.5px] text-ink placeholder:text-muted";
+  const field = "w-full rounded-lg border border-line bg-surface px-3 py-2 text-[14.5px] text-ink placeholder:text-muted";
   return (
     <Card className="mb-3">
       <div className="grid gap-3 px-5 py-4 sm:grid-cols-2">
         <label className="grid gap-1">
-          <span className="text-[12px] text-muted">{tr("What happened", "내용")}</span>
+          <span className="text-[13px] text-muted">{tr("What happened", "내용")}</span>
           <input id="ev-label" className={field} placeholder={tr("Nykaa Pink Friday sale", "Nykaa Pink Friday 세일")} value={form.label}
             onChange={(e) => setForm({ ...form, label: e.target.value })} />
         </label>
         <label className="grid gap-1">
-          <span className="text-[12px] text-muted">{tr("Kind", "유형")} — {hint}</span>
+          <span className="text-[13px] text-muted">{tr("Kind", "유형")} — {hint}</span>
           <select id="ev-kind" className={field} value={form.kind} onChange={(e) => setForm({ ...form, kind: e.target.value })}>
             {KINDS().map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
           </select>
         </label>
         <label className="grid gap-1">
-          <span className="text-[12px] text-muted">{tr("Started", "시작일")}</span>
+          <span className="text-[13px] text-muted">{tr("Started", "시작일")}</span>
           <input id="ev-from" type="date" className={field} value={form.happened_on}
             onChange={(e) => setForm({ ...form, happened_on: e.target.value })} />
         </label>
         <label className="grid gap-1">
-          <span className="text-[12px] text-muted">{tr("Ended (leave blank for a single day)", "종료일 (하루짜리면 비워 두기)")}</span>
+          <span className="text-[13px] text-muted">{tr("Ended (leave blank for a single day)", "종료일 (하루짜리면 비워 두기)")}</span>
           <input id="ev-to" type="date" className={field} value={form.ends_on}
             onChange={(e) => setForm({ ...form, ends_on: e.target.value })} />
         </label>
         <label className="grid gap-1">
-          <span className="text-[12px] text-muted">{tr("Brand it concerns (optional)", "관련 브랜드 (선택)")}</span>
+          <span className="text-[13px] text-muted">{tr("Brand it concerns (optional)", "관련 브랜드 (선택)")}</span>
           <input id="ev-brand" className={field} placeholder="Innisfree" value={form.brand}
             onChange={(e) => setForm({ ...form, brand: e.target.value })} />
         </label>
         <label className="grid gap-1">
-          <span className="text-[12px] text-muted">{tr("Note (optional)", "메모 (선택)")}</span>
+          <span className="text-[13px] text-muted">{tr("Note (optional)", "메모 (선택)")}</span>
           <input id="ev-note" className={field} placeholder={tr("40% off sitewide, app only", "전 품목 40% 할인, 앱 전용")} value={form.note}
             onChange={(e) => setForm({ ...form, note: e.target.value })} />
         </label>
       </div>
       <div className="flex items-center gap-3 border-t border-line px-5 py-3">
         <button onClick={save} disabled={!valid || busy}
-          className="rounded-lg bg-brand px-4 py-2 text-[13.5px] font-medium text-on-brand transition hover:opacity-90 disabled:opacity-40">
+          className="rounded-lg bg-brand px-4 py-2 text-[14.5px] font-medium text-on-brand transition hover:opacity-90 disabled:opacity-40">
           {busy ? tr("Saving…", "저장 중…") : tr("Save event", "이벤트 저장")}
         </button>
-        {error && <span className="text-[12.5px] text-bad">{error}</span>}
-        {!valid && !error && <span className="text-[12.5px] text-muted">{tr("Give it a name and a date.", "이름과 날짜 입력 필요.")}</span>}
+        {error && <span className="text-[13.5px] text-bad">{error}</span>}
+        {!valid && !error && <span className="text-[13.5px] text-muted">{tr("Give it a name and a date.", "이름과 날짜 입력 필요.")}</span>}
       </div>
     </Card>
   );

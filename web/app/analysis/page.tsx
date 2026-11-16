@@ -108,7 +108,7 @@ function Analysis() {
       {f.soWhat && <p className="mt-2 font-medium">{f.soWhat}</p>}
       <DetailHead>{tr("The numbers", "수치")}</DetailHead>
       <Points items={f.evidence.map((e) => <><span className="text-muted">{e.label}:</span> <b className="font-medium tabular">{e.value}</b></>)} />
-      {f.product && <button onClick={() => open(f.product!)} className="mt-4 rounded-lg px-3 py-1.5 text-[13px] text-ink-2 ring-1 ring-line hover:bg-surface">{tr("Open the product ›", "제품 보기 ›")}</button>}
+      {f.product && <button onClick={() => open(f.product!)} className="mt-4 rounded-lg px-3 py-1.5 text-[14px] text-ink-2 ring-1 ring-line hover:bg-surface">{tr("Open the product ›", "제품 보기 ›")}</button>}
     </>),
   });
   const gapDetail = (category: string, b: GapCell): DetailContent => ({
@@ -154,8 +154,8 @@ function Analysis() {
               <Opens detail={findingDetail(f)} className="w-full">
                 <span className="flex items-start gap-3">
                   <span className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${TONE_DOT[f.tone]}`} />
-                  <span className="min-w-0"><span className="block text-[14px] font-medium leading-snug">{f.headline}</span>{f.soWhat && <span className="mt-0.5 block truncate text-[12.5px] text-ink-2">{f.soWhat}</span>}</span>
-                  <span className="ml-auto shrink-0 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">{TONE_WORD[f.tone]} ›</span>
+                  <span className="min-w-0"><span className="block text-[15px] font-medium leading-snug">{f.headline}</span>{f.soWhat && <span className="mt-0.5 block truncate text-[13.5px] text-ink-2">{f.soWhat}</span>}</span>
+                  <span className="ml-auto shrink-0 text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">{TONE_WORD[f.tone]} ›</span>
                 </span>
               </Opens>
             </Card>
@@ -163,11 +163,11 @@ function Analysis() {
         </div>
         {others.length > 0 && (
           <div className="mt-3">
-            <button onClick={() => setShowAll(!showAll)} className="text-[12.5px] font-medium text-accent-strong hover:underline">{showAll ? tr("Hide the other moves", "나머지 숨기기") : tr(`Show ${others.length} more`, `${others.length}건 더 보기`)}</button>
+            <button onClick={() => setShowAll(!showAll)} className="text-[13.5px] font-medium text-accent-strong hover:underline">{showAll ? tr("Hide the other moves", "나머지 숨기기") : tr(`Show ${others.length} more`, `${others.length}건 더 보기`)}</button>
             {showAll && (
               <ul className="mt-2 space-y-1.5 rounded-[16px] bg-sunken/40 px-5 py-3">
                 {others.map((f) => (
-                  <li key={f.id} className="flex items-start gap-2 text-[13px] leading-snug">
+                  <li key={f.id} className="flex items-start gap-2 text-[14px] leading-snug">
                     <span className={`mt-[6px] h-2 w-2 shrink-0 rounded-full ${TONE_DOT[f.tone]}`} />
                     <Opens detail={findingDetail(f)}>{f.headline}</Opens>
                   </li>
@@ -194,12 +194,12 @@ function Analysis() {
               return (
                 <Card key={h.product_id} className="px-5 py-4">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-display text-[13px] font-semibold tabular text-muted">{i + 1}</span>
-                    <button onClick={() => open({ product_id: h.product_id, name: h.name, brand: h.brand, price: h.price })} className="text-left text-[14px] font-medium leading-snug hover:underline">{shortName(h.name, anchor)} ›</button>
+                    <span className="font-display text-[14px] font-semibold tabular text-muted">{i + 1}</span>
+                    <button onClick={() => open({ product_id: h.product_id, name: h.name, brand: h.brand, price: h.price })} className="text-left text-[15px] font-medium leading-snug hover:underline">{shortName(h.name, anchor)} ›</button>
                   </div>
                   <Basis className="mt-1">{cat(h.category)}{(() => { const rk = m.shelf.find((r) => r.product_id === h.product_id && r.subcategory === h.category)?.rank ?? h.rank; return rk ? tr(` · shelf #${rk}`, ` · 랭킹 ${rk}위`) : ""; })()}{h.rating ? ` · ★ ${h.rating.toFixed(1)}` : ""}{h.ratingCount ? tr(` · ${compact(h.ratingCount)} ratings`, ` · 평가 ${compact(h.ratingCount)}건`) : ""}</Basis>
                   {shown.length > 1 ? (<>
-                    <div className="mb-1 mt-3 text-[11.5px] font-medium text-ink-2">{tr(<>Reviews in {win.recent}{pos ? ` · #${pos} of ${peers.length}` : ""}</>, <>{win.recent} 리뷰 수{pos ? ` · ${peers.length}개 중 ${pos}위` : ""}</>)}</div>
+                    <div className="mb-1 mt-3 text-[12.5px] font-medium text-ink-2">{tr(<>Reviews in {win.recent}{pos ? ` · #${pos} of ${peers.length}` : ""}</>, <>{win.recent} 리뷰 수{pos ? ` · ${peers.length}개 중 ${pos}위` : ""}</>)}</div>
                     <ProductBars rows={shown} anchor={anchor} highlight={h.product_id} />
                   </>) : <p className="mt-3"><Missing>{tr("No review history to compare in this category", "이 카테고리엔 비교할 리뷰 이력 없음")}</Missing></p>}
                 </Card>
@@ -213,8 +213,8 @@ function Analysis() {
         note={tr(<><Def k="rangeGap">How a gap is defined</Def>: each brand&rsquo;s full Nykaa range by category and MRP band; Korean rivals only. Red = a gap; click a cell for the products.</>, <><Def k="rangeGap">공백의 정의</Def>: 브랜드별 Nykaa 전체 라인업을 카테고리·정가 구간으로. K-뷰티 경쟁사만. 빨간 칸 = 공백, 칸을 누르면 제품 표시.</>)}>
         {gaps.length > 0 && (
           <Card className="overflow-x-auto">
-            <table className="w-full min-w-[680px] text-[13px]">
-              <thead><tr className="border-b border-line text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-muted"><th className="px-5 py-2.5">{tr("Category", "카테고리")}</th>{BANDS.map(([l]) => <th key={l} className="px-3 py-2.5">{bandLabel(l)}</th>)}</tr></thead>
+            <table className="w-full min-w-[680px] text-[14px]">
+              <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.08em] text-muted"><th className="px-5 py-2.5">{tr("Category", "카테고리")}</th>{BANDS.map(([l]) => <th key={l} className="px-3 py-2.5">{bandLabel(l)}</th>)}</tr></thead>
               <tbody>{gaps.map((g) => (
                 <tr key={g.category} className="border-b border-line last:border-0">
                   <td className="px-5 py-2.5 font-medium">{cat(g.category)}</td>
@@ -222,9 +222,9 @@ function Analysis() {
                     <td key={b.label} className="px-2 py-1.5">
                       <button onClick={() => detail(gapDetail(g.category, b))} disabled={!b.anchor.length && !b.rivals.length}
                         className={`w-full rounded-lg px-2.5 py-1.5 text-left tabular enabled:hover:ring-1 enabled:hover:ring-line-2 ${b.gap ? "bg-bad-soft text-bad" : ""}`}>
-                        {!b.anchor.length && !b.rivals.length ? <span className="text-[12px] text-faint">{tr("nobody", "없음")}</span> : <>
+                        {!b.anchor.length && !b.rivals.length ? <span className="text-[13px] text-faint">{tr("nobody", "없음")}</span> : <>
                           <b className="font-semibold">{b.anchor.length}</b> <span className={b.gap ? "" : "text-muted"}>{anchor}</span>
-                          <span className={`block text-[11.5px] ${b.gap ? "" : "text-muted"}`}>{b.rivals.length ? tr(`${b.rivals.length} Korean rival ›`.replace("rival ›", b.rivals.length === 1 ? "rival ›" : "rivals ›"), `K-뷰티 경쟁사 ${b.rivals.length}개 ›`) : tr("no Korean rival", "K-뷰티 경쟁사 없음")}</span>
+                          <span className={`block text-[12.5px] ${b.gap ? "" : "text-muted"}`}>{b.rivals.length ? tr(`${b.rivals.length} Korean rival ›`.replace("rival ›", b.rivals.length === 1 ? "rival ›" : "rivals ›"), `K-뷰티 경쟁사 ${b.rivals.length}개 ›`) : tr("no Korean rival", "K-뷰티 경쟁사 없음")}</span>
                         </>}
                       </button>
                     </td>
@@ -258,7 +258,7 @@ function ProductBars({ rows, anchor, highlight }: { rows: DemandRow[]; anchor: s
       {rows.map((r) => {
         const hl = highlight ? r.product_id === highlight : same(r.brand, anchor);
         return (
-          <button key={r.product_id} onClick={() => open({ product_id: r.product_id, name: r.name, brand: r.brand, url: r.url })} className="grid w-full grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_44px] items-center gap-2 rounded-md px-1 py-0.5 text-left text-[12px] hover:bg-sunken/60">
+          <button key={r.product_id} onClick={() => open({ product_id: r.product_id, name: r.name, brand: r.brand, url: r.url })} className="grid w-full grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_44px] items-center gap-2 rounded-md px-1 py-0.5 text-left text-[13px] hover:bg-sunken/60">
             <span className={`truncate ${hl ? "font-semibold" : ""}`} title={r.name}><span className="text-muted">{r.brand}</span> {shortName(r.name, r.brand).split(/,| - | with /)[0]}</span>
             <span className="h-2 rounded-full bg-sunken"><span className={`block h-2 rounded-full ${hl ? "bg-accent-strong" : "bg-brand/60"}`} style={{ width: `${(r.recent / max) * 100}%` }} /></span>
             <span className="text-right tabular">{compact(r.recent)}</span>
@@ -275,9 +275,9 @@ function CatalogList({ rows }: { rows: CatalogRow[] }) {
     <div className="space-y-0.5">
       {rows.map((r) => (
         <button key={r.product_id} onClick={() => open({ product_id: r.product_id, name: r.name, brand: r.brand, url: r.url, price: r.price, mrp: r.mrp, rating: r.rating, rating_count: r.rating_count })}
-          className="grid w-full grid-cols-[1fr_auto] gap-3 rounded-lg px-2 py-1.5 text-left text-[12.5px] hover:bg-surface">
-          <span className="min-w-0"><span className="text-[11px] font-semibold uppercase tracking-[0.05em] text-ink-2">{r.brand}</span> <span className="block truncate">{shortName(r.name, r.brand)}</span></span>
-          <span className="text-right tabular">{inr(r.mrp ?? r.price)}<span className="block text-[11px] text-muted">{r.rating_count ? tr(`${compact(r.rating_count)} ratings`, `평가 ${compact(r.rating_count)}건`) : tr("no ratings", "평가 없음")}</span></span>
+          className="grid w-full grid-cols-[1fr_auto] gap-3 rounded-lg px-2 py-1.5 text-left text-[13.5px] hover:bg-surface">
+          <span className="min-w-0"><span className="text-[12px] font-semibold uppercase tracking-[0.05em] text-ink-2">{r.brand}</span> <span className="block truncate">{shortName(r.name, r.brand)}</span></span>
+          <span className="text-right tabular">{inr(r.mrp ?? r.price)}<span className="block text-[12px] text-muted">{r.rating_count ? tr(`${compact(r.rating_count)} ratings`, `평가 ${compact(r.rating_count)}건`) : tr("no ratings", "평가 없음")}</span></span>
         </button>
       ))}
     </div>

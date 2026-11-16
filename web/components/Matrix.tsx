@@ -19,7 +19,7 @@ export default function Matrix({ rows, split, onPick, anchor }: { rows: Category
   const R = (t: number) => 7 + Math.sqrt(t / maxT) * 20;
   const ticks = [0.01, 0.1, 1].filter((t) => t > x0 && t < x1);
   const quad = (q: keyof typeof QUADRANT, x: number, y: number, anchorEnd = false) => (
-    <text x={x} y={y} textAnchor={anchorEnd ? "end" : "start"} className="fill-[#8a8880] text-[11px] font-semibold uppercase tracking-[0.08em]">{QUADRANT[q].label}</text>
+    <text x={x} y={y} textAnchor={anchorEnd ? "end" : "start"} className="fill-[#8a8880] text-[12px] font-semibold uppercase tracking-[0.08em]">{QUADRANT[q].label}</text>
   );
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Growth-share matrix">
@@ -29,15 +29,15 @@ export default function Matrix({ rows, split, onPick, anchor }: { rows: Category
       <line x1={PAD.l} x2={W - PAD.r} y1={Y(split)} y2={Y(split)} stroke="#c9c7bf" strokeDasharray="4 4" />
       {quad("question", PAD.l + 8, PAD.t + 14)}{quad("star", W - PAD.r - 8, PAD.t + 14, true)}
       {quad("dog", PAD.l + 8, H - PAD.b - 8)}{quad("cash_cow", W - PAD.r - 8, H - PAD.b - 8, true)}
-      {ticks.map((t) => <text key={t} x={X(t)} y={H - PAD.b + 16} textAnchor="middle" className="fill-[#8a8880] text-[11px]">{t === 1 ? "1× (level)" : `${t}×`}</text>)}
-      <text x={(PAD.l + W - PAD.r) / 2} y={H - 8} textAnchor="middle" className="fill-[#5c5b56] text-[11.5px]">{anchor}&apos;s share of recent reviews ÷ the category leader&apos;s (log scale) →</text>
-      <text x={14} y={(PAD.t + H - PAD.b) / 2} textAnchor="middle" transform={`rotate(-90 14 ${(PAD.t + H - PAD.b) / 2})`} className="fill-[#5c5b56] text-[11.5px]">Category growth, reviews 3 mo vs prior 3 →</text>
-      <text x={PAD.l - 6} y={Y(split) - 4} textAnchor="end" className="fill-[#8a8880] text-[10.5px]">{`${split >= 0 ? "+" : ""}${Math.round(split * 100)}%`}</text>
+      {ticks.map((t) => <text key={t} x={X(t)} y={H - PAD.b + 16} textAnchor="middle" className="fill-[#8a8880] text-[12px]">{t === 1 ? "1× (level)" : `${t}×`}</text>)}
+      <text x={(PAD.l + W - PAD.r) / 2} y={H - 8} textAnchor="middle" className="fill-[#5c5b56] text-[12.5px]">{anchor}&apos;s share of recent reviews ÷ the category leader&apos;s (log scale) →</text>
+      <text x={14} y={(PAD.t + H - PAD.b) / 2} textAnchor="middle" transform={`rotate(-90 14 ${(PAD.t + H - PAD.b) / 2})`} className="fill-[#5c5b56] text-[12.5px]">Category growth, reviews 3 mo vs prior 3 →</text>
+      <text x={PAD.l - 6} y={Y(split) - 4} textAnchor="end" className="fill-[#8a8880] text-[11.5px]">{`${split >= 0 ? "+" : ""}${Math.round(split * 100)}%`}</text>
       {placed.sort((a, b) => b.total - a.total).map((r) => (
         <g key={r.category} onClick={() => onPick(r)} className="cursor-pointer">
           <title>{`${CATEGORY_LABEL[r.category] ?? r.category}: ${r.relShare.toFixed(2)}× ${r.leader.brand}, category ${r.growth >= 0 ? "+" : ""}${Math.round(r.growth * 100)}%, ${compact(r.total)} reviews`}</title>
           <circle cx={X(r.relShare)} cy={Y(r.growth)} r={R(r.total)} fill="#0e3b2e" fillOpacity={0.12} stroke="#0e3b2e" strokeWidth={1.2} />
-          <text x={X(r.relShare)} y={Y(r.growth) - R(r.total) - 4} textAnchor="middle" className="fill-ink text-[11.5px] font-medium">{CATEGORY_LABEL[r.category] ?? r.category}</text>
+          <text x={X(r.relShare)} y={Y(r.growth) - R(r.total) - 4} textAnchor="middle" className="fill-ink text-[12.5px] font-medium">{CATEGORY_LABEL[r.category] ?? r.category}</text>
         </g>
       ))}
     </svg>

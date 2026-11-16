@@ -26,7 +26,7 @@ function themesDetail(p: ProductFacts, kind: "praise" | "complaint"): DetailCont
       {xs.length ? xs.map((x) => (
         <div key={x.key} className="mt-4">
           <div className="flex items-baseline justify-between gap-2"><b className="font-medium">{x.label}</b><span className="tabular text-ink-2">{tr(`${x.n} reviews`, `리뷰 ${x.n}건`)} · {pc(x.share)}{x.mild ? tr(` · ${x.mild} mild`, ` · 가벼운 불만 ${x.mild}`) : ""}</span></div>
-          {x.quotes.length > 0 && <Points className="mt-1 text-[12px] text-ink-2" items={x.quotes.map((q) => <i key={q}>&ldquo;{q}&rdquo;</i>)} />}
+          {x.quotes.length > 0 && <Points className="mt-1 text-[13px] text-ink-2" items={x.quotes.map((q) => <i key={q}>&ldquo;{q}&rdquo;</i>)} />}
         </div>
       )) : <p className="mt-3">{kind === "praise" ? tr("No praise theme found in these reviews.", "이 리뷰들에서 칭찬 주제 없음.") : tr("No complaint theme found in these reviews.", "이 리뷰들에서 불만 주제 없음.")}</p>}
     </>),
@@ -40,11 +40,11 @@ function aiReadDetail(p: ProductFacts): DetailContent {
     body: (<>
       <p className="text-muted">{tr(`AI read of ${r.reviews_considered} reviews (most-liked and most-recent), checking each claim the listing makes.`, `리뷰 ${r.reviews_considered}건(공감 많은 순·최신 순)을 AI가 읽고 상품 페이지 주장을 하나씩 확인. 인용문은 리뷰 원문.`)}</p>
       <DetailHead>{tr("Each claim, checked", "주장별 확인 결과")}</DetailHead>
-      <Points items={r.benefit_verdicts.map((b) => { const v = VERDICT[b.verdict]; return <><b className="font-medium">{tx(b.benefit)}</b> <span className={`text-[12px] ${v.tone}`}>{v.label}</span>{b.quotes[0] && <span className="block text-[12px] italic text-muted">&ldquo;{b.quotes[0]}&rdquo;</span>}</>; })} />
+      <Points items={r.benefit_verdicts.map((b) => { const v = VERDICT[b.verdict]; return <><b className="font-medium">{tx(b.benefit)}</b> <span className={`text-[13px] ${v.tone}`}>{v.label}</span>{b.quotes[0] && <span className="block text-[13px] italic text-muted">&ldquo;{b.quotes[0]}&rdquo;</span>}</>; })} />
       <DetailHead>{tr("Valued but not advertised", "광고하지 않았지만 구매자가 중시하는 점")}</DetailHead>
-      {r.valued_but_not_advertised.length ? <Points tone="good" items={r.valued_but_not_advertised.map((x) => <>{tx(x.theme)} <span className="text-[12px] text-muted">({tx(x.how_often)})</span>{x.quotes[0] && <span className="block text-[12px] italic text-muted">&ldquo;{x.quotes[0]}&rdquo;</span>}</>)} /> : <Missing>{tr("Nothing beyond what the listing says", "상품 페이지 내용 외에는 없음")}</Missing>}
+      {r.valued_but_not_advertised.length ? <Points tone="good" items={r.valued_but_not_advertised.map((x) => <>{tx(x.theme)} <span className="text-[13px] text-muted">({tx(x.how_often)})</span>{x.quotes[0] && <span className="block text-[13px] italic text-muted">&ldquo;{x.quotes[0]}&rdquo;</span>}</>)} /> : <Missing>{tr("Nothing beyond what the listing says", "상품 페이지 내용 외에는 없음")}</Missing>}
       <DetailHead>{tr("Recurring complaints", "반복되는 불만")}</DetailHead>
-      {r.recurring_complaints.length ? <Points tone="bad" items={r.recurring_complaints.map((x) => <>{tx(x.theme)} <span className="text-[12px] text-muted">({tx(x.how_often)})</span>{x.quotes[0] && <span className="block text-[12px] italic text-muted">&ldquo;{x.quotes[0]}&rdquo;</span>}</>)} /> : <Missing>{tr("No recurring complaint", "반복되는 불만 없음")}</Missing>}
+      {r.recurring_complaints.length ? <Points tone="bad" items={r.recurring_complaints.map((x) => <>{tx(x.theme)} <span className="text-[13px] text-muted">({tx(x.how_often)})</span>{x.quotes[0] && <span className="block text-[13px] italic text-muted">&ldquo;{x.quotes[0]}&rdquo;</span>}</>)} /> : <Missing>{tr("No recurring complaint", "반복되는 불만 없음")}</Missing>}
     </>),
   };
 }
@@ -57,7 +57,7 @@ function StarSplit({ split }: { split: Record<string, number> }) {
       <div className="flex h-2 overflow-hidden rounded-full">
         {["5", "4", "3", "2", "1"].map((k) => <span key={k} style={{ width: `${((split[k] ?? 0) / tot) * 100}%`, background: Number(k) >= 4 ? (k === "5" ? "#0e3b2e" : "#5c5b56") : k === "3" ? "#b9b7ae" : "#c0352b" }} />)}
       </div>
-      <div className="mt-0.5 text-[11px] text-muted tabular">{Math.round((((split["5"] ?? 0) + (split["4"] ?? 0)) / tot) * 100)}% 4–5★ · {Math.round(low * 100)}% 1–2★</div>
+      <div className="mt-0.5 text-[12px] text-muted tabular">{Math.round((((split["5"] ?? 0) + (split["4"] ?? 0)) / tot) * 100)}% 4–5★ · {Math.round(low * 100)}% 1–2★</div>
     </div>
   );
 }
@@ -74,7 +74,7 @@ export function buyersPart({ products, loading }: { products: ProductFacts[]; lo
     { key: "split", after: "rating", label: tr("Star split", "별점 분포"), help: tr("Share of all star ratings", "전체 별점 중 비중"), has: (p) => !!p.split, missing: () => tr("Not shown on Nykaa", "Nykaa에 표시 없음"), render: (p) => <StarSplit split={p.split!} /> },
     { key: "praise", after: "rating", label: tr("Praised for", "칭찬받는 점"), help: tr("Themes counted in the review text (our count, same method for every product); click for numbers and quotes", "리뷰 본문에서 집계한 주제 (모든 제품에 같은 방법). 누르면 수치·인용문 표시"),
       has: (p) => !!p.themes?.n, missing: () => (loading ? tr("Loading…", "불러오는 중…") : tr("No reviews collected", "수집된 리뷰 없음")),
-      render: (p) => p.themes!.praise.length ? <Opens detail={themesDetail(p, "praise")}><span className="flex flex-wrap gap-1">{themeChips(p.themes!.praise, "good")}</span>{few(p) && <span className="block text-[11px] text-muted">{few(p)}</span>}</Opens>
+      render: (p) => p.themes!.praise.length ? <Opens detail={themesDetail(p, "praise")}><span className="flex flex-wrap gap-1">{themeChips(p.themes!.praise, "good")}</span>{few(p) && <span className="block text-[12px] text-muted">{few(p)}</span>}</Opens>
         : <Missing>{tr(`No praise theme in ${p.themes!.n} reviews`, `리뷰 ${p.themes!.n}건에 칭찬 주제 없음`)}</Missing> },
     { key: "complaints", after: "rating", label: tr("Complaints", "불만"), help: tr("Complaint themes: all from 1–3★ reviews, plus mild ones raised inside 4–5★ reviews (lighter); click for the method and quotes", "불만 주제: 1–3★ 리뷰 전체 + 4–5★ 리뷰 속 가벼운 불만(흐리게 표시). 누르면 방법·인용문 표시"),
       has: (p) => !!p.themes?.n, missing: () => (loading ? tr("Loading…", "불러오는 중…") : tr("No reviews collected", "수집된 리뷰 없음")),
@@ -89,16 +89,16 @@ export function buyersPart({ products, loading }: { products: ProductFacts[]; lo
             <DetailHead>{tr("Positive", "긍정")}</DetailHead><div className="flex flex-wrap gap-1">{p.phrases.filter((x) => x.sentiment === "Positive").map((x) => <Chip key={x.text} tone="good">{tx(x.text)}</Chip>)}</div>
             <DetailHead>{tr("Negative", "부정")}</DetailHead><div className="flex flex-wrap gap-1">{p.phrases.filter((x) => x.sentiment !== "Positive").map((x) => <Chip key={x.text} tone="bad">{tx(x.text)}</Chip>)}</div>
             {!!p.themes?.tagged && <><DetailHead>{tr(`Reviewer tags (${p.themes.tagged} tagged reviews)`, `리뷰어 태그 (태그 단 리뷰 ${p.themes.tagged}건)`)}</DetailHead><Points items={p.themes.tags.map((t) => `${tx(t.label)}: ${pc(t.share)}${t.negative ? tr(` (${t.negative} negative)`, ` (부정 ${t.negative})`) : ""}`)} /></>}
-          </> }}><span className="text-[11.5px] text-ink-2">{tr(`${p.phrases.length} Nykaa phrases`, `Nykaa 문구 ${p.phrases.length}개`)}</span></Opens>}
+          </> }}><span className="text-[12.5px] text-ink-2">{tr(`${p.phrases.length} Nykaa phrases`, `Nykaa 문구 ${p.phrases.length}개`)}</span></Opens>}
         </div>) },
     { key: "echo", after: "rating", label: tr("Buyers repeat it", "구매자 공감"), help: tr("Share of the product's claims that its reviewers say back: 60%+ strong, 30–59% moderate, under 30% weak", "리뷰어가 따라 말하는 소구점 비율: 60% 이상 강함, 30–59% 보통, 30% 미만 약함"), has: (p) => !!p.usp, missing: (p) => (p.role === "rival" ? tr("Not in an analysed group", "분석 그룹에 없음") : tr("Not analysed", "분석 안 됨")),
       render: (p) => <Level level={p.echo.level} reasons={p.echo.reasons} none={p.echo.none} title={tr("Buyers repeat its claims", "구매자의 소구점 공감")} kicker={`${p.brand} · ${shortTitle(p.name, p.brand)}`} /> },
     { key: "ai", after: "rating", label: tr("Paid review analysis", "AI 리뷰 분석"), help: tr("The AI read of each claim against the reviews, with what buyers value unprompted and recurring complaints", "주장별로 리뷰와 대조한 AI 분석. 구매자가 스스로 꼽는 장점과 반복 불만 포함"),
       has: (p) => !!p.usp, missing: (p) => (p.role === "rival" ? tr("Not in an analysed group", "분석 그룹에 없음") : tr("Not analysed", "분석 안 됨")),
       render: (p) => { const r = p.usp!.analysis.review_check; return (
-        <Opens detail={aiReadDetail(p)}><span className="block text-[12px] leading-snug">
+        <Opens detail={aiReadDetail(p)}><span className="block text-[13px] leading-snug">
           <span className="text-good">{tr(`${r.valued_but_not_advertised.length} valued unprompted`, `숨은 장점 ${r.valued_but_not_advertised.length}`)}</span> · <span className="text-bad">{tr(`${r.recurring_complaints.length} complaint${r.recurring_complaints.length === 1 ? "" : "s"}`, `불만 ${r.recurring_complaints.length}`)}</span>
-          <span className="block text-[11px] text-muted">{tr(`${r.reviews_considered} reviews read`, `리뷰 ${r.reviews_considered}건 분석`)}</span></span></Opens>); } },
+          <span className="block text-[12px] text-muted">{tr(`${r.reviews_considered} reviews read`, `리뷰 ${r.reviews_considered}건 분석`)}</span></span></Opens>); } },
   ];
   const praise = a?.themes?.praise[0]; const comp = a?.themes?.complaints[0];
   const title = a && praise

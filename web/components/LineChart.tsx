@@ -46,7 +46,7 @@ export default function LineChart({ labels, series, height = 260, format = (v: n
             <text x={L - 10} y={y(t) + 4} textAnchor="end" fontSize={11} fill="#8a8880" className="tabular">{invert ? `#${Math.round(t)}` : format(t)}</text>
           </g>
         ))}
-        {labels.map((l, i) => (i % step === 0 || i === n - 1) && <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="#8a8880">{l}</text>)}
+        {labels.map((l, i) => ((i % step === 0 && n - 1 - i >= step * 0.6) || i === n - 1) && <text key={i} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="#8a8880">{l}</text>)}
         {yLabel && <text x={4} y={11} fontSize={10.5} fill="#8a8880">{yLabel}</text>}
         {markers.map((m, k) => {
           const x1 = x(Math.max(0, Math.min(m.from, n - 1)));
@@ -68,6 +68,8 @@ export default function LineChart({ labels, series, height = 260, format = (v: n
           return <g key={s.name}>{segs.map((d, k) => <path key={k} d={d} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />)}
             {hover !== null && s.values[hover] !== null && <circle cx={x(hover)} cy={y(s.values[hover]!)} r={4} fill={s.color} stroke="#fff" strokeWidth={2} />}
             {n === 1 && s.values[0] !== null && <circle cx={x(0)} cy={y(s.values[0]!)} r={4} fill={s.color} />}
+            {/* a day on its own (no value the day before or after) has no line to carry it: a dot */}
+            {n > 1 && pts.map((p, i) => (p && !pts[i - 1] && !pts[i + 1] ? <circle key={i} cx={p[0]} cy={p[1]} r={2.5} fill={s.color} /> : null))}
           </g>;
         })}
         {ends.map((e) => (
@@ -78,11 +80,11 @@ export default function LineChart({ labels, series, height = 260, format = (v: n
         ))}
       </svg>
       {hover !== null && (
-        <div className="pointer-events-none absolute top-2 z-10 min-w-[170px] rounded-xl bg-surface px-3 py-2.5 text-[12px] shadow-pop ring-1 ring-line"
+        <div className="pointer-events-none absolute top-2 z-10 min-w-[170px] rounded-xl bg-surface px-3 py-2.5 text-[13px] shadow-pop ring-1 ring-line"
           style={{ left: `calc(${(x(hover) / W) * 100}% + ${x(hover) / W > 0.6 ? "-190px" : "12px"})` }}>
           <div className="mb-1.5 font-semibold">{labels[hover]}</div>
           {markers.filter((m) => hover >= m.from && hover <= (m.to ?? m.from)).map((m) => (
-            <div key={m.label} className="mb-1.5 flex items-center gap-1.5 text-[11.5px] text-ink-2">
+            <div key={m.label} className="mb-1.5 flex items-center gap-1.5 text-[12.5px] text-ink-2">
               <span className="h-2 w-2 rounded-full" style={{ background: m.color }} />{m.label}
             </div>
           ))}

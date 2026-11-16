@@ -21,7 +21,7 @@ function OriginBar({ counts }: { counts: OriginCount }) {
       <div className="flex h-1.5 overflow-hidden rounded-full bg-sunken">
         {ORDER.filter((o) => counts[o]).map((o) => <span key={o} style={{ width: `${(counts[o] / tot) * 100}%`, background: ORIGIN_COLOR[o].fill }} />)}
       </div>
-      <div className="mt-1.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-ink-2">
+      <div className="mt-1.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[12px] text-ink-2">
         {ORDER.filter((o) => counts[o]).map((o) => <span key={o} className="flex items-center gap-1"><span className="h-1.5 w-1.5 rounded-full" style={{ background: ORIGIN_COLOR[o].fill }} />{ORIGIN_LABEL[o]} <b className="tabular text-ink">{n(counts[o])}</b></span>)}
       </div>
     </div>
@@ -49,19 +49,19 @@ export function ScopePanel() {
   if (!s) return <div className="h-[260px] animate-pulse rounded-[18px] bg-sunken" />;
   return (
     <div className="rounded-[20px] bg-sunken/60 p-3 md:p-4">
-      <div className="px-2 pb-3 text-[13px] text-ink-2">{tr(<>Everything below is inside the same <b className="text-ink">{s.lists} Nykaa categories</b>. Step 2 is taken from step 1. Step 3 is a deeper read of chosen products, not a smaller slice of step 2.</>, <>아래 숫자는 모두 같은 <b className="text-ink">Nykaa 카테고리 {s.lists}개</b> 안. 2단계는 1단계에서 추린 것, 3단계는 고른 제품을 깊이 읽는 것(2단계의 일부가 아님).</>)}</div>
+      <div className="px-2 pb-3 text-[14px] text-ink-2">{tr(<>Everything below is inside the same <b className="text-ink">{s.lists} Nykaa categories</b>. Step 2 is taken from step 1. Step 3 is a deeper read of chosen products, not a smaller slice of step 2.</>, <>아래 숫자는 모두 같은 <b className="text-ink">Nykaa 카테고리 {s.lists}개</b> 안. 2단계는 1단계에서 추린 것, 3단계는 고른 제품을 깊이 읽는 것(2단계의 일부가 아님).</>)}</div>
       <div className="grid gap-3 lg:grid-cols-3">
         {depths(s).map((d, i) => (
           <div key={d.key} className="relative flex flex-col rounded-[16px] bg-surface px-5 py-4 shadow-card ring-1 ring-line">
-            {i === 1 && <span aria-hidden className="absolute -left-[13px] top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-surface text-[13px] text-muted ring-1 ring-line lg:grid">›</span>}
-            <div className="flex items-center gap-2 text-[13px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-[11px] text-on-brand">{i + 1}</span>{d.title}</div>
+            {i === 1 && <span aria-hidden className="absolute -left-[13px] top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-surface text-[14px] text-muted ring-1 ring-line lg:grid">›</span>}
+            <div className="flex items-center gap-2 text-[14px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-[12px] text-on-brand">{i + 1}</span>{d.title}</div>
             <div className="mt-3 grid grid-cols-2 gap-3">
-              <div><div className="font-display text-[34px] font-semibold leading-none tracking-tight tabular">{n(d.brands)}</div><div className="mt-1 text-[12px] font-semibold text-ink-2">{tr("brands", "브랜드")}</div></div>
-              <div><div className="font-display text-[34px] font-semibold leading-none tracking-tight tabular text-ink-2">{n(d.products)}</div><div className="mt-1 text-[12px] font-semibold text-ink-2">{tr("products", "제품")}{d.productsNote ? <span className="font-normal text-muted"> ({d.productsNote})</span> : null}</div></div>
+              <div><div className="font-display text-[34px] font-semibold leading-none tracking-tight tabular">{n(d.brands)}</div><div className="mt-1 text-[13px] font-semibold text-ink-2">{tr("brands", "브랜드")}</div></div>
+              <div><div className="font-display text-[34px] font-semibold leading-none tracking-tight tabular text-ink-2">{n(d.products)}</div><div className="mt-1 text-[13px] font-semibold text-ink-2">{tr("products", "제품")}{d.productsNote ? <span className="font-normal text-muted"> ({d.productsNote})</span> : null}</div></div>
             </div>
             <OriginBar counts={d.origin} />
-            <p className="mt-3 text-[12.5px] leading-snug text-ink-2">{d.what}</p>
-            <div className="mt-auto pt-3 text-[12px]"><span className="text-muted">{tr("Used for: ", "용도: ")}</span><b>{d.use}</b></div>
+            <p className="mt-3 text-[13.5px] leading-snug text-ink-2">{d.what}</p>
+            <div className="mt-auto pt-3 text-[13px]"><span className="text-muted">{tr("Used for: ", "용도: ")}</span><b>{d.use}</b></div>
           </div>
         ))}
       </div>
@@ -73,15 +73,15 @@ export function ScopePanel() {
 export function ScopeLine({ uses, measure }: { uses: ScopeKey[]; measure: React.ReactNode }) {
   const s = useScope();
   return (
-    <div className="mt-5 rounded-[16px] bg-sunken/70 px-4 py-3 text-[12.5px] leading-snug">
+    <div className="mt-5 rounded-[16px] bg-sunken/70 px-4 py-3 text-[13.5px] leading-snug">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
-        <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{s ? tr(`What we track · ${s.lists} categories`, `추적 범위 · 카테고리 ${s.lists}개`) : tr("What we track", "추적 범위")}</span>
+        <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{s ? tr(`What we track · ${s.lists} categories`, `추적 범위 · 카테고리 ${s.lists}개`) : tr("What we track", "추적 범위")}</span>
         {s ? depths(s).map((d, i) => (
           <span key={d.key} title={d.what} className={`rounded-full px-2.5 py-0.5 ${uses.includes(d.key) ? "bg-brand text-on-brand" : "text-ink-2 ring-1 ring-line"}`}>
             {i + 1}. {d.title}: <b className="tabular">{n(d.brands)}</b> {tr("brands", "브랜드")} · <b className="tabular">{n(d.products)}</b> {tr("products", "제품")}
           </span>
         )) : <span className="text-muted">…</span>}
-        <Link href="/overview/#scope" className="ml-1 text-[12px] text-accent-strong underline decoration-line-2 underline-offset-2">{tr("How we count", "집계 기준")}</Link>
+        <Link href="/overview/#scope" className="ml-1 text-[13px] text-accent-strong underline decoration-line-2 underline-offset-2">{tr("How we count", "집계 기준")}</Link>
       </div>
       <div className="mt-2 text-ink-2"><b className="text-ink">{tr("This tab measures: ", "이 탭의 지표: ")}</b>{measure}</div>
     </div>

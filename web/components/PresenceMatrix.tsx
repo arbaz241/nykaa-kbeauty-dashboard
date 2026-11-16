@@ -19,7 +19,7 @@ export default function PresenceMatrix({ shelf, catalog, brands, colors, anchor,
   const range = (c: string, b: string) => (catalog ?? []).filter((r) => r.brand === b && r.subcategories.includes(c));
   return (
     <div className="overflow-x-auto rounded-2xl bg-surface shadow-card ring-1 ring-line">
-      <div className="flex flex-wrap gap-x-5 gap-y-1 border-b border-line px-5 py-2.5 text-[11.5px] text-muted">
+      <div className="flex flex-wrap gap-x-5 gap-y-1 border-b border-line px-5 py-2.5 text-[12.5px] text-muted">
         {tr(<>
         <span><b className="text-ink">3</b> best #12 = listings in the category&apos;s top 100 today</span>
         <span><span className="text-[#8a6100]">Sells 8, none in top 100</span> = in its range, not ranking</span>
@@ -40,8 +40,8 @@ export default function PresenceMatrix({ shelf, catalog, brands, colors, anchor,
           return (
             <button key={c} onClick={() => onPick(c)} className="grid w-full items-stretch border-b border-line text-left last:border-0 hover:bg-page/60" style={{ gridTemplateColumns: cols }}>
               <div className="px-5 py-3">
-                <div className="flex items-center justify-between text-[13.5px] font-medium">{CATEGORY_LABEL[c]}<span className="text-[11.5px] font-normal text-muted">{tr("compare →", "비교 →")}</span></div>
-                {gap && <span className="mt-1 inline-block rounded bg-[#fdeee6] px-1.5 text-[10.5px] font-semibold uppercase tracking-[0.05em] text-[#b4501f]">{tr(`${anchor} gap`, `${anchor} 공백`)}</span>}
+                <div className="flex items-center justify-between text-[14.5px] font-medium">{CATEGORY_LABEL[c]}<span className="text-[12.5px] font-normal text-muted">{tr("compare →", "비교 →")}</span></div>
+                {gap && <span className="mt-1 inline-block rounded bg-[#fdeee6] px-1.5 text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#b4501f]">{tr(`${anchor} gap`, `${anchor} 공백`)}</span>}
               </div>
               {brands.map((b) => {
                 const g = shelf.filter((r) => r.subcategory === c && r.brand === b);
@@ -50,19 +50,19 @@ export default function PresenceMatrix({ shelf, catalog, brands, colors, anchor,
                   const best = Math.min(...g.map((r) => r.rank)); const prices = g.map((r) => r.price ?? 0).sort((x, y) => x - y);
                   return (
                     <div key={b} className="px-5 py-2.5">
-                      <div className="flex items-baseline gap-2 text-[13.5px] tabular"><b>{g.length}</b><span className="text-[12px] text-muted">{tr("best", "최고")} #{best} · {inr(prices[Math.floor(prices.length / 2)])}</span></div>
+                      <div className="flex items-baseline gap-2 text-[14.5px] tabular"><b>{g.length}</b><span className="text-[13px] text-muted">{tr("best", "최고")} #{best} · {inr(prices[Math.floor(prices.length / 2)])}</span></div>
                       <div className="mt-1.5 h-1 rounded-full bg-sunken"><div className="h-1 rounded-full" style={{ width: `${(g.length / maxN) * 100}%`, background: colors[b] }} /></div>
-                      {rg.length > g.length && <div className="mt-1 text-[11px] text-muted">{tr(`of ${rg.length} it sells here`, `판매 제품 ${rg.length}개 중`)}</div>}
+                      {rg.length > g.length && <div className="mt-1 text-[12px] text-muted">{tr(`of ${rg.length} it sells here`, `판매 제품 ${rg.length}개 중`)}</div>}
                     </div>
                   );
                 }
-                if (!withCatalog.has(b)) return <div key={b} className="px-5 py-3 text-[11.5px] italic text-muted">{tr("Crawl pending", "수집 대기")}</div>;
-                if (!rg.length) return <div key={b} className="px-5 py-3 text-[11.5px] italic text-muted">{tr("Not sold", "미판매")}</div>;
+                if (!withCatalog.has(b)) return <div key={b} className="px-5 py-3 text-[12.5px] italic text-muted">{tr("Crawl pending", "수집 대기")}</div>;
+                if (!rg.length) return <div key={b} className="px-5 py-3 text-[12.5px] italic text-muted">{tr("Not sold", "미판매")}</div>;
                 const top = [...rg].sort((x, y) => (y.rating_count ?? 0) - (x.rating_count ?? 0))[0];
                 return (
                   <div key={b} className="px-5 py-2.5">
-                    <div className="text-[12.5px] text-[#8a6100]">{tr(`Sells ${rg.length}, none in top 100`, `${rg.length}개 판매, 상위 100위 없음`)}</div>
-                    <div className="mt-0.5 text-[11px] text-muted">{tr(`top seller ${compact(top.rating_count)} ratings`, `최다 판매 제품 평가 ${compact(top.rating_count)}건`)} · {inr(top.price)}</div>
+                    <div className="text-[13.5px] text-[#8a6100]">{tr(`Sells ${rg.length}, none in top 100`, `${rg.length}개 판매, 상위 100위 없음`)}</div>
+                    <div className="mt-0.5 text-[12px] text-muted">{tr(`top seller ${compact(top.rating_count)} ratings`, `최다 판매 제품 평가 ${compact(top.rating_count)}건`)} · {inr(top.price)}</div>
                   </div>
                 );
               })}

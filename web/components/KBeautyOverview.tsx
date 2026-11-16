@@ -6,6 +6,7 @@ import { ActionSection } from "./Report";
 import { Def } from "./Tiered";
 import { BrandQuick, DetailsButton, ProductQuick } from "./Quick";
 import { TrackedLink } from "./TrackedProducts";
+import { Thumb } from "./RankHistory";
 import { norm } from "@/lib/brands";
 import { CATEGORIES, CATEGORY_LABEL, CATEGORY_URL, pct, shortName, signed } from "@/lib/format";
 import { catsOn, placesOn, type FlowRow } from "@/lib/market";
@@ -130,6 +131,8 @@ export function KRanking({ k, anchor }: { k: KBeauty; anchor: string }) {
   const [skin, setSkin] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
   const [more, setMore] = useState(false);
+  const { shelf } = useMarket();
+  const img = useMemo(() => new Map(shelf.map((r) => [r.product_id, r.image_url])), [shelf]);
   const v = (b: KBrand) => (skin ? b.skinValue : b.value);
   const tot = skin ? k.kSkin : k.kValue;
   const ranked = [...k.brands].filter((b) => v(b) > 0).sort((a, b) => v(b) - v(a));
@@ -140,7 +143,7 @@ export function KRanking({ k, anchor }: { k: KBeauty; anchor: string }) {
   const maxOf = Math.max(1e-9, ...ranked.map((b) => v(b) / (tot || 1)));
   const top5 = ranked.slice(0, 5).reduce((a, b) => a + v(b), 0) / (tot || 1);
   const toggle = (
-    <div className="flex rounded-full bg-sunken p-0.5 text-[12.5px] ring-1 ring-line">
+    <div className="flex rounded-full bg-sunken p-0.5 text-[13.5px] ring-1 ring-line">
       {([[false, tr("All categories", "전체 카테고리")], [true, tr("Skincare only", "스킨케어만")]] as const).map(([val, l]) => (
         <button key={String(val)} onClick={() => setSkin(val)} className={`rounded-full px-3.5 py-1 ${skin === val ? "bg-brand text-on-brand" : "text-ink-2"}`}>{l}</button>
       ))}
@@ -152,13 +155,13 @@ export function KRanking({ k, anchor }: { k: KBeauty; anchor: string }) {
       <Fragment key={r.b}>
         <tr className={`border-b border-line/60 align-top ${same(r.b, anchor) ? "bg-accent-soft" : ""}`}>
           <td className="px-4 py-2.5 tabular text-muted">{i + 1}</td>
-          <td className="px-2 py-2.5 font-medium">{r.b}{same(r.b, anchor) && <span className="ml-1.5 rounded bg-brand px-1.5 py-px text-[10px] font-semibold uppercase text-on-brand">{tr("ours", "자사")}</span>}</td>
+          <td className="px-2 py-2.5 font-medium">{r.b}{same(r.b, anchor) && <span className="ml-1.5 rounded bg-brand px-1.5 py-px text-[11px] font-semibold uppercase text-on-brand">{tr("ours", "자사")}</span>}</td>
           <td className="px-2 py-2.5"><span className="flex items-center gap-2"><b className="w-12 tabular">{pct(share, 1)}</b><span className="h-2 w-24 rounded-full bg-sunken"><span className="block h-2 rounded-full bg-brand/70" style={{ width: `${(share / maxOf) * 100}%` }} /></span></span></td>
           <td className="px-2 py-2.5 tabular text-ink-2">{pct(skin ? r.skinValue / (k.allValue || 1) : r.ofAll, 1)}</td>
           <td className="px-2 py-2.5 tabular">{r.places}</td>
           <td className="px-2 py-2.5">{r.strong ? <>{catName(r.strong.c)} <span className="tabular text-muted">{pct(r.strong.s, 0)}</span></> : <span className="text-muted">–</span>}</td>
-          <td className="max-w-[240px] truncate px-2 py-2.5" title={r.best?.name}>{r.best ? short(r.best.name, r.b) : <span className="text-muted">–</span>}</td>
-          <td className="px-2 py-2.5 tabular">{r.growth !== null ? <span className={r.growth >= (k.allGrowth ?? 0) ? "text-good" : "text-bad"} title={r.estimated ? r.estText : undefined}>{signed(r.growth)}{r.estimated ? <sup className="ml-0.5 text-[10px] text-muted">{tr("est.", "추정")}</sup> : null}</span> : <span className="text-muted">–</span>}</td>
+          <td className="max-w-[280px] px-2 py-1.5" title={r.best?.name}>{r.best ? <span className="flex items-center gap-2.5"><Thumb src={img.get(r.best.product_id)} size={34} /><span className="min-w-0 truncate">{short(r.best.name, r.b)}</span></span> : <span className="text-muted">–</span>}</td>
+          <td className="px-2 py-2.5 tabular">{r.growth !== null ? <span className={r.growth >= (k.allGrowth ?? 0) ? "text-good" : "text-bad"} title={r.estimated ? r.estText : undefined}>{signed(r.growth)}{r.estimated ? <sup className="ml-0.5 text-[11px] text-muted">{tr("est.", "추정")}</sup> : null}</span> : <span className="text-muted">–</span>}</td>
           <td className="px-4 py-2.5 text-right"><DetailsButton open={open === r.b} onClick={() => setOpen(open === r.b ? null : r.b)} /></td>
         </tr>
         {open === r.b && <tr><td colSpan={9} className="px-4 pb-3"><BrandQuick brand={r.b} /></td></tr>}
@@ -171,15 +174,15 @@ export function KRanking({ k, anchor }: { k: KBeauty; anchor: string }) {
       note={tr(<>Ranked by <Def k="ratingFlow">share of buying</Def> ({k.span}), added up over every category{skin ? " under Nykaa's Skin menu" : ""}. <b>Of all K-beauty</b> = the brand&rsquo;s part of what all Korean brands sell together (= 100%). <b>Of all buying</b> = its part of everything sold in our {CATEGORIES.length} categories, every origin. Strongest category: where it takes the biggest share of that category. Review growth: latest 3 months vs a year earlier on the same products (est. = includes a big seller whose older reviews Nykaa no longer shows); green when faster than <TrackedLink /> ({signed(k.allGrowth)}).</>,
         <><Def k="ratingFlow">판매 점유율</Def>({k.span}) 순, {skin ? "Nykaa 스킨 메뉴 " : ""}카테고리 합산. <b>K-뷰티 중</b> = K-뷰티 브랜드 전체(= 100%) 중 비중. <b>전체 중</b> = 추적 {CATEGORIES.length}개 카테고리 전체 판매(모든 국적) 중 비중. 주력 카테고리: 카테고리 점유율이 가장 큰 곳. 리뷰 성장: 동일 제품 최근 3개월 vs 전년(추정 = 과거 리뷰가 안 보이는 대형 제품 포함). <TrackedLink />({signed(k.allGrowth)})보다 빠르면 초록.</>)}>
       <Card className="overflow-x-auto">
-        <table className="w-full min-w-[960px] text-[13px]">
-          <thead><tr className="border-b border-line text-left text-[11.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">#</th><th className="px-2">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Of all K-beauty", "K-뷰티 중")}</th><th className="px-2">{tr("Of all buying", "전체 중")}</th><th className="px-2">{tr("Top-100 products", "상위 100위 제품")}</th><th className="px-2">{tr("Strongest category", "주력 카테고리")}</th><th className="px-2">{tr("Best seller", "베스트셀러")}</th><th className="px-2">{tr("Review growth", "리뷰 성장")}</th><th className="px-4" /></tr></thead>
+        <table className="w-full min-w-[960px] text-[14px]">
+          <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">#</th><th className="px-2">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Of all K-beauty", "K-뷰티 중")}</th><th className="px-2">{tr("Of all buying", "전체 중")}</th><th className="px-2">{tr("Top-100 products", "상위 100위 제품")}</th><th className="px-2">{tr("Strongest category", "주력 카테고리")}</th><th className="px-2">{tr("Best seller", "베스트셀러")}</th><th className="px-2">{tr("Review growth", "리뷰 성장")}</th><th className="px-4" /></tr></thead>
           <tbody>
             {shown.map((r) => r === "gap"
-              ? <tr key="gap" className="border-b border-line/60"><td colSpan={9} className="px-4 py-2"><button onClick={() => setMore(true)} className="text-[12.5px] font-medium text-accent-strong">{tr(`… #16–#${ai}: ${ai - 15} more brand${ai - 15 === 1 ? "" : "s"} (show)`, `… 16–${ai}위: ${ai - 15}곳 더 보기`)}</button></td></tr>
+              ? <tr key="gap" className="border-b border-line/60"><td colSpan={9} className="px-4 py-2"><button onClick={() => setMore(true)} className="text-[13.5px] font-medium text-accent-strong">{tr(`… #16–#${ai}: ${ai - 15} more brand${ai - 15 === 1 ? "" : "s"} (show)`, `… 16–${ai}위: ${ai - 15}곳 더 보기`)}</button></td></tr>
               : row(r, ranked.indexOf(r)))}
           </tbody>
         </table>
-        <div className="border-t border-line px-4 py-2.5 text-[12.5px] text-ink-2">
+        <div className="border-t border-line px-4 py-2.5 text-[13.5px] text-ink-2">
           {ranked.length > 15 && <button onClick={() => setMore(!more)} className="font-medium text-accent-strong">{more ? tr("Show the top 15", "상위 15곳만") : tr(`Show all ${ranked.length} ranked Korean brands`, `순위 K-뷰티 브랜드 ${ranked.length}곳 모두 보기`)}</button>}
           {unranked.length > 0 && <span className="ml-3 text-muted">{tr(`${unranked.length} more Korean brand${unranked.length === 1 ? " has" : "s have"} top-100 products with no reviews read yet${skin ? " in skincare" : ""}: ${unranked.slice(0, 6).map((b) => b.b).join(", ")}${unranked.length > 6 ? "…" : ""}`, `리뷰 미수집 상위 100위 K-뷰티 브랜드 ${unranked.length}곳: ${unranked.slice(0, 6).map((b) => b.b).join(", ")}${unranked.length > 6 ? "…" : ""}`)}</span>}
         </div>
@@ -200,26 +203,26 @@ export function KCategories({ k, anchor }: { k: KBeauty; anchor: string }) {
       note={tr(<><b>K-beauty share</b> = Korean brands&rsquo; part of all <Def k="ratingFlow">buying</Def> in the category ({k.span}; every brand in the category = 100%). Leading Korean brand: its share of the whole category. {anchor}: its place among the Korean brands in that category.</>,
         <><b>K-뷰티 점유율</b> = 카테고리 전체 <Def k="ratingFlow">판매</Def>(={k.span}, 모든 브랜드 100%) 중 K-뷰티 비중. K-뷰티 1위: 카테고리 전체 중 점유율. {anchor}: 그 카테고리 K-뷰티 브랜드 중 순위.</>)}>
       <Card className="overflow-x-auto">
-        <table className="w-full min-w-[880px] text-[13px]">
-          <thead><tr className="border-b border-line text-left text-[11.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Category", "카테고리")}</th><th className="px-2">{tr("K-beauty share", "K-뷰티 점유율")}</th><th className="px-2">{tr("In the top 100", "상위 100위")}</th><th className="px-2">{tr("Leading Korean brand", "K-뷰티 1위")}</th><th className="px-2">{anchor}</th><th className="px-4" /></tr></thead>
+        <table className="w-full min-w-[880px] text-[14px]">
+          <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Category", "카테고리")}</th><th className="px-2">{tr("K-beauty share", "K-뷰티 점유율")}</th><th className="px-2">{tr("In the top 100", "상위 100위")}</th><th className="px-2">{tr("Leading Korean brand", "K-뷰티 1위")}</th><th className="px-2">{anchor}</th><th className="px-4" /></tr></thead>
           <tbody>{k.cats.map((c) => {
             const lead = c.korean[0]; const a = c.anchor;
             return (
               <Fragment key={c.cat}>
                 <tr className="border-b border-line/60 align-top">
                   <td className="px-4 py-2.5 font-medium">{catName(c.cat)}</td>
-                  <td className="px-2 py-2.5">{c.total ? <span className="flex items-center gap-2"><b className="w-11 tabular">{pct(c.kShare, 0)}</b><span className="h-2 w-28 rounded-full bg-sunken"><span className="block h-2 rounded-full bg-brand/70" style={{ width: `${(c.kShare / maxShare) * 100}%` }} /></span></span> : <span className="text-[12px] text-muted">{tr("no reviews read yet", "리뷰 미수집")}</span>}</td>
+                  <td className="px-2 py-2.5">{c.total ? <span className="flex items-center gap-2"><b className="w-11 tabular">{pct(c.kShare, 0)}</b><span className="h-2 w-28 rounded-full bg-sunken"><span className="block h-2 rounded-full bg-brand/70" style={{ width: `${(c.kShare / maxShare) * 100}%` }} /></span></span> : <span className="text-[13px] text-muted">{tr("no reviews read yet", "리뷰 미수집")}</span>}</td>
                   <td className="px-2 py-2.5 tabular">{c.products ? tr(`${c.products} products · ${c.brands} brands`, `제품 ${c.products}개 · 브랜드 ${c.brands}곳`) : <span className="text-muted">{tr("none", "없음")}</span>}</td>
-                  <td className="max-w-[300px] px-2 py-2.5">{lead ? <><b className="font-medium">{lead.brand}</b> <span className="tabular text-muted">{pct(lead.share, 0)} {tr("of the category", "점유")}</span><div className="truncate text-[11.5px] text-muted" title={lead.best.name}>{short(lead.best.name, lead.brand)}</div></> : <span className="text-muted">–</span>}</td>
-                  <td className="px-2 py-2.5 tabular">{a.place ? <>{tr(`#${a.place} of ${c.korean.length} Korean brands`, `K-뷰티 ${c.korean.length}곳 중 ${a.place}위`)}<div className="text-[11.5px] text-muted">{tr(`${pct(a.share, 1)} of the category`, `카테고리의 ${pct(a.share, 1)}`)}</div></> : <span className="text-[12px] text-muted">{a.rank ? tr(`on the list, #${a.rank}`, `목록 #${a.rank}`) : tr("not in the top 100", "상위 100위 밖")}</span>}</td>
+                  <td className="max-w-[300px] px-2 py-2.5">{lead ? <><b className="font-medium">{lead.brand}</b> <span className="tabular text-muted">{pct(lead.share, 0)} {tr("of the category", "점유")}</span><div className="truncate text-[12.5px] text-muted" title={lead.best.name}>{short(lead.best.name, lead.brand)}</div></> : <span className="text-muted">–</span>}</td>
+                  <td className="px-2 py-2.5 tabular">{a.place ? <>{tr(`#${a.place} of ${c.korean.length} Korean brands`, `K-뷰티 ${c.korean.length}곳 중 ${a.place}위`)}<div className="text-[12.5px] text-muted">{tr(`${pct(a.share, 1)} of the category`, `카테고리의 ${pct(a.share, 1)}`)}</div></> : <span className="text-[13px] text-muted">{a.rank ? tr(`on the list, #${a.rank}`, `목록 #${a.rank}`) : tr("not in the top 100", "상위 100위 밖")}</span>}</td>
                   <td className="px-4 py-2.5 text-right">{lead && <DetailsButton open={open === c.cat} onClick={() => setOpen(open === c.cat ? null : c.cat)} />}</td>
                 </tr>
                 {open === c.cat && lead && <tr><td colSpan={6} className="px-4 pb-3">
                   <div className="grid gap-3 lg:grid-cols-2">
-                    <div><div className="mt-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted">{tr("Leading Korean product", "K-뷰티 1위 제품")}</div><ProductQuick pid={lead.best.product_id} cat={c.cat} /></div>
-                    <div><div className="mt-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted">{tr(`${anchor}'s best here`, `${anchor} 대표 제품`)}</div>{a.best ? <ProductQuick pid={a.best.product_id} cat={c.cat} /> : <p className="mt-2 rounded-2xl bg-page px-4 py-3 text-[13px] text-muted ring-1 ring-line">{tr("No product with buying counted here.", "판매가 집계된 제품 없음.")}</p>}</div>
+                    <div><div className="mt-2 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-muted">{tr("Leading Korean product", "K-뷰티 1위 제품")}</div><ProductQuick pid={lead.best.product_id} cat={c.cat} /></div>
+                    <div><div className="mt-2 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-muted">{tr(`${anchor}'s best here`, `${anchor} 대표 제품`)}</div>{a.best ? <ProductQuick pid={a.best.product_id} cat={c.cat} /> : <p className="mt-2 rounded-2xl bg-page px-4 py-3 text-[14px] text-muted ring-1 ring-line">{tr("No product with buying counted here.", "판매가 집계된 제품 없음.")}</p>}</div>
                   </div>
-                  <div className="mt-2 flex flex-wrap gap-1.5 text-[12px] text-ink-2">{tr("Korean brands here (share of the category): ", "이 카테고리 K-뷰티 브랜드 (카테고리 점유율): ")}{c.korean.slice(0, 10).map((x, i) => <span key={x.brand}>{i ? " · " : ""}<b className={same(x.brand, anchor) ? "text-accent-strong" : "font-medium"}>{x.brand}</b> {pct(x.share, 1)}</span>)}</div>
+                  <div className="mt-2 flex flex-wrap gap-1.5 text-[13px] text-ink-2">{tr("Korean brands here (share of the category): ", "이 카테고리 K-뷰티 브랜드 (카테고리 점유율): ")}{c.korean.slice(0, 10).map((x, i) => <span key={x.brand}>{i ? " · " : ""}<b className={same(x.brand, anchor) ? "text-accent-strong" : "font-medium"}>{x.brand}</b> {pct(x.share, 1)}</span>)}</div>
                 </td></tr>}
               </Fragment>);
           })}</tbody>
@@ -253,8 +256,8 @@ export function GoodToKnow({ items }: { items: Good[] }) {
         {items.map((s, i) => (
           <a key={i} href={s.href} className="lift relative block overflow-hidden rounded-[16px] bg-surface px-5 py-3.5 shadow-card ring-1 ring-line">
             <span className={`absolute left-0 top-0 h-full w-1 ${s.tone === "good" ? "bg-good" : s.tone === "bad" ? "bg-bad" : "bg-accent-strong"}`} />
-            <div className="text-[14px] font-semibold leading-snug">{s.what}</div>
-            <div className="mt-1 text-[12.5px] leading-snug text-ink-2">{s.why}</div>
+            <div className="text-[15px] font-semibold leading-snug">{s.what}</div>
+            <div className="mt-1 text-[13.5px] leading-snug text-ink-2">{s.why}</div>
           </a>
         ))}
       </div>

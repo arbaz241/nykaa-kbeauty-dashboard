@@ -22,7 +22,7 @@ import { tx } from "@/lib/dict";
 export function DetailsButton({ open, onClick, label }: { open: boolean; onClick: () => void; label?: string }) {
   return (
     <button type="button" onClick={onClick} aria-expanded={open}
-      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px] font-medium ring-1 transition ${open ? "bg-brand text-on-brand ring-brand" : "text-accent-strong ring-line hover:bg-sunken"}`}>
+      className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[13px] font-medium ring-1 transition ${open ? "bg-brand text-on-brand ring-brand" : "text-accent-strong ring-line hover:bg-sunken"}`}>
       {label ?? tr("Details", "자세히")}<span aria-hidden className={`transition ${open ? "rotate-90" : ""}`}>›</span>
     </button>
   );
@@ -45,8 +45,8 @@ function Panel({ children, links }: { children: React.ReactNode; links: React.Re
   );
 }
 // links are outlined, never filled: a filled pill means "open now" (the Details button), plan v4
-const goBtn = "rounded-full px-3 py-1 text-[12.5px] font-medium text-accent-strong ring-1 ring-accent-strong/50 hover:bg-accent-soft";
-const goBtn2 = "rounded-full px-3 py-1 text-[12.5px] text-ink-2 ring-1 ring-line hover:bg-sunken";
+const goBtn = "rounded-full px-3 py-1 text-[13.5px] font-medium text-accent-strong ring-1 ring-accent-strong/50 hover:bg-accent-soft";
+const goBtn2 = "rounded-full px-3 py-1 text-[13.5px] text-ink-2 ring-1 ring-line hover:bg-sunken";
 
 /** One product, in place: its rank line over the period, price and offer, why it moved, its slice of buying and what
  *  buyers praise. */
@@ -65,12 +65,12 @@ export function ProductQuick({ pid, cat }: { pid: string; cat: string }) {
   const minus = (row?.review_key_phrases ?? []).filter((p) => p.sentiment === "Negative").slice(0, 2).map((p) => tx(p.text));
   return (
     <Panel links={<><Link href={productHref(pid, cat)} className={goBtn}>{tr("Full product page →", "제품 전체 페이지 →")}</Link>{brand && <Link href={brandHref(brand)} className={goBtn2}>{tr(`Full ${brand} page →`, `${brand} 전체 페이지 →`)}</Link>}</>}>
-      <div className="grid gap-4 text-[13px] sm:grid-cols-[auto_1fr]">
+      <div className="grid gap-4 text-[14px] sm:grid-cols-[auto_1fr]">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{tr(`Rank, ${spanLabel(m.period.days)}`, `순위, ${spanLabel(m.period.days)}`)}</div>
+          <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{tr(`Rank, ${spanLabel(m.period.days)}`, `순위, ${spanLabel(m.period.days)}`)}</div>
           <Sparkline values={spark} color="#0e3b2e" width={170} height={40} />
           <div className="mt-1 tabular text-ink-2">{mv && mv.from !== null && mv.to !== null ? <>#{mv.from} → <b className="text-ink">#{mv.to}</b></> : mv?.entered ? tr(`new in the top 100 at #${mv.to}`, `상위 100위 신규 진입 #${mv.to}`) : row ? `#${row.rank}` : tr("not on the list now", "현재 목록 밖")}</div>
-          {row?.nykaa_rank && row.nykaa_rank !== row.rank ? <div className="text-[11.5px] text-muted">{tr(`#${row.nykaa_rank} on Nykaa's page`, `Nykaa 페이지 #${row.nykaa_rank}`)}</div> : null}
+          {row?.nykaa_rank && row.nykaa_rank !== row.rank ? <div className="text-[12.5px] text-muted">{tr(`#${row.nykaa_rank} on Nykaa's page`, `Nykaa 페이지 #${row.nykaa_rank}`)}</div> : null}
         </div>
         <ul className="min-w-0 space-y-1.5 text-ink-2">
           <li><b className="text-ink">{shortName(name, brand)}</b> · {brand} · {CATEGORY_LABEL[cat] ?? cat}</li>
@@ -79,7 +79,7 @@ export function ProductQuick({ pid, cat }: { pid: string; cat: string }) {
             : share ? <>{tr(<><b className="text-ink">{pct(share.share, 1)}</b> of all {(CATEGORY_LABEL[cat] ?? cat).toLowerCase()} buying · #{share.place} of {share.of} products · from {share.reviews} reviews{m.flowSpan ? ` (${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)})` : ""}.</>, <>{CATEGORY_LABEL[cat] ?? cat} 판매 전체의 <b className="text-ink">{pct(share.share, 1)}</b> · 제품 {share.of}개 중 {share.place}위 · 리뷰 {share.reviews}건 기준{m.flowSpan ? ` (${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)})` : ""}.</>)}
               {share.poolSize > 1 ? <span className="text-muted">{tr(` ${share.poolSize} sizes on the list share its reviews; counted once.`, ` 목록의 용량 ${share.poolSize}개가 리뷰를 공유, 한 번만 집계.`)}</span> : null}</>
             : tr("No reviews read yet for this product.", "이 제품의 리뷰 미수집.")}</li>
-          {mv && Math.abs(mv.gain) >= 5 && !mv.entered && !mv.left && <li className="flex flex-wrap items-center gap-1">{tr("Why it moved: ", "변화 이유: ")}{mv.why.length ? mv.why.slice(0, 3).map((w) => <span key={w.text} className="rounded-full px-2 py-0.5 text-[11.5px] text-white" style={{ background: REASON_COLOR[w.kind] }}>{w.text}</span>) : <span className="text-muted">{tr("nothing we track changed (price, offers, sponsored spots, stock, homepage, sales)", "추적 항목(가격·프로모션·광고·재고·홈페이지·세일) 변화 없음")}</span>}</li>}
+          {mv && Math.abs(mv.gain) >= 5 && !mv.entered && !mv.left && <li className="flex flex-wrap items-center gap-1">{tr("Why it moved: ", "변화 이유: ")}{mv.why.length ? mv.why.slice(0, 3).map((w) => <span key={w.text} className="rounded-full px-2 py-0.5 text-[12.5px] text-white" style={{ background: REASON_COLOR[w.kind] }}>{w.text}</span>) : <span className="text-muted">{tr("nothing we track changed (price, offers, sponsored spots, stock, homepage, sales)", "추적 항목(가격·프로모션·광고·재고·홈페이지·세일) 변화 없음")}</span>}</li>}
           {(praise.length > 0 || minus.length > 0) && <li>{praise.length ? tr(`Buyers praise ${praise.join(", ").toLowerCase()}`, `호평: ${praise.join(", ")}`) : ""}{minus.length ? tr(`${praise.length ? "; " : ""}complain about ${minus.join(", ").toLowerCase()}`, `${praise.length ? " · " : ""}불만: ${minus.join(", ")}`) : ""}.</li>}
         </ul>
       </div>
@@ -105,7 +105,7 @@ export function BrandQuick({ brand, cat }: { brand: string; cat?: string | null 
   const bestSeller = shares.length ? m.flow.filter((r) => norm(r.brand) === norm(brand) && r.value > 0 && (!cat || r.subcategory === cat)).sort((a, b) => b.value - a.value)[0] ?? null : null;
   return (
     <Panel links={<><Link href={brandHref(brand)} className={goBtn}>{tr(`Full ${brand} page →`, `${brand} 전체 페이지 →`)}</Link>{bestSeller && <Link href={productHref(bestSeller.product_id, bestSeller.subcategory)} className={goBtn2}>{tr("Its best seller →", "베스트셀러 →")}</Link>}</>}>
-      <ul className="space-y-1.5 text-[13px] text-ink-2">
+      <ul className="space-y-1.5 text-[14px] text-ink-2">
         <li><b className="text-ink">{brand}</b> · {ORIGIN_LABEL[origin] ?? origin} · {tr(`${today.length} product${today.length === 1 ? "" : "s"} in ${cat ? `the ${(CATEGORY_LABEL[cat] ?? cat).toLowerCase()}` : `${cats.length} categories'`} top 100 today`, `오늘 ${cat ? CATEGORY_LABEL[cat] ?? cat : `${cats.length}개 카테고리`} 상위 100위 제품 ${today.length}개`)}</li>
         {shares.length > 0 && <li>{tr("Share of buying: ", "판매 점유율: ")}{shares.slice(0, 4).map((x, i) => <span key={x.c}>{i ? " · " : ""}<b className="text-ink">{pct(x.s!.share, 1)}</b> {tr(`of all ${(CATEGORY_LABEL[x.c] ?? x.c).toLowerCase()} buying (#${x.s!.place} of ${x.s!.of} brands)`, `${CATEGORY_LABEL[x.c] ?? x.c} 판매 전체 (브랜드 ${x.s!.of}개 중 ${x.s!.place}위)`)}</span>)}</li>}
         {bestSeller && <li>{tr("Best seller: ", "베스트셀러: ")}<b className="text-ink">{shortName(bestSeller.name, brand)}</b>{tr(` in ${(CATEGORY_LABEL[bestSeller.subcategory] ?? bestSeller.subcategory).toLowerCase()}, #${bestSeller.rankEnd ?? "–"} there, ${inr(bestSeller.price)}`, ` · ${CATEGORY_LABEL[bestSeller.subcategory] ?? bestSeller.subcategory} #${bestSeller.rankEnd ?? "–"}, ${inr(bestSeller.price)}`)}</li>}

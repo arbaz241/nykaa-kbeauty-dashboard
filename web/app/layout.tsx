@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const display = Inter_Tight({ variable: "--font-display-face", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
+// revamp 16 Nov 2026: Figtree for text and figures, Fraunces for page titles and finding sentences (both self-hosted by Next)
+const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
+const headline = Fraunces({ variable: "--font-headline", subsets: ["latin"], axes: ["opsz"] });
 
 export const metadata: Metadata = {
   title: "Nykaa Market Intelligence",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${body.variable} ${headline.variable} h-full antialiased`}>
       {/* Korean font, split by unicode range so a page only downloads the Hangul it shows (public/fonts/pretendard) */}
       {/* eslint-disable-next-line @next/next/no-css-tags -- a static file in public/, not a module */}
       <head><link rel="stylesheet" href="/fonts/pretendard/pretendard.css" /></head>

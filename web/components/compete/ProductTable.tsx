@@ -36,7 +36,7 @@ export function ProductTable({ products, colors, bench, std, cat, optionsFor, on
           rank: { id: "visibility", label: tr("Shelf and search", "랭킹·검색"), title: shelf.shelfTitle },
           demand: { id: "demand", label: tr("Demand · written reviews", "수요 · 리뷰"), title: shelf.demandTitle },
         }} />
-      <div className="mt-3 grid gap-2 text-[12px] leading-relaxed text-muted md:grid-cols-2">
+      <div className="mt-3 grid gap-2 text-[13px] leading-relaxed text-muted md:grid-cols-2">
         <p><b className="font-medium text-ink-2">{tr("Price: ", "가격: ")}</b>{price.note}</p>
         <p><b className="font-medium text-ink-2">{tr("Buyers: ", "구매자: ")}</b>{buyers.note}</p>
       </div>

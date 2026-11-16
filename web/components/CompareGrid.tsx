@@ -30,7 +30,7 @@ export default function CompareGrid<T>({ cols, items, criteria, extra = [], grou
   const live = items.filter((x): x is T => x !== null);
   const extraRow = (r: ExtraRow<T>) => (
     <div key={String(r.key ?? r.label)} className="grid border-b border-line last:border-0" style={grid}>
-      <div className="px-4 py-2.5 text-[12.5px] text-ink-2" title={r.help}>{r.label}</div>
+      <div className="px-4 py-2.5 text-[13.5px] text-ink-2" title={r.help}>{r.label}</div>
       {items.map((x, i) => (
         <div key={i} className={`border-l border-line px-3 py-2.5 ${i === ai ? "bg-page/70" : ""}`}>
           {!x ? <Missing>{tr("Not available", "자료 없음")}</Missing> : r.has && !r.has(x) ? <Missing>{r.missing?.(x) ?? tr("No data collected", "수집된 데이터 없음")}</Missing> : r.render(x)}
@@ -64,14 +64,14 @@ export default function CompareGrid<T>({ cols, items, criteria, extra = [], grou
     <div ref={box} className="overflow-x-auto rounded-2xl bg-surface shadow-card ring-1 ring-line">
       <div ref={pin} aria-hidden className="fixed z-[19] hidden overflow-hidden rounded-b-xl border-b-2 border-ink/70 bg-surface/95 shadow-pop backdrop-blur-md">
         <div ref={pinRow} className="grid" style={{ ...grid, minWidth: labelWidth + cols.length * 158 }}>
-          <div className="px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Columns", "열")}</div>
-          {cols.map((c, i) => <div key={c.key} className={`truncate border-l border-line px-3 py-2 text-[12.5px] font-semibold ${c.anchor ? "bg-page/70" : ""}`}>
+          <div className="px-4 py-2 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Columns", "열")}</div>
+          {cols.map((c, i) => <div key={c.key} className={`truncate border-l border-line px-3 py-2 text-[13.5px] font-semibold ${c.anchor ? "bg-page/70" : ""}`}>
             {colors?.[i] && <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-[-1px]" style={{ background: colors[i] }} />}{c.short ?? c.key}</div>)}
         </div>
       </div>
       <div style={{ minWidth: labelWidth + cols.length * 158 }}>
         <div ref={head} className="grid border-b border-line" style={grid}>
-          <div className="px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+          <div className="px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">
             <span className="flex flex-wrap gap-1.5 normal-case tracking-normal">
               <Key cls={TONE_CLASS.ahead} t="ahead" /><Key cls={TONE_CLASS.behind} t="behind" /><Key cls={TONE_CLASS.par} t="par" />
             </span>
@@ -90,11 +90,11 @@ export default function CompareGrid<T>({ cols, items, criteria, extra = [], grou
             <Fragment key={cr.key}>
               {groups?.[cr.key] && (() => { const g = groups[cr.key]; const G = typeof g === "string" ? { label: g } : g; return (
                 <div id={G.id} className="scroll-mt-32 border-b border-line bg-page/40 px-4 pb-1.5 pt-3">
-                  <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">{G.label}</div>
-                  {G.title && <div className="mt-0.5 max-w-[900px] text-[14px] font-medium leading-snug text-ink">{G.title}</div>}
+                  <div className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-muted">{G.label}</div>
+                  {G.title && <div className="mt-0.5 max-w-[900px] text-[15px] font-medium leading-snug text-ink">{G.title}</div>}
                 </div>); })()}
               <div className="grid items-center border-b border-line last:border-0" style={grid}>
-                <div className="px-4 py-2.5 text-[12.5px] text-ink-2" title={cr.help}>{cr.label}</div>
+                <div className="px-4 py-2.5 text-[13.5px] text-ink-2" title={cr.help}>{cr.label}</div>
                 {items.map((x, i) => {
                   if (!x) return <div key={i} className="border-l border-line px-3 py-2.5"><Missing>{tr("Not available", "자료 없음")}</Missing></div>;
                   const v = cr.value(x);
@@ -104,9 +104,9 @@ export default function CompareGrid<T>({ cols, items, criteria, extra = [], grou
                   if (why) return <div key={i} className={`border-l border-line px-3 py-2.5 ${i === ai ? "bg-page/70" : ""}`}><Missing>{why}</Missing></div>;
                   return (
                     <div key={i} className={`border-l border-line px-3 py-2 ${i === ai ? "bg-page/70" : ""}`}>
-                      <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[13px] font-semibold tabular ${t ? TONE_CLASS[t] : ""}`}>{cr.cell ? cr.cell(x) : cr.show(x)}</span>
-                      {best !== null && v === best && <span className="ml-1.5 rounded-full bg-accent px-1.5 py-px align-middle text-[9.5px] font-semibold uppercase tracking-wide text-ink">{tr("lead", "선두")}</span>}
-                      {sub && <div className="mt-0.5 text-[11px] leading-tight text-muted">{sub}</div>}
+                      <span className={`inline-flex items-center rounded-md px-1.5 py-0.5 text-[14px] font-semibold tabular ${t ? TONE_CLASS[t] : ""}`}>{cr.cell ? cr.cell(x) : cr.show(x)}</span>
+                      {best !== null && v === best && <span className="ml-1.5 rounded-full bg-accent px-1.5 py-px align-middle text-[10.5px] font-semibold uppercase tracking-wide text-ink">{tr("lead", "선두")}</span>}
+                      {sub && <div className="mt-0.5 text-[12px] leading-tight text-muted">{sub}</div>}
                       {cr.bar && v !== null && max > 0 && <div className="mt-1.5 h-1 w-full max-w-[150px] rounded-full bg-sunken"><div className="h-1 rounded-full" style={{ width: `${Math.max(2, (Math.abs(v) / max) * 100)}%`, background: colors?.[i] ?? "#8a8880" }} /></div>}
                     </div>
                   );
@@ -124,11 +124,11 @@ export default function CompareGrid<T>({ cols, items, criteria, extra = [], grou
 
 function Key({ cls, t }: { cls: string; t: string }) {
   const word = t === "ahead" ? tr("Innisfree ahead", "Innisfree 우위") : t === "behind" ? tr("behind", "열세") : tr("on par", "비슷함");
-  return <span className={`rounded px-1.5 py-px text-[10.5px] font-medium ${cls}`}>{word}</span>;
+  return <span className={`rounded px-1.5 py-px text-[11.5px] font-medium ${cls}`}>{word}</span>;
 }
 
 /** Small rounded tag. */
 export function Chip({ children, tone: t, title }: { children: React.ReactNode; tone?: "good" | "bad" | "plain"; title?: string }) {
   const cls = t === "good" ? "bg-[#eaf6ee] text-good" : t === "bad" ? "bg-[#fbecea] text-bad" : t === "plain" ? "text-ink-2 ring-1 ring-line" : "bg-sunken text-ink-2";
-  return <span title={title} className={`inline-block max-w-full whitespace-normal break-words rounded-full px-2 py-0.5 text-[11.5px] leading-snug ${cls}`}>{children}</span>;
+  return <span title={title} className={`inline-block max-w-full whitespace-normal break-words rounded-full px-2 py-0.5 text-[12.5px] leading-snug ${cls}`}>{children}</span>;
 }

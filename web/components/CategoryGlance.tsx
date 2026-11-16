@@ -62,33 +62,33 @@ export default function CategoryGlance({ cat, part = "all" }: { cat: string; par
     <section className={part === "all" ? "mt-6" : ""}>
       {part === "all" && <>      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-strong">{CATEGORY_LABEL[cat]} · {tr("at a glance", "한눈에")}</div>
-          <p className="mt-1 max-w-[760px] text-[13px] text-muted">{tr(`Moves over the ${spanLabel(m.period.days)} (${dayMonth(win.start)}–${dayMonth(win.end)}); buying${m.flowSpan ? ` ${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)}` : ""} is reviews ÷ each brand's review rate × MRP, single products only.`, `순위 변동: ${spanLabel(m.period.days)} 기준(${dayMonth(win.start)}–${dayMonth(win.end)}). 판매${m.flowSpan ? ` ${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)}` : ""} = 리뷰 ÷ 브랜드별 리뷰 작성률 × 정가(MRP), 단일 제품만.`)}</p>
+          <div className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-2">{CATEGORY_LABEL[cat]} · {tr("at a glance", "한눈에")}</div>
+          <p className="mt-1 max-w-[760px] text-[14px] text-muted">{tr(`Moves over the ${spanLabel(m.period.days)} (${dayMonth(win.start)}–${dayMonth(win.end)}); buying${m.flowSpan ? ` ${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)}` : ""} is reviews ÷ each brand's review rate × MRP, single products only.`, `순위 변동: ${spanLabel(m.period.days)} 기준(${dayMonth(win.start)}–${dayMonth(win.end)}). 판매${m.flowSpan ? ` ${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)}` : ""} = 리뷰 ÷ 브랜드별 리뷰 작성률 × 정가(MRP), 단일 제품만.`)}</p>
         </div>
         <PeriodBar />
       </div></>}
       {part !== "moves" && <div className="mt-4 grid gap-3 md:grid-cols-4">
         <Card className="px-5 py-4">
-          <div className="text-[12.5px] text-muted"><Def k="brandCount">{tr("Brands that sell here · in the top 100", "판매 브랜드 · 상위 100위")}</Def></div>
+          <div className="text-[13.5px] text-muted"><Def k="brandCount">{tr("Brands that sell here · in the top 100", "판매 브랜드 · 상위 100위")}</Def></div>
           <div className="mt-1 font-display text-[28px] font-semibold tabular">{stat ? stat.brands.toLocaleString("en-IN") : "–"} <span className="text-[18px] text-ink-2">· {new Set(rows.map((r) => r.brand)).size}</span></div>
           <Basis>{stat ? tr(`${stat.brands} brands with ${stat.products.toLocaleString("en-IN")} products on Nykaa's page; ${new Set(rows.map((r) => r.brand)).size} of them have a product in today's top 100`, `Nykaa 페이지 브랜드 ${stat.brands}개 · 제품 ${stat.products.toLocaleString("en-IN")}개, 그중 오늘 상위 100위 브랜드 ${new Set(rows.map((r) => r.brand)).size}개`) : tr("collected nightly from 17 Oct", "10월 17일부터 매일 수집")}</Basis>
-          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11.5px] text-ink-2">{byOriginCount.filter((x) => x.n).map((x) => <span key={x.o} className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: ORIGIN_COLOR[x.o].fill }} />{ORIGIN_LABEL[x.o]} {x.n}</span>)}</div>
+          <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-ink-2">{byOriginCount.filter((x) => x.n).map((x) => <span key={x.o} className="flex items-center gap-1"><span className="h-2 w-2 rounded-full" style={{ background: ORIGIN_COLOR[x.o].fill }} />{ORIGIN_LABEL[x.o]} {x.n}</span>)}</div>
           <Basis className="mt-1">{newBrands.length ? tr(`New this period: ${newBrands.map((b) => b.brand).slice(0, 5).join(", ")}`, `이번 기간 신규: ${newBrands.map((b) => b.brand).slice(0, 5).join(", ")}`) : tr("New brands show here as the nightly list builds up.", "매일 목록이 쌓이면 신규 브랜드 표시.")}</Basis>
         </Card>
         <Card className="px-5 py-4">
-          <div className="text-[12.5px] text-muted">{tr("Korean share of top-100 products", "상위 100위 제품 중 K-뷰티 비중")}</div>
+          <div className="text-[13.5px] text-muted">{tr("Korean share of top-100 products", "상위 100위 제품 중 K-뷰티 비중")}</div>
           <div className="mt-1 font-display text-[28px] font-semibold tabular">{pct(kShare)}</div>
           <Basis>{tr(`${rows.filter((r) => r.origin === "kbeauty").length} of ${rows.length} products today`, `오늘 제품 ${rows.length}개 중 ${rows.filter((r) => r.origin === "kbeauty").length}개`)}</Basis>
         </Card>
         <Card className="px-5 py-4">
-          <div className="text-[12.5px] text-muted"><Def k="ratingFlow">{tr("Best seller's share of all buying", "베스트셀러의 전체 판매 점유율")}</Def></div>
+          <div className="text-[13.5px] text-muted"><Def k="ratingFlow">{tr("Best seller's share of all buying", "베스트셀러의 전체 판매 점유율")}</Def></div>
           {topSeller ? <>
             <div className="mt-1 font-display text-[28px] font-semibold tabular">{pct(topSeller.value / tot, 1)}</div>
             <Basis><b className="font-medium text-ink">{topSeller.brand}</b> {shortName(topSeller.name, topSeller.brand)}</Basis>
           </> : <div className="mt-1 font-display text-[28px] font-semibold">–</div>}
         </Card>
         <Card className="px-5 py-4">
-          <div className="text-[12.5px] text-muted">{tr("Top 5 brands' share of all buying", "상위 5개 브랜드의 전체 판매 점유율")}</div>
+          <div className="text-[13.5px] text-muted">{tr("Top 5 brands' share of all buying", "상위 5개 브랜드의 전체 판매 점유율")}</div>
           <div className="mt-1 font-display text-[28px] font-semibold tabular">{pct(top5)}</div>
           <Basis>{brands.slice(0, 5).map((b, i) => <span key={b.key}>{i ? " · " : ""}<b className="font-medium text-ink">{b.key}</b> {pct(b.value / tot)}</span>)}</Basis>
         </Card>
@@ -98,7 +98,7 @@ export default function CategoryGlance({ cat, part = "all" }: { cat: string; par
         <MoveList title={fresh ? tr("Fell most", "가장 많이 내린 제품") : tr(`Fell most, ${dayMonth(from)} → ${dayMonth(win.end)}`, `가장 많이 내린 제품, ${dayMonth(from)} → ${dayMonth(win.end)}`)} items={fallers} spark={spark} empty={fresh ? tooNew : tr("Nothing fell 5+ places.", "5계단 이상 내린 제품 없음.")} />
         <MoveList title={tr("New in the top 100 this period", "이번 기간 상위 100위 신규 진입")} items={entrants} spark={spark} empty={fresh ? tooNew : tr("No new entries in this period.", "이 기간 신규 진입 없음.")} />
       </div>
-      <p className="mt-2 text-[12px] text-muted">{tr("Moves: the middle of the first three days to the middle of the last three. Reasons are what changed on the same dates (price, paid slot, offer, stock, homepage, sale, ratings, rivals); none is proof. Days in a sponsored or pinned spot are left out of the three-day middles.", "변화: 처음 3일 중앙값 → 마지막 3일 중앙값. 이유 = 같은 날짜에 달라진 것(가격, 광고, 프로모션, 재고, 홈페이지, 세일, 평가, 경쟁), 증거는 아님. 광고·고정 구좌였던 날은 중앙값에서 제외.")}
+      <p className="mt-2 text-[13px] text-muted">{tr("Moves: the middle of the first three days to the middle of the last three. Reasons are what changed on the same dates (price, paid slot, offer, stock, homepage, sale, ratings, rivals); none is proof. Days in a sponsored or pinned spot are left out of the three-day middles.", "변화: 처음 3일 중앙값 → 마지막 3일 중앙값. 이유 = 같은 날짜에 달라진 것(가격, 광고, 프로모션, 재고, 홈페이지, 세일, 평가, 경쟁), 증거는 아님. 광고·고정 구좌였던 날은 중앙값에서 제외.")}
         {boughtMoves.length ? tr(` Left out: ${boughtMoves.length} product${boughtMoves.length === 1 ? "" : "s"} in a sponsored or pinned spot on most days, whose rank was bought (${boughtMoves.slice(0, 3).map((x) => x.brand).join(", ")}${boughtMoves.length > 3 ? "…" : ""}).`, ` 제외: 대부분의 날 광고·고정 구좌였던 제품 ${boughtMoves.length}개 (순위를 구매, ${boughtMoves.slice(0, 3).map((x) => x.brand).join(", ")}${boughtMoves.length > 3 ? "…" : ""}).`) : ""}</p></>}
     </section>
   );
@@ -109,18 +109,18 @@ function MoveList({ title, items, spark, empty }: { title: string; items: Listin
   return (
     // min-w-0: a grid item otherwise grows to its longest product name and the page scrolls sideways on a phone (audit 19 Oct)
     <Card className="min-w-0 px-5 py-4">
-      <div className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</div>
+      <div className="text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</div>
       <ul className="mt-2 divide-y divide-line/60">{items.length ? items.map((x) => (
-        <li key={x.key} className="py-2 text-[13px]">
+        <li key={x.key} className="py-2 text-[14px]">
           <div className="flex items-center gap-3">
             <span className="min-w-0 flex-1 truncate"><b className="font-medium">{x.brand}</b> {shortName(x.name, x.brand)}</span>
             {spark(x.product_id)}
             <span className="shrink-0 text-right tabular text-ink-2">{x.entered ? <b className="text-ink">#{x.to}</b> : <>#{x.from} → <b className="text-ink">#{x.to}</b></>}</span>
             <DetailsButton open={open === x.key} onClick={() => setOpen(open === x.key ? null : x.key)} />
           </div>
-          {!x.entered && <div className="mt-1 flex flex-wrap gap-1">{x.why.length ? x.why.slice(0, 2).map((w) => <span key={w.text} className="rounded-full px-2 py-0.5 text-[11px] text-white" style={{ background: REASON_COLOR[w.kind] }}>{w.text}</span>) : <span className="text-[11.5px] text-muted">{tr("nothing we track changed", "추적 항목 변화 없음")}</span>}</div>}
+          {!x.entered && <div className="mt-1 flex flex-wrap gap-1">{x.why.length ? x.why.slice(0, 2).map((w) => <span key={w.text} className="rounded-full px-2 py-0.5 text-[12px] text-white" style={{ background: REASON_COLOR[w.kind] }}>{w.text}</span>) : <span className="text-[12.5px] text-muted">{tr("nothing we track changed", "추적 항목 변화 없음")}</span>}</div>}
           {open === x.key && <ProductQuick pid={x.product_id} cat={x.subcategory} />}
-        </li>)) : <li className="py-2 text-[12.5px] text-muted">{empty}</li>}</ul>
+        </li>)) : <li className="py-2 text-[13.5px] text-muted">{empty}</li>}</ul>
     </Card>
   );
 }

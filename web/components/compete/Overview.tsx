@@ -86,8 +86,8 @@ function evidence(c: Criterion<ProductFacts>, a: ProductFacts, rivals: ProductFa
       <DetailHead>{tr("Against each rival", "경쟁 제품별 비교")}</DetailHead>
       <ul className="space-y-1.5">{rivals.map((r) => { const t = tone(c.value(a), c.value(r), c.better, c.key.startsWith("rank") ? "rank" : "ratio"); return (
         <li key={r.pid} className="flex items-start justify-between gap-3"><span><b className="font-medium">{r.brand}</b> {shortTitle(r.name, r.brand)}: {v(r)}</span>
-          {t && <span className={`shrink-0 rounded px-1.5 py-px text-[11px] ${TONE_CLASS[t]}`}>{TONE_WORD[t]}</span>}</li>); })}</ul>
-      <p className="mt-4 text-[12px] text-muted">{tr("On par = within 5% (or 3 shelf places).", "비슷함 = 차이 5% 이내 (랭킹 순위는 3계단 이내).")}</p>
+          {t && <span className={`shrink-0 rounded px-1.5 py-px text-[12px] ${TONE_CLASS[t]}`}>{TONE_WORD[t]}</span>}</li>); })}</ul>
+      <p className="mt-4 text-[13px] text-muted">{tr("On par = within 5% (or 3 shelf places).", "비슷함 = 차이 5% 이내 (랭킹 순위는 3계단 이내).")}</p>
     </>),
   };
 }
@@ -166,15 +166,15 @@ export function Summary({ hero, products, bench, cat }: { hero: UspComparison | 
       <Verdict eyebrow={tr(<>Verdict for Innisfree · {name}</>, <>Innisfree 종합 판단 · {name}</>)}>{headline}</Verdict>
       <Card className="mt-3 px-6 py-4">
         {hero && (
-          <Opens className="mb-3 text-[12.5px] font-medium text-accent-strong" detail={{ kicker: tr("AI read of the message, in full", "AI 메시지 분석 전문"), title: tr("Message verdict", "메시지 판단"), body: <Points items={tx(hero.comparison.anchor_position.verdict).split(/(?<=[.!?])\s+/)} /> }}>
+          <Opens className="mb-3 text-[13.5px] font-medium text-accent-strong" detail={{ kicker: tr("AI read of the message, in full", "AI 메시지 분석 전문"), title: tr("Message verdict", "메시지 판단"), body: <Points items={tx(hero.comparison.anchor_position.verdict).split(/(?<=[.!?])\s+/)} /> }}>
             {tr("Read the full message verdict", "메시지 판단 전문 보기")}
           </Opens>
         )}
         <div className={`grid gap-3 md:grid-cols-2 ${hero ? "border-t border-line pt-3" : ""}`}>
-          <div><div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-good">{tr("Strengths", "강점")}</div>
-            <div className="flex flex-wrap gap-1.5">{strong.length ? strong.map((s) => chip(s, true)) : <span className="text-[12px] text-muted">{tr("No measure where it beats most rivals", "대부분의 경쟁 제품을 앞서는 지표 없음")}</span>}</div></div>
-          <div><div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-bad">{tr("Gaps", "약점")}</div>
-            <div className="flex flex-wrap gap-1.5">{weak.length ? weak.map((s) => chip(s, false)) : <span className="text-[12px] text-muted">{tr("No measure where it trails most rivals", "대부분의 경쟁 제품에 뒤지는 지표 없음")}</span>}</div></div>
+          <div><div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-good">{tr("Strengths", "강점")}</div>
+            <div className="flex flex-wrap gap-1.5">{strong.length ? strong.map((s) => chip(s, true)) : <span className="text-[13px] text-muted">{tr("No measure where it beats most rivals", "대부분의 경쟁 제품을 앞서는 지표 없음")}</span>}</div></div>
+          <div><div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-bad">{tr("Gaps", "약점")}</div>
+            <div className="flex flex-wrap gap-1.5">{weak.length ? weak.map((s) => chip(s, false)) : <span className="text-[13px] text-muted">{tr("No measure where it trails most rivals", "대부분의 경쟁 제품에 뒤지는 지표 없음")}</span>}</div></div>
         </div>
       </Card>
     </section>
@@ -213,27 +213,27 @@ export function ProductHead({ p, color, options, onSwap }: { p: ProductFacts; co
   const open = useOpenProduct(); const detail = useDetail(); const tiers = useTiers();
   return (
     <div>
-      <div className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted">
+      <div className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted">
         {color && <span className="h-2 w-2 rounded-full" style={{ background: color }} />}{ROLE_LABEL[p.role] ?? ""}
       </div>
       <div className="mt-2 flex items-start gap-2.5">
         <button onClick={() => detail(thumbDetail(p))} title={tr("Larger image and how it looks on the shelf", "큰 이미지와 목록 화면에서의 모습")}
           className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-page ring-1 ring-line transition hover:ring-brand">
           {/* eslint-disable-next-line @next/next/no-img-element -- Nykaa CDN image */}
-          {p.image ? <img src={p.image} alt="" className="h-12 w-12 object-contain" /> : <span className="text-[10px] text-muted">{tr("No image", "이미지 없음")}</span>}
+          {p.image ? <img src={p.image} alt="" className="h-12 w-12 object-contain" /> : <span className="text-[11px] text-muted">{tr("No image", "이미지 없음")}</span>}
         </button>
         <span className="min-w-0">
-          <span className="block text-[12px] font-semibold text-ink-2">{p.brand}{!tiers.inSet(p.brand) && <span className="ml-1.5 whitespace-nowrap rounded bg-sunken px-1 text-[10px] font-normal text-muted ring-1 ring-line">{tr("not in focus set", "주요 브랜드 외")}</span>}</span>
-          <span className="block text-[12.5px] leading-snug" title={p.name}>{shortTitle(p.name, p.brand)}</span>
+          <span className="block text-[13px] font-semibold text-ink-2">{p.brand}{!tiers.inSet(p.brand) && <span className="ml-1.5 whitespace-nowrap rounded bg-sunken px-1 text-[11px] font-normal text-muted ring-1 ring-line">{tr("not in focus set", "주요 브랜드 외")}</span>}</span>
+          <span className="block text-[13.5px] leading-snug" title={p.name}>{shortTitle(p.name, p.brand)}</span>
         </span>
       </div>
-      <div className="mt-2 flex flex-wrap gap-1.5 text-[11.5px]">
+      <div className="mt-2 flex flex-wrap gap-1.5 text-[12.5px]">
         {p.url && <a href={p.url} target="_blank" rel="noreferrer" className="rounded-md px-1.5 py-0.5 text-ink-2 ring-1 ring-line hover:bg-sunken">Nykaa ↗</a>}
         <button onClick={() => open({ product_id: p.pid, name: p.name, brand: p.brand, url: p.url, image: p.image, price: p.price, mrp: p.mrp, rating: p.rating, rating_count: p.ratings, usp: p.whatItIs, phrases: p.phrases, splitup: p.split, madeIn: p.madeIn })}
           className="rounded-md px-1.5 py-0.5 text-ink-2 ring-1 ring-line hover:bg-sunken">{tr("History ›", "이력 ›")}</button>
       </div>
       {options && options.length > 1 && onSwap && (
-        <select value={p.pid} onChange={(e) => onSwap(e.target.value)} className="mt-1.5 w-full rounded-md bg-surface px-1.5 py-1 text-[11px] text-ink-2 ring-1 ring-line">
+        <select value={p.pid} onChange={(e) => onSwap(e.target.value)} className="mt-1.5 w-full rounded-md bg-surface px-1.5 py-1 text-[12px] text-ink-2 ring-1 ring-line">
           {options.map((o) => <option key={o.product_id} value={o.product_id}>{o.rank ? `#${o.rank} ` : ""}{shortTitle(o.name, o.brand).slice(0, 34)} · {inr(o.price)}</option>)}
         </select>
       )}

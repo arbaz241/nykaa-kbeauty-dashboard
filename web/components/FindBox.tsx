@@ -35,16 +35,16 @@ export default function FindBox() {
           if (e.key === "Escape") setOpen(false);
         }}
         placeholder={tr("Find a brand or product", "브랜드·제품 찾기")} aria-label={tr("Find a brand or product", "브랜드·제품 찾기")}
-        className="w-[200px] rounded-full bg-surface px-4 py-1.5 text-[13px] ring-1 ring-line outline-none placeholder:text-muted focus:ring-brand 2xl:w-[260px]" />
+        className="w-[200px] rounded-full bg-surface px-4 py-1.5 text-[14px] ring-1 ring-line outline-none placeholder:text-muted focus:ring-brand 2xl:w-[260px]" />
       {open && q.length >= 2 && (
         <div className="rise absolute right-0 top-full z-40 mt-2 w-[360px] rounded-2xl bg-surface p-1.5 shadow-pop ring-1 ring-line" role="listbox">
           {hits.length ? hits.map((h, i) => (
             <button key={h.href} role="option" aria-selected={i === hi} onMouseEnter={() => setHi(i)} onClick={() => go(h.href)}
-              className={`flex w-full items-baseline justify-between gap-3 rounded-xl px-3 py-2 text-left text-[13px] ${i === hi ? "bg-sunken" : ""}`}>
+              className={`flex w-full items-baseline justify-between gap-3 rounded-xl px-3 py-2 text-left text-[14px] ${i === hi ? "bg-sunken" : ""}`}>
               <span className="min-w-0 truncate">{h.kind === "brand" ? <b>{h.label}</b> : h.label}</span>
-              <span className="shrink-0 text-[11.5px] text-muted">{h.sub}</span>
+              <span className="shrink-0 text-[12.5px] text-muted">{h.sub}</span>
             </button>
-          )) : <p className="px-3 py-2 text-[13px] text-muted">{products.data ? tr("Nothing seen on a tracked shelf by that name.", "추적 랭킹에서 찾을 수 없음.") : tr("Loading…", "불러오는 중…")}</p>}
+          )) : <p className="px-3 py-2 text-[14px] text-muted">{products.data ? tr("Nothing seen on a tracked shelf by that name.", "추적 랭킹에서 찾을 수 없음.") : tr("Loading…", "불러오는 중…")}</p>}
         </div>
       )}
     </div>
