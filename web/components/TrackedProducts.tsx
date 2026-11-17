@@ -56,14 +56,14 @@ function TrackedPanel() {
       <p>{tr(<>The products whose written reviews we read from Nykaa, each review with its date: <b>{data.products} products from {data.brands} brands</b> (sizes that share one set of reviews count once). They started with Innisfree, the main brands and their rivals; every list&rsquo;s top 100 is being added, biggest sellers first. Nykaa shows only a product&rsquo;s latest 40 pages of reviews, so a fast seller&rsquo;s oldest months are cut off.</>,
         <>Nykaa에서 리뷰(리뷰마다 작성일 포함)를 읽는 제품: <b>{data.brands}개 브랜드, {data.products}개 제품</b> (같은 리뷰를 공유하는 용량은 1개로 집계). Innisfree·주요 브랜드·경쟁 브랜드로 시작, 목록별 상위 100위를 많이 팔리는 순으로 추가 중. Nykaa는 제품당 최근 리뷰 40페이지만 보여 줘서 많이 팔리는 제품은 오래된 달이 잘림.</>)}</p>
       <div className="rounded-xl bg-sunken px-4 py-3">
-        <div className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{tr("Their growth", "성장률")}</div>
+        <div className="text-[13px] font-medium text-muted">{tr("Their growth", "성장률")}</div>
         <div className="mt-1"><b className="text-[18px] tabular">{signed(data.growth)}</b> {tr(`written reviews in ${w.recentLabel} vs ${w.baseLabel}, counting the ${data.counted} products that already had reviews a year earlier.`, `${w.recentLabel} 리뷰 vs ${w.baseLabel}, 1년 전에도 리뷰가 있던 ${data.counted}개 제품 기준.`)}</div>
       </div>
       <p className="text-ink-2">{tr(<>This is the bar a brand has to beat <b>inside our data</b>, not Nykaa&rsquo;s growth. Most of these products are Korean, and the {data.counted} products in the growth figure are {data.cover !== null ? <b>{pct(data.cover, 0)}</b> : "a small part"} of the buying on today&rsquo;s top-100 lists. Nykaa&rsquo;s own reported growth is on the Brief.</>,
         <>당사 데이터 <b>안에서</b> 브랜드가 넘어야 할 기준선일 뿐 Nykaa 성장률 아님. 대부분 K-뷰티 제품이고, 성장률에 들어간 {data.counted}개 제품은 오늘 상위 100위 판매의 {data.cover !== null ? <b>{pct(data.cover, 0)}</b> : "일부"}. Nykaa 공식 성장률은 브리핑 참고.</>)}</p>
       {groups.map((g) => (
         <div key={g.o}>
-          <div className="mb-1 text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{ORIGIN_LABEL[g.o]} · {tr(`${g.rows.length} brands, ${g.rows.reduce((a, b) => a + b.products, 0)} products`, `브랜드 ${g.rows.length}개, 제품 ${g.rows.reduce((a, b) => a + b.products, 0)}개`)}</div>
+          <div className="mb-1 text-[13px] font-medium text-muted">{ORIGIN_LABEL[g.o]} · {tr(`${g.rows.length} brands, ${g.rows.reduce((a, b) => a + b.products, 0)} products`, `브랜드 ${g.rows.length}개, 제품 ${g.rows.reduce((a, b) => a + b.products, 0)}개`)}</div>
           <table className="w-full text-[13.5px]">
             <thead><tr className="border-b border-line text-left text-[12px] text-muted"><th className="py-1 font-medium">{tr("Brand", "브랜드")}</th><th className="py-1 text-right font-medium">{tr("Products", "제품")}</th><th className="py-1 text-right font-medium">{tr("In growth", "성장률 포함")}</th><th className="py-1 text-right font-medium">{tr("Growth", "성장률")}</th></tr></thead>
             <tbody>{g.rows.map((b) => (

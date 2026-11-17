@@ -19,7 +19,7 @@ export default function Matrix({ rows, split, onPick, anchor }: { rows: Category
   const R = (t: number) => 7 + Math.sqrt(t / maxT) * 20;
   const ticks = [0.01, 0.1, 1].filter((t) => t > x0 && t < x1);
   const quad = (q: keyof typeof QUADRANT, x: number, y: number, anchorEnd = false) => (
-    <text x={x} y={y} textAnchor={anchorEnd ? "end" : "start"} className="fill-[#8a8880] text-[12px] font-semibold uppercase tracking-[0.08em]">{QUADRANT[q].label}</text>
+    <text x={x} y={y} textAnchor={anchorEnd ? "end" : "start"} className="fill-[#8a8880] text-[13px] font-medium">{QUADRANT[q].label}</text>
   );
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Growth-share matrix">

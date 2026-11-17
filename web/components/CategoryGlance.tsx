@@ -45,7 +45,7 @@ export default function CategoryGlance({ cat, part = "all" }: { cat: string; par
   const fallers = moves.filter((x) => x.gain <= -5 && !x.left && !x.bought && x.to !== null).sort((a, b) => a.gain - b.gain).slice(0, 6);
   const entrants = moves.filter((x) => x.entered).sort((a, b) => (a.to ?? 999) - (b.to ?? 999)).slice(0, 6);
 
-  if (!m.ready || !win) return <div className="skeleton mt-6 h-40 rounded-[16px]" />;
+  if (!m.ready || !win) return <div className="skeleton mt-6 h-40 rounded-xl" />;
   // a list tracked from after the period start is measured from its own first day (lib/profile listingMove), so the
   // headings say that day, not the period start (audit 19 Oct: lip tint said "19 Sept" but starts 27 Sept)
   const cs = ix.catStart.get(cat); const from = cs && cs > win.start ? ix.days.find((d) => d >= cs) ?? win.start : win.start;
@@ -62,7 +62,7 @@ export default function CategoryGlance({ cat, part = "all" }: { cat: string; par
     <section className={part === "all" ? "mt-6" : ""}>
       {part === "all" && <>      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-2">{CATEGORY_LABEL[cat]} · {tr("at a glance", "한눈에")}</div>
+          <div className="text-[13px] font-medium text-brand-2">{CATEGORY_LABEL[cat]} · {tr("at a glance", "한눈에")}</div>
           <p className="mt-1 max-w-[760px] text-[14px] text-muted">{tr(`Moves over the ${spanLabel(m.period.days)} (${dayMonth(win.start)}–${dayMonth(win.end)}); buying${m.flowSpan ? ` ${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)}` : ""} is reviews ÷ each brand's review rate × MRP, single products only.`, `순위 변동: ${spanLabel(m.period.days)} 기준(${dayMonth(win.start)}–${dayMonth(win.end)}). 판매${m.flowSpan ? ` ${dayMonth(m.flowSpan.start)}–${dayMonth(m.flowSpan.end)}` : ""} = 리뷰 ÷ 브랜드별 리뷰 작성률 × 정가(MRP), 단일 제품만.`)}</p>
         </div>
         <PeriodBar />
@@ -109,7 +109,7 @@ function MoveList({ title, items, spark, empty }: { title: string; items: Listin
   return (
     // min-w-0: a grid item otherwise grows to its longest product name and the page scrolls sideways on a phone (audit 19 Oct)
     <Card className="min-w-0 px-5 py-4">
-      <div className="text-[13px] font-semibold uppercase tracking-[0.1em] text-muted">{title}</div>
+      <div className="text-[13px] font-medium text-muted">{title}</div>
       <ul className="mt-2 divide-y divide-line/60">{items.length ? items.map((x) => (
         <li key={x.key} className="py-2 text-[14px]">
           <div className="flex items-center gap-3">

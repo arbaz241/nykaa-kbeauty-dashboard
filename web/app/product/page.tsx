@@ -166,7 +166,7 @@ function Product() {
           {!!moves.length && (
             <div className="mt-4 overflow-x-auto">
               <table className="w-full min-w-[640px] text-[14px]">
-                <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="py-2 pr-3">{tr("Category", "카테고리")}</th><th className="px-2">{tr("Move", "변화")}</th><th className="px-2">{tr("Share of buying", "판매 점유율")}</th><th className="px-2">{tr("Likely why", "가능한 이유")}</th></tr></thead>
+                <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="py-2 pr-3">{tr("Category", "카테고리")}</th><th className="px-2">{tr("Move", "변화")}</th><th className="px-2">{tr("Share of buying", "판매 점유율")}</th><th className="px-2">{tr("Likely why", "가능한 이유")}</th></tr></thead>
                 <tbody>{moves.map((x) => { const s = shareIn(m.flow, x.subcategory).of(id); return (
                   <tr key={x.key} className="border-b border-line/60 align-top">
                     <td className="py-2 pr-3 font-medium">{catName(x.subcategory)}</td>
@@ -196,7 +196,7 @@ function Product() {
             <div className="text-[14px] font-semibold">{tr(`Offers on ${brand}'s products`, `${brand} 제품 프로모션`)}{own.day ? <span className="font-normal text-muted"> · {dayMonth(own.day)}</span> : null}</div>
             {row?.offer_message && <p className="mt-2 rounded-xl bg-warn-soft px-3 py-2 text-[14px] text-warn">{tr("On this listing today: ", "오늘 이 제품: ")}{row.offer_message}</p>}
             {own.offers.length ? <ul className="mt-2 space-y-2 text-[14px]">{own.offers.slice(0, 6).map((o) => { const c = classifyOffer(o); return (
-              <li key={o.offer_id} className="rounded-xl bg-sunken px-3 py-2"><span className={`mr-1.5 rounded-full px-1.5 py-0.5 text-[11.5px] font-semibold uppercase ${c.brandOwn ? "bg-brand text-on-brand" : "bg-line text-ink-2"}`}>{c.brandOwn ? tr("brand", "브랜드") : tr("Nykaa-wide", "Nykaa 전체")}</span>{(o.description || o.title || "").replace(/\s+/g, " ").slice(0, 140)}</li>); })}</ul>
+              <li key={o.offer_id} className="rounded-xl bg-sunken px-3 py-2"><span className={`mr-1.5 rounded-full px-1.5 py-0.5 text-[12px] font-medium ${c.brandOwn ? "bg-brand text-on-brand" : "bg-line text-ink-2"}`}>{c.brandOwn ? tr("brand", "브랜드") : tr("Nykaa-wide", "Nykaa 전체")}</span>{(o.description || o.title || "").replace(/\s+/g, " ").slice(0, 140)}</li>); })}</ul>
               : <p className="mt-2 text-[14px] text-muted">{own.day ? tr("No offer on its product pages on the latest check.", "최근 확인 시 상품 페이지 프로모션 없음.") : tr("Not among the brands whose offers are read nightly.", "매일 프로모션을 읽는 브랜드가 아님.")}</p>}
             <p className="mt-3 text-[13px] text-muted">{tr("Offers are read nightly since 17 Oct for the focus brands and the 40 brands with most top-100 places.", "10월 17일부터 주요 브랜드와 상위 100위 제품이 많은 40개 브랜드의 프로모션을 매일 수집.")} <Link href="/offers/" className="underline underline-offset-2">{tr("All offers & events", "전체 프로모션·이벤트")}</Link></p>
           </Card>
@@ -256,7 +256,7 @@ function Product() {
         right={main ? <Link href={hero ? `/compare/?cat=${main}&hero=${hero.anchor_product_id}` : `/compare/?cat=${main}`} className="rounded-full bg-brand px-3.5 py-1.5 text-[14px] font-medium text-on-brand">{tr("Head-to-head comparison →", "일대일 비교 →")}</Link> : null}>
         <Card className="overflow-x-auto p-5">
           <table className="w-full min-w-[640px] text-[14px]">
-            <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="py-2 pr-3">{tr("Product", "제품")}</th><th className="px-2">{tr("Rank", "순위")}</th><th className="px-2">{tr("Move", "변화")}</th><th className="px-2">{tr("Price", "가격")}</th><th className="px-2">{tr("Share of buying", "판매 점유율")}</th></tr></thead>
+            <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="py-2 pr-3">{tr("Product", "제품")}</th><th className="px-2">{tr("Rank", "순위")}</th><th className="px-2">{tr("Move", "변화")}</th><th className="px-2">{tr("Price", "가격")}</th><th className="px-2">{tr("Share of buying", "판매 점유율")}</th></tr></thead>
             <tbody>
               {main && share && <tr className="border-b border-line/60 bg-accent-soft/60"><td className="py-2 pr-3 font-semibold">{tr("This product", "이 제품")}</td><td className="px-2 tabular">#{myRank ?? "–"}</td><td className="px-2 tabular">{mv && mv.from !== null && mv.to !== null ? `#${mv.from} → #${mv.to}` : "–"}</td><td className="px-2 tabular">{inr(price)}</td><td className="px-2 tabular">{pct(share.share, 1)}</td></tr>}
               {rivalIds.map((pid) => { const r = rivalRow(pid); const d = m.dims.get(pid); const s = sh?.of(pid); const rm = rivalMove(pid); return (

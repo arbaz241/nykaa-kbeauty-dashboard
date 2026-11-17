@@ -39,7 +39,7 @@ export function TiersAdmin({ known }: { known: string[] }) {
       {msg && <p className={`mt-3 text-[14px] ${msg.ok ? "text-good" : "text-bad"}`}>{msg.text}</p>}
       <Card className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[640px] text-[14px]">
-          <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.06em] text-muted"><th className="px-4 py-2.5">{tr("Brand", "브랜드")}</th><th className="px-3 py-2.5">{tr("Tier", "등급")}</th><th className="px-3 py-2.5">{tr("Group", "그룹")}</th><th className="px-3 py-2.5">{tr("On today’s data", "오늘 데이터에 있음")}</th><th className="px-4 py-2.5 text-right">{tr("Change", "변경")}</th></tr></thead>
+          <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted"><th className="px-4 py-2.5">{tr("Brand", "브랜드")}</th><th className="px-3 py-2.5">{tr("Tier", "등급")}</th><th className="px-3 py-2.5">{tr("Group", "그룹")}</th><th className="px-3 py-2.5">{tr("On today’s data", "오늘 데이터에 있음")}</th><th className="px-4 py-2.5 text-right">{tr("Change", "변경")}</th></tr></thead>
           <tbody>{data.map((r) => {
             const found = known.some((k) => k.toLowerCase().replace(/[^a-z0-9]/g, "") === r.brand.toLowerCase().replace(/[^a-z0-9]/g, ""));
             return (
@@ -86,7 +86,7 @@ export function NotesAdmin() {
       {msg && <p className={`mt-3 text-[14px] ${msg.ok ? "text-good" : "text-bad"}`}>{msg.text}</p>}
       <Card className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[820px] text-[14px]">
-          <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.06em] text-muted"><th className="px-4 py-2.5">{tr("When", "날짜")}</th><th className="px-3 py-2.5">{tr("Type", "유형")}</th><th className="px-3 py-2.5">{tr("What and why", "내용과 원인")}</th><th className="px-3 py-2.5">{tr("Status", "상태")}</th><th className="px-4 py-2.5" /></tr></thead>
+          <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted"><th className="px-4 py-2.5">{tr("When", "날짜")}</th><th className="px-3 py-2.5">{tr("Type", "유형")}</th><th className="px-3 py-2.5">{tr("What and why", "내용과 원인")}</th><th className="px-3 py-2.5">{tr("Status", "상태")}</th><th className="px-4 py-2.5" /></tr></thead>
           <tbody>{[...data].sort((a, b) => b.starts_on.localeCompare(a.starts_on)).map((n) => (
             <tr key={n.id} className="border-b border-line align-top last:border-0">
               <td className="whitespace-nowrap px-4 py-2.5 tabular">{n.starts_on}{n.ends_on ? ` → ${n.ends_on}` : ""}</td>
@@ -98,7 +98,7 @@ export function NotesAdmin() {
           ))}</tbody>
         </table>
       </Card>
-      <form className="mt-4 grid gap-2 rounded-[16px] bg-sunken/50 p-4 md:grid-cols-6" onSubmit={(e) => { e.preventDefault(); if (!f.title.trim()) return; run(() => sb().insert({ ...f, ends_on: f.ends_on || null, brand: f.brand || null, detail: f.detail || null, updated_by: me }), tr("Note added.", "메모 추가 완료.")); setF(blank); }}>
+      <form className="mt-4 grid gap-2 rounded-xl bg-sunken/50 p-4 md:grid-cols-6" onSubmit={(e) => { e.preventDefault(); if (!f.title.trim()) return; run(() => sb().insert({ ...f, ends_on: f.ends_on || null, brand: f.brand || null, detail: f.detail || null, updated_by: me }), tr("Note added.", "메모 추가 완료.")); setF(blank); }}>
         <div className="text-[14px] font-semibold md:col-span-6">{tr("Add a note", "메모 추가")}</div>
         <input type="date" value={f.starts_on} onChange={(e) => setF({ ...f, starts_on: e.target.value })} className={input} aria-label={tr("Starts on", "시작일")} />
         <input type="date" value={f.ends_on} onChange={(e) => setF({ ...f, ends_on: e.target.value })} className={input} aria-label={tr("Ends on (optional)", "종료일 (선택)")} />

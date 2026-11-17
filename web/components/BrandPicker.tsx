@@ -24,7 +24,7 @@ export default function BrandPicker({ focus, all, selected, colors, onToggle, ma
         style={on ? { boxShadow: `inset 0 0 0 1.5px ${c}` } : undefined}>
         <span className="h-2 w-2 rounded-full" style={{ background: on ? c : "#d9d7cf" }} />
         {b}
-        {b === ANCHOR_BRAND && <span className="rounded bg-sunken px-1.5 text-[11.5px] font-semibold uppercase tracking-wide text-muted">{tr("anchor", "기준")}</span>}
+        {b === ANCHOR_BRAND && <span className="rounded bg-sunken px-1.5 text-[13px] font-medium text-muted">{tr("anchor", "기준")}</span>}
         {removable && <span className="text-muted group-hover:text-ink">×</span>}
       </button>
     );

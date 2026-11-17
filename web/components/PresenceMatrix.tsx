@@ -41,7 +41,7 @@ export default function PresenceMatrix({ shelf, catalog, brands, colors, anchor,
             <button key={c} onClick={() => onPick(c)} className="grid w-full items-stretch border-b border-line text-left last:border-0 hover:bg-page/60" style={{ gridTemplateColumns: cols }}>
               <div className="px-5 py-3">
                 <div className="flex items-center justify-between text-[14.5px] font-medium">{CATEGORY_LABEL[c]}<span className="text-[12.5px] font-normal text-muted">{tr("compare →", "비교 →")}</span></div>
-                {gap && <span className="mt-1 inline-block rounded bg-[#fdeee6] px-1.5 text-[11.5px] font-semibold uppercase tracking-[0.05em] text-[#b4501f]">{tr(`${anchor} gap`, `${anchor} 공백`)}</span>}
+                {gap && <span className="mt-1 inline-block rounded bg-[#fdeee6] px-1.5 text-[13px] font-medium text-[#b4501f]">{tr(`${anchor} gap`, `${anchor} 공백`)}</span>}
               </div>
               {brands.map((b) => {
                 const g = shelf.filter((r) => r.subcategory === c && r.brand === b);

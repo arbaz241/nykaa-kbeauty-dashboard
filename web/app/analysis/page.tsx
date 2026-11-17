@@ -155,7 +155,7 @@ function Analysis() {
                 <span className="flex items-start gap-3">
                   <span className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${TONE_DOT[f.tone]}`} />
                   <span className="min-w-0"><span className="block text-[15px] font-medium leading-snug">{f.headline}</span>{f.soWhat && <span className="mt-0.5 block truncate text-[13.5px] text-ink-2">{f.soWhat}</span>}</span>
-                  <span className="ml-auto shrink-0 text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">{TONE_WORD[f.tone]} ›</span>
+                  <span className="ml-auto shrink-0 text-[13px] font-medium text-muted">{TONE_WORD[f.tone]} ›</span>
                 </span>
               </Opens>
             </Card>
@@ -165,7 +165,7 @@ function Analysis() {
           <div className="mt-3">
             <button onClick={() => setShowAll(!showAll)} className="text-[13.5px] font-medium text-accent-strong hover:underline">{showAll ? tr("Hide the other moves", "나머지 숨기기") : tr(`Show ${others.length} more`, `${others.length}건 더 보기`)}</button>
             {showAll && (
-              <ul className="mt-2 space-y-1.5 rounded-[16px] bg-sunken/40 px-5 py-3">
+              <ul className="mt-2 space-y-1.5 rounded-xl bg-sunken/40 px-5 py-3">
                 {others.map((f) => (
                   <li key={f.id} className="flex items-start gap-2 text-[14px] leading-snug">
                     <span className={`mt-[6px] h-2 w-2 shrink-0 rounded-full ${TONE_DOT[f.tone]}`} />
@@ -214,7 +214,7 @@ function Analysis() {
         {gaps.length > 0 && (
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[680px] text-[14px]">
-              <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.08em] text-muted"><th className="px-5 py-2.5">{tr("Category", "카테고리")}</th>{BANDS.map(([l]) => <th key={l} className="px-3 py-2.5">{bandLabel(l)}</th>)}</tr></thead>
+              <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted"><th className="px-5 py-2.5">{tr("Category", "카테고리")}</th>{BANDS.map(([l]) => <th key={l} className="px-3 py-2.5">{bandLabel(l)}</th>)}</tr></thead>
               <tbody>{gaps.map((g) => (
                 <tr key={g.category} className="border-b border-line last:border-0">
                   <td className="px-5 py-2.5 font-medium">{cat(g.category)}</td>
@@ -276,7 +276,7 @@ function CatalogList({ rows }: { rows: CatalogRow[] }) {
       {rows.map((r) => (
         <button key={r.product_id} onClick={() => open({ product_id: r.product_id, name: r.name, brand: r.brand, url: r.url, price: r.price, mrp: r.mrp, rating: r.rating, rating_count: r.rating_count })}
           className="grid w-full grid-cols-[1fr_auto] gap-3 rounded-lg px-2 py-1.5 text-left text-[13.5px] hover:bg-surface">
-          <span className="min-w-0"><span className="text-[12px] font-semibold uppercase tracking-[0.05em] text-ink-2">{r.brand}</span> <span className="block truncate">{shortName(r.name, r.brand)}</span></span>
+          <span className="min-w-0"><span className="text-[13px] font-medium text-ink-2">{r.brand}</span> <span className="block truncate">{shortName(r.name, r.brand)}</span></span>
           <span className="text-right tabular">{inr(r.mrp ?? r.price)}<span className="block text-[12px] text-muted">{r.rating_count ? tr(`${compact(r.rating_count)} ratings`, `평가 ${compact(r.rating_count)}건`) : tr("no ratings", "평가 없음")}</span></span>
         </button>
       ))}

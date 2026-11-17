@@ -125,7 +125,7 @@ export function MoMStrip({ values, win, open = false }: { values: (number | null
   if (!steps.length) return null;
   return (
     <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-line pt-2.5 text-[13.5px] tabular">
-      <span className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted" title={momHelp()}>{tr("Month on month", "전월 대비")}</span>
+      <span className="text-[13px] font-medium text-muted" title={momHelp()}>{tr("Month on month", "전월 대비")}</span>
       {steps.map((s) => <span key={s.month}><span className="text-muted">{monthShort(s.month)}</span> <b className="font-medium">{s.n}</b> <Pct s={s} /></span>)}
     </div>
   );

@@ -203,7 +203,7 @@ function BriefPage() {
         <div className="grid gap-4 lg:grid-cols-2">
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[460px] text-[14px]">
-              <thead><tr className="border-b border-line text-left text-[12px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Year (Apr–Mar)", "연도 (4월–3월)")}</th><th className="px-2 text-right">{tr("Beauty GMV", "뷰티 GMV")}</th><th className="px-2 text-right">{tr("In won", "원화")}</th><th className="px-2">{tr("Growth", "성장률")}</th><th className="px-2 pr-4" /></tr></thead>
+              <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">{tr("Year (Apr–Mar)", "연도 (4월–3월)")}</th><th className="px-2 text-right">{tr("Beauty GMV", "뷰티 GMV")}</th><th className="px-2 text-right">{tr("In won", "원화")}</th><th className="px-2">{tr("Growth", "성장률")}</th><th className="px-2 pr-4" /></tr></thead>
               <tbody>
                 {years.map((y) => (
                   <tr key={y.fy} className="border-b border-line/60">
@@ -220,7 +220,7 @@ function BriefPage() {
           </Card>
           <Card className="overflow-x-auto">
             <table className="w-full min-w-[460px] text-[14px]">
-              <thead><tr className="border-b border-line text-left text-[12px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Quarter", "분기")}</th><th className="px-2 text-right">{tr("Beauty GMV", "뷰티 GMV")}</th><th className="px-2 text-right">{tr("In won", "원화")}</th><th className="px-2">{tr("Nykaa vs a year earlier", "Nykaa 전년 대비")}</th><th className="px-2 pr-4" /></tr></thead>
+              <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">{tr("Quarter", "분기")}</th><th className="px-2 text-right">{tr("Beauty GMV", "뷰티 GMV")}</th><th className="px-2 text-right">{tr("In won", "원화")}</th><th className="px-2">{tr("Nykaa vs a year earlier", "Nykaa 전년 대비")}</th><th className="px-2 pr-4" /></tr></thead>
               <tbody>{quarters.map((q) => (
                 <Fragment key={q.fy}>
                   <tr className={`${q.note ? "" : "border-b border-line/60"}`}>
@@ -243,13 +243,13 @@ function BriefPage() {
         <div className="grid gap-3 md:grid-cols-2">
           {findings.map((f) => (
             <Card key={f.key} className="flex flex-col px-5 py-4">
-              <div className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-brand-2">{f.topic}</div>
+              <div className="text-[13px] font-medium text-brand-2">{f.topic}</div>
               <div className="mt-1 flex items-start gap-4">
                 {f.big && <div className="shrink-0 font-display text-[30px] font-semibold leading-none tabular">{f.big}</div>}
                 <p className="text-[14.5px] leading-relaxed text-ink">{f.ours}</p>
               </div>
               <div className="mt-3 rounded-xl bg-sunken px-4 py-3 text-[14px] leading-relaxed text-ink-2">
-                <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Nykaa's documents", "Nykaa 공식 자료")}</div>
+                <div className="mb-1 text-[13px] font-medium text-muted">{tr("Nykaa's documents", "Nykaa 공식 자료")}</div>
                 {f.nykaa} <PdfLink href={f.url}>{f.doc}</PdfLink>
               </div>
             </Card>
@@ -262,10 +262,10 @@ function BriefPage() {
         <div className="grid gap-5">
           {groups.map((g, gi) => (
             <div key={g.title}>
-              <div className="mb-2 flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted"><span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-[12px] text-on-brand">{gi + 1}</span>{g.title}</div>
+              <div className="mb-2 flex items-center gap-2 text-[13px] font-medium text-muted"><span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-[12px] text-on-brand">{gi + 1}</span>{g.title}</div>
               <ol className="grid gap-2">
                 {g.items.map((s) => (
-                  <li key={s.key} className="rounded-[16px] bg-surface px-5 py-3.5 shadow-card ring-1 ring-line">
+                  <li key={s.key} className="rounded-xl bg-surface px-5 py-3.5 shadow-card ring-1 ring-line">
                     <div className="flex items-start gap-4">
                       <span className="min-w-0 flex-1 text-[15.5px] leading-relaxed">{s.text}</span>
                       {s.detail && <DetailsButton open={open === s.key} onClick={() => setOpen(open === s.key ? null : s.key)} />}

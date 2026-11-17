@@ -29,7 +29,7 @@ function sizesDetail(p: ProductFacts, std: number | null, perSheet = false) {
     body: (<>
       {p.sizes.length ? (
         <table className="w-full text-left text-[13.5px] tabular">
-          <thead><tr className="border-b border-line text-[12px] uppercase tracking-[0.08em] text-muted"><th className="py-1.5 font-semibold">{tr("Size", "용량")}</th><th className="font-semibold">{tr("MRP", "정가")}</th><th className="font-semibold">{tr("Per 100 ml/g", "100 ml/g당")}</th><th className="font-semibold">{tr("Sells at", "판매가")}</th></tr></thead>
+          <thead><tr className="border-b border-line text-[13px] text-muted"><th className="py-1.5 font-semibold">{tr("Size", "용량")}</th><th className="font-semibold">{tr("MRP", "정가")}</th><th className="font-semibold">{tr("Per 100 ml/g", "100 ml/g당")}</th><th className="font-semibold">{tr("Sells at", "판매가")}</th></tr></thead>
           <tbody>{p.sizes.map((s) => (
             <tr key={s.pack + s.mrp} className={`border-b border-line last:border-0 ${p.sizeUsed && s.ml === p.sizeUsed.ml ? "font-semibold" : ""}`}>
               <td className="py-1.5">{s.pack}{s.ml !== null && s.ml < 15 ? <span className="ml-1 text-[12px] font-normal text-muted">{tr("mini", "미니")}</span> : null}</td>

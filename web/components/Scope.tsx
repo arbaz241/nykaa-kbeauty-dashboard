@@ -46,13 +46,13 @@ const depths = (s: Scope) => [
 /** The Brief's opening: brands and products at three depths, with origin splits. */
 export function ScopePanel() {
   const s = useScope();
-  if (!s) return <div className="h-[260px] animate-pulse rounded-[18px] bg-sunken" />;
+  if (!s) return <div className="h-[260px] animate-pulse rounded-2xl bg-sunken" />;
   return (
-    <div className="rounded-[20px] bg-sunken/60 p-3 md:p-4">
+    <div className="rounded-2xl bg-sunken/60 p-3 md:p-4">
       <div className="px-2 pb-3 text-[14px] text-ink-2">{tr(<>Everything below is inside the same <b className="text-ink">{s.lists} Nykaa categories</b>. Step 2 is taken from step 1. Step 3 is a deeper read of chosen products, not a smaller slice of step 2.</>, <>아래 숫자는 모두 같은 <b className="text-ink">Nykaa 카테고리 {s.lists}개</b> 안. 2단계는 1단계에서 추린 것, 3단계는 고른 제품을 깊이 읽는 것(2단계의 일부가 아님).</>)}</div>
       <div className="grid gap-3 lg:grid-cols-3">
         {depths(s).map((d, i) => (
-          <div key={d.key} className="relative flex flex-col rounded-[16px] bg-surface px-5 py-4 shadow-card ring-1 ring-line">
+          <div key={d.key} className="relative flex flex-col rounded-xl bg-surface px-5 py-4 shadow-card ring-1 ring-line">
             {i === 1 && <span aria-hidden className="absolute -left-[13px] top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 place-items-center rounded-full bg-surface text-[14px] text-muted ring-1 ring-line lg:grid">›</span>}
             <div className="flex items-center gap-2 text-[14px] font-semibold"><span className="grid h-5 w-5 place-items-center rounded-full bg-brand text-[12px] text-on-brand">{i + 1}</span>{d.title}</div>
             <div className="mt-3 grid grid-cols-2 gap-3">
@@ -73,9 +73,9 @@ export function ScopePanel() {
 export function ScopeLine({ uses, measure }: { uses: ScopeKey[]; measure: React.ReactNode }) {
   const s = useScope();
   return (
-    <div className="mt-5 rounded-[16px] bg-sunken/70 px-4 py-3 text-[13.5px] leading-snug">
+    <div className="mt-5 rounded-xl bg-sunken/70 px-4 py-3 text-[13.5px] leading-snug">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
-        <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{s ? tr(`What we track · ${s.lists} categories`, `추적 범위 · 카테고리 ${s.lists}개`) : tr("What we track", "추적 범위")}</span>
+        <span className="mr-1 text-[13px] font-medium text-muted">{s ? tr(`What we track · ${s.lists} categories`, `추적 범위 · 카테고리 ${s.lists}개`) : tr("What we track", "추적 범위")}</span>
         {s ? depths(s).map((d, i) => (
           <span key={d.key} title={d.what} className={`rounded-full px-2.5 py-0.5 ${uses.includes(d.key) ? "bg-brand text-on-brand" : "text-ink-2 ring-1 ring-line"}`}>
             {i + 1}. {d.title}: <b className="tabular">{n(d.brands)}</b> {tr("brands", "브랜드")} · <b className="tabular">{n(d.products)}</b> {tr("products", "제품")}

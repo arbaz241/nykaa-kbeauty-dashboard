@@ -67,7 +67,7 @@ export function ProductQuick({ pid, cat }: { pid: string; cat: string }) {
     <Panel links={<><Link href={productHref(pid, cat)} className={goBtn}>{tr("Full product page →", "제품 전체 페이지 →")}</Link>{brand && <Link href={brandHref(brand)} className={goBtn2}>{tr(`Full ${brand} page →`, `${brand} 전체 페이지 →`)}</Link>}</>}>
       <div className="grid gap-4 text-[14px] sm:grid-cols-[auto_1fr]">
         <div>
-          <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{tr(`Rank, ${spanLabel(m.period.days)}`, `순위, ${spanLabel(m.period.days)}`)}</div>
+          <div className="text-[13px] font-medium text-muted">{tr(`Rank, ${spanLabel(m.period.days)}`, `순위, ${spanLabel(m.period.days)}`)}</div>
           <Sparkline values={spark} color="#0e3b2e" width={170} height={40} />
           <div className="mt-1 tabular text-ink-2">{mv && mv.from !== null && mv.to !== null ? <>#{mv.from} → <b className="text-ink">#{mv.to}</b></> : mv?.entered ? tr(`new in the top 100 at #${mv.to}`, `상위 100위 신규 진입 #${mv.to}`) : row ? `#${row.rank}` : tr("not on the list now", "현재 목록 밖")}</div>
           {row?.nykaa_rank && row.nykaa_rank !== row.rank ? <div className="text-[12.5px] text-muted">{tr(`#${row.nykaa_rank} on Nykaa's page`, `Nykaa 페이지 #${row.nykaa_rank}`)}</div> : null}

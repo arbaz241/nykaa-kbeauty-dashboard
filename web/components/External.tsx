@@ -28,7 +28,7 @@ export function useNewsFor(brand: string | null, window?: { from: string; to: st
 }
 
 export function ExternalTag() {
-  return <span className="mr-1.5 inline-flex shrink-0 items-center rounded-full bg-warn-soft px-1.5 py-px text-[11px] font-semibold uppercase tracking-[0.06em] text-warn ring-1 ring-warn/30">{tr("External", "외부")}</span>;
+  return <span className="mr-1.5 inline-flex shrink-0 items-center rounded-full bg-warn-soft px-1.5 py-px text-[13px] font-medium text-warn ring-1 ring-warn/30">{tr("External", "외부")}</span>;
 }
 
 /** A short list of a brand's outside headlines about India; nothing when there are none. */

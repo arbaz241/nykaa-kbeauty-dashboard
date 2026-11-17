@@ -78,7 +78,7 @@ export default function People() {
       </div>
       <Card className="mt-3 overflow-x-auto">
         <table className="w-full min-w-[1000px] text-[14px]">
-          <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
+          <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted">
             <th className="px-4 py-3">{tr("Account", "계정")}</th><th className="px-3 py-3">{tr("Account id", "계정 ID")}</th><th className="px-3 py-3">{tr("Joined (IST)", "가입 (인도 시간)")}</th>
             <th className="px-3 py-3">{tr("Last active", "최근 활동")}</th><th className="px-3 py-3 text-right">{tr("Pages opened (30 days)", "열어 본 페이지 (30일)")}</th><th className="px-3 py-3">{tr("Last page", "마지막 페이지")}</th><th className="px-4 py-3 text-right">{tr("Controls", "관리")}</th>
           </tr></thead>
@@ -89,7 +89,7 @@ export default function People() {
                 <tr key={p.id} className={`border-b border-line/70 align-top ${p.blocked ? "bg-[#fdf3ef]" : ""}`}>
                   <td className="px-4 py-2.5">
                     <div className="font-medium">{p.email}</div>
-                    <div className="mt-1 flex flex-wrap gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.04em]">
+                    <div className="mt-1 flex flex-wrap gap-1.5 text-[13px] font-medium">
                       {self && <span className="rounded bg-sunken px-1.5 py-0.5 text-ink-2">{tr("you", "나")}</span>}
                       {p.is_admin && <span className="rounded bg-brand px-1.5 py-0.5 text-on-brand">{tr("admin", "관리자")}</span>}
                       {p.blocked && <span className="rounded bg-bad px-1.5 py-0.5 text-white">{tr("blocked", "차단됨")}</span>}

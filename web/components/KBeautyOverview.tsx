@@ -115,10 +115,10 @@ export function KSummary({ k, anchor }: { k: KBeauty; anchor: string }) {
   return (
     <Verdict eyebrow={tr("K-beauty on Nykaa", "Nykaa의 K-뷰티")}
       points={[
-        tr(<><b className="text-on-brand">{k.brands.length} Korean brands</b> have {k.products} products in today&rsquo;s top 100s.</>, <><b className="text-on-brand">K-뷰티 브랜드 {k.brands.length}곳</b>, 오늘 상위 100위 제품 {k.products}개.</>),
-        lead && tr(<><b className="text-on-brand">#1 Korean brand:</b> {lead.b}, {pct(lead.ofKorean, 0)} of all K-beauty{lead.best ? <>, led by {short(lead.best.name, lead.b)}</> : null}.</>, <><b className="text-on-brand">K-뷰티 1위:</b> {lead.b}, K-뷰티 전체의 {pct(lead.ofKorean, 0)}{lead.best ? <> · 대표 {short(lead.best.name, lead.b)}</> : null}.</>),
-        k.kGrowth !== null && tr(<><b className="text-on-brand">Growth:</b> Korean products&rsquo; reviews {signed(k.kGrowth)} vs {signed(k.allGrowth)} for everything we follow ({k.recentLabel} vs a year earlier).</>, <><b className="text-on-brand">성장:</b> K-뷰티 제품 리뷰 {signed(k.kGrowth)}, 추적 제품 전체 {signed(k.allGrowth)} ({k.recentLabel}, 전년 대비).</>),
-        me && all.place && tr(<><b className="text-on-brand">{anchor}:</b> #{all.place} of {all.of} Korean brands{skin.place ? ` (#${skin.place} of ${skin.of} in skincare)` : ""}, {pct(me.ofKorean, 1)} of all K-beauty.</>, <><b className="text-on-brand">{anchor}:</b> K-뷰티 브랜드 {all.of}곳 중 {all.place}위{skin.place ? ` (스킨케어 ${skin.of}곳 중 ${skin.place}위)` : ""}, K-뷰티 전체의 {pct(me.ofKorean, 1)}.</>),
+        tr(<><b className="font-semibold text-ink">{k.brands.length} Korean brands</b> have {k.products} products in today&rsquo;s top 100s.</>, <><b className="font-semibold text-ink">K-뷰티 브랜드 {k.brands.length}곳</b>, 오늘 상위 100위 제품 {k.products}개.</>),
+        lead && tr(<><b className="font-semibold text-ink">#1 Korean brand:</b> {lead.b}, {pct(lead.ofKorean, 0)} of all K-beauty{lead.best ? <>, led by {short(lead.best.name, lead.b)}</> : null}.</>, <><b className="font-semibold text-ink">K-뷰티 1위:</b> {lead.b}, K-뷰티 전체의 {pct(lead.ofKorean, 0)}{lead.best ? <> · 대표 {short(lead.best.name, lead.b)}</> : null}.</>),
+        k.kGrowth !== null && tr(<><b className="font-semibold text-ink">Growth:</b> Korean products&rsquo; reviews {signed(k.kGrowth)} vs {signed(k.allGrowth)} for everything we follow ({k.recentLabel} vs a year earlier).</>, <><b className="font-semibold text-ink">성장:</b> K-뷰티 제품 리뷰 {signed(k.kGrowth)}, 추적 제품 전체 {signed(k.allGrowth)} ({k.recentLabel}, 전년 대비).</>),
+        me && all.place && tr(<><b className="font-semibold text-ink">{anchor}:</b> #{all.place} of {all.of} Korean brands{skin.place ? ` (#${skin.place} of ${skin.of} in skincare)` : ""}, {pct(me.ofKorean, 1)} of all K-beauty.</>, <><b className="font-semibold text-ink">{anchor}:</b> K-뷰티 브랜드 {all.of}곳 중 {all.place}위{skin.place ? ` (스킨케어 ${skin.of}곳 중 ${skin.place}위)` : ""}, K-뷰티 전체의 {pct(me.ofKorean, 1)}.</>),
       ].filter(Boolean) as React.ReactNode[]}>
       {tr(<>Korean brands take about {pct(k.kShare, 0)} of all buying in our {CATEGORIES.length} categories{biggest ? <>; {catName(biggest.cat).toLowerCase()} is their biggest category, {pct(biggest.kValue / (k.kValue || 1), 0)} of everything they sell here</> : null}.</>,
         <>추적 {CATEGORIES.length}개 카테고리 전체 판매 중 K-뷰티 약 {pct(k.kShare, 0)}{biggest ? <>. 최대 카테고리 {catName(biggest.cat)}, K-뷰티 판매의 {pct(biggest.kValue / (k.kValue || 1), 0)}</> : null}.</>)}
@@ -155,7 +155,7 @@ export function KRanking({ k, anchor }: { k: KBeauty; anchor: string }) {
       <Fragment key={r.b}>
         <tr className={`border-b border-line/60 align-top ${same(r.b, anchor) ? "bg-accent-soft" : ""}`}>
           <td className="px-4 py-2.5 tabular text-muted">{i + 1}</td>
-          <td className="px-2 py-2.5 font-medium">{r.b}{same(r.b, anchor) && <span className="ml-1.5 rounded bg-brand px-1.5 py-px text-[11px] font-semibold uppercase text-on-brand">{tr("ours", "자사")}</span>}</td>
+          <td className="px-2 py-2.5 font-medium">{r.b}{same(r.b, anchor) && <span className="ml-1.5 rounded bg-brand px-1.5 py-px text-[12px] font-medium text-on-brand">{tr("ours", "자사")}</span>}</td>
           <td className="px-2 py-2.5"><span className="flex items-center gap-2"><b className="w-12 tabular">{pct(share, 1)}</b><span className="h-2 w-24 rounded-full bg-sunken"><span className="block h-2 rounded-full bg-brand/70" style={{ width: `${(share / maxOf) * 100}%` }} /></span></span></td>
           <td className="px-2 py-2.5 tabular text-ink-2">{pct(skin ? r.skinValue / (k.allValue || 1) : r.ofAll, 1)}</td>
           <td className="px-2 py-2.5 tabular">{r.places}</td>
@@ -175,7 +175,7 @@ export function KRanking({ k, anchor }: { k: KBeauty; anchor: string }) {
         <><Def k="ratingFlow">판매 점유율</Def>({k.span}) 순, {skin ? "Nykaa 스킨 메뉴 " : ""}카테고리 합산. <b>K-뷰티 중</b> = K-뷰티 브랜드 전체(= 100%) 중 비중. <b>전체 중</b> = 추적 {CATEGORIES.length}개 카테고리 전체 판매(모든 국적) 중 비중. 주력 카테고리: 카테고리 점유율이 가장 큰 곳. 리뷰 성장: 동일 제품 최근 3개월 vs 전년(추정 = 과거 리뷰가 안 보이는 대형 제품 포함). <TrackedLink />({signed(k.allGrowth)})보다 빠르면 초록.</>)}>
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[960px] text-[14px]">
-          <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">#</th><th className="px-2">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Of all K-beauty", "K-뷰티 중")}</th><th className="px-2">{tr("Of all buying", "전체 중")}</th><th className="px-2">{tr("Top-100 products", "상위 100위 제품")}</th><th className="px-2">{tr("Strongest category", "주력 카테고리")}</th><th className="px-2">{tr("Best seller", "베스트셀러")}</th><th className="px-2">{tr("Review growth", "리뷰 성장")}</th><th className="px-4" /></tr></thead>
+          <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">#</th><th className="px-2">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Of all K-beauty", "K-뷰티 중")}</th><th className="px-2">{tr("Of all buying", "전체 중")}</th><th className="px-2">{tr("Top-100 products", "상위 100위 제품")}</th><th className="px-2">{tr("Strongest category", "주력 카테고리")}</th><th className="px-2">{tr("Best seller", "베스트셀러")}</th><th className="px-2">{tr("Review growth", "리뷰 성장")}</th><th className="px-4" /></tr></thead>
           <tbody>
             {shown.map((r) => r === "gap"
               ? <tr key="gap" className="border-b border-line/60"><td colSpan={9} className="px-4 py-2"><button onClick={() => setMore(true)} className="text-[13.5px] font-medium text-accent-strong">{tr(`… #16–#${ai}: ${ai - 15} more brand${ai - 15 === 1 ? "" : "s"} (show)`, `… 16–${ai}위: ${ai - 15}곳 더 보기`)}</button></td></tr>
@@ -204,7 +204,7 @@ export function KCategories({ k, anchor }: { k: KBeauty; anchor: string }) {
         <><b>K-뷰티 점유율</b> = 카테고리 전체 <Def k="ratingFlow">판매</Def>(={k.span}, 모든 브랜드 100%) 중 K-뷰티 비중. K-뷰티 1위: 카테고리 전체 중 점유율. {anchor}: 그 카테고리 K-뷰티 브랜드 중 순위.</>)}>
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[880px] text-[14px]">
-          <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Category", "카테고리")}</th><th className="px-2">{tr("K-beauty share", "K-뷰티 점유율")}</th><th className="px-2">{tr("In the top 100", "상위 100위")}</th><th className="px-2">{tr("Leading Korean brand", "K-뷰티 1위")}</th><th className="px-2">{anchor}</th><th className="px-4" /></tr></thead>
+          <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">{tr("Category", "카테고리")}</th><th className="px-2">{tr("K-beauty share", "K-뷰티 점유율")}</th><th className="px-2">{tr("In the top 100", "상위 100위")}</th><th className="px-2">{tr("Leading Korean brand", "K-뷰티 1위")}</th><th className="px-2">{anchor}</th><th className="px-4" /></tr></thead>
           <tbody>{k.cats.map((c) => {
             const lead = c.korean[0]; const a = c.anchor;
             return (
@@ -219,8 +219,8 @@ export function KCategories({ k, anchor }: { k: KBeauty; anchor: string }) {
                 </tr>
                 {open === c.cat && lead && <tr><td colSpan={6} className="px-4 pb-3">
                   <div className="grid gap-3 lg:grid-cols-2">
-                    <div><div className="mt-2 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-muted">{tr("Leading Korean product", "K-뷰티 1위 제품")}</div><ProductQuick pid={lead.best.product_id} cat={c.cat} /></div>
-                    <div><div className="mt-2 text-[12.5px] font-semibold uppercase tracking-[0.08em] text-muted">{tr(`${anchor}'s best here`, `${anchor} 대표 제품`)}</div>{a.best ? <ProductQuick pid={a.best.product_id} cat={c.cat} /> : <p className="mt-2 rounded-2xl bg-page px-4 py-3 text-[14px] text-muted ring-1 ring-line">{tr("No product with buying counted here.", "판매가 집계된 제품 없음.")}</p>}</div>
+                    <div><div className="mt-2 text-[13px] font-medium text-muted">{tr("Leading Korean product", "K-뷰티 1위 제품")}</div><ProductQuick pid={lead.best.product_id} cat={c.cat} /></div>
+                    <div><div className="mt-2 text-[13px] font-medium text-muted">{tr(`${anchor}'s best here`, `${anchor} 대표 제품`)}</div>{a.best ? <ProductQuick pid={a.best.product_id} cat={c.cat} /> : <p className="mt-2 rounded-2xl bg-page px-4 py-3 text-[14px] text-muted ring-1 ring-line">{tr("No product with buying counted here.", "판매가 집계된 제품 없음.")}</p>}</div>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-1.5 text-[13px] text-ink-2">{tr("Korean brands here (share of the category): ", "이 카테고리 K-뷰티 브랜드 (카테고리 점유율): ")}{c.korean.slice(0, 10).map((x, i) => <span key={x.brand}>{i ? " · " : ""}<b className={same(x.brand, anchor) ? "text-accent-strong" : "font-medium"}>{x.brand}</b> {pct(x.share, 1)}</span>)}</div>
                 </td></tr>}
@@ -254,7 +254,7 @@ export function GoodToKnow({ items }: { items: Good[] }) {
     <ActionSection id="good" kicker={tr("Good to know", "주목할 점")} title={items.length ? tr("What's new or worth watching in K-beauty.", "K-뷰티 신규·주목 동향.") : tr("Nothing new stands out today.", "오늘은 눈에 띄는 변화 없음.")}>
       <div className="grid gap-3 md:grid-cols-2">
         {items.map((s, i) => (
-          <a key={i} href={s.href} className="lift relative block overflow-hidden rounded-[16px] bg-surface px-5 py-3.5 shadow-card ring-1 ring-line">
+          <a key={i} href={s.href} className="lift relative block overflow-hidden rounded-xl bg-surface px-5 py-3.5 shadow-card ring-1 ring-line">
             <span className={`absolute left-0 top-0 h-full w-1 ${s.tone === "good" ? "bg-good" : s.tone === "bad" ? "bg-bad" : "bg-accent-strong"}`} />
             <div className="text-[15px] font-semibold leading-snug">{s.what}</div>
             <div className="mt-1 text-[13.5px] leading-snug text-ink-2">{s.why}</div>

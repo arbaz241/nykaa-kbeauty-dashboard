@@ -25,20 +25,17 @@ export function SectionNav({ items }: { items: NavItem[] }) {
     return () => io.disconnect();
   }, [items]);
   return (
-    <nav data-section-nav aria-label={tr("On this page", "이 페이지 목차")} className="sticky top-16 z-20 -mx-6 mt-5 border-b border-line bg-page/95 px-6 backdrop-blur-md">
-      <div className="flex items-center gap-3 overflow-x-auto">
-        <span className="shrink-0 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-muted">{tr("On this page", "이 페이지")}</span>
-        <ol className="flex">
-          {/* the label stays the link's last child: Shell reads it for the trail */}
-          {items.map((i, n) => (
-            <li key={i.id}><a href={`#${i.id}`} aria-current={active === i.id ? "true" : undefined}
-              className={`relative flex items-center gap-2 whitespace-nowrap px-3 py-3 text-[14px] transition ${active === i.id ? "font-semibold text-ink" : "text-ink-2 hover:text-ink"}`}>
-              <span className={`grid h-5 w-5 place-items-center rounded-full text-[11.5px] font-semibold tabular transition ${active === i.id ? "bg-brand text-on-brand" : "bg-tea-soft text-brand-2 ring-1 ring-tea"}`}>{n + 1}</span>
-              <span className={`absolute inset-x-3 -bottom-px h-[2px] rounded-full bg-brand transition-opacity ${active === i.id ? "opacity-100" : "opacity-0"}`} />{i.label}
-            </a></li>
-          ))}
-        </ol>
-      </div>
+    <nav data-section-nav aria-label={tr("On this page", "이 페이지 목차")} className="sticky top-14 z-20 -mx-5 mt-4 border-b border-line bg-page/90 px-5 backdrop-blur-md md:-mx-8 md:px-8">
+      <ol className="flex gap-1 overflow-x-auto">
+        {/* the label stays the link's last child: Shell reads it for the trail */}
+        {items.map((i, n) => (
+          <li key={i.id}><a href={`#${i.id}`} aria-current={active === i.id ? "true" : undefined}
+            className={`relative flex items-center gap-2 whitespace-nowrap px-3 py-3.5 text-[14px] transition ${active === i.id ? "font-medium text-ink" : "text-muted hover:text-ink"}`}>
+            <span className={`text-[12px] tabular ${active === i.id ? "text-brand-2" : "text-faint"}`}>{n + 1}</span>
+            <span className={`absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-ink transition-opacity ${active === i.id ? "opacity-100" : "opacity-0"}`} />{i.label}
+          </a></li>
+        ))}
+      </ol>
     </nav>
   );
 }
@@ -48,11 +45,11 @@ export function ActionSection({ id, kicker, title, note, children, right }: {
   id: string; kicker: string; title: React.ReactNode; note?: React.ReactNode; children: React.ReactNode; right?: React.ReactNode;
 }) {
   return (
-    <section id={id} className="mt-16 scroll-mt-32 border-t border-line pt-10">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div className="max-w-[940px]">
-          <div className="flex items-center gap-2.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-2"><span className="chapter-no grid h-6 min-w-6 place-items-center rounded-full bg-tea px-1.5 text-[12.5px] font-bold tracking-normal text-brand tabular" />{kicker}</div>
-          <h2 className="mt-3 font-serif text-[24px] font-medium leading-[1.22] tracking-[-0.012em] md:text-[29px]">{title}</h2>
+    <section id={id} className="mt-14 scroll-mt-28 border-t border-line pt-9">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div className="max-w-[900px]">
+          <div className="flex items-center gap-2 text-[13.5px] font-medium text-brand-2"><span className="chapter-no grid h-5 min-w-5 place-items-center rounded-md bg-brand px-1 text-[11.5px] font-semibold text-on-brand tabular" />{kicker}</div>
+          <h2 className="mt-2 text-[21px] font-semibold leading-[1.3] tracking-[-0.022em] md:text-[24px]">{title}</h2>
           {/* owner 21 Oct 2026: "too much information in every place… make it clickable, information when needed": the
               method note under every section title is one click away instead of always on the page */}
           {note && (
@@ -75,9 +72,8 @@ export function ActionSection({ id, kicker, title, note, children, right }: {
 export function Finding({ label, children, tone, href }: { label: string; children: React.ReactNode; tone?: "good" | "bad"; href?: string }) {
   const bar = tone === "good" ? "bg-good" : tone === "bad" ? "bg-bad" : "bg-line-2";
   const body = (
-    <div className={`relative h-full overflow-hidden rounded-[16px] bg-surface px-5 py-4 shadow-card ring-1 ring-line ${href ? "lift" : ""}`}>
-      <span className={`absolute left-0 top-0 h-full w-1 ${bar}`} />
-      <div className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{label}</div>
+    <div className={`relative h-full overflow-hidden rounded-xl bg-surface px-5 py-4 ring-1 ring-line ${href ? "lift" : ""}`}>
+      <div className="flex items-center gap-2 text-[13px] font-medium text-muted"><span className={`h-2 w-2 rounded-full ${bar}`} />{label}</div>
       <div className="mt-1.5 text-[15px] leading-snug">{children}</div>
       {href && <div className="mt-2 text-[13px] font-medium text-accent-strong">{tr("See section ↓", "해당 섹션 보기 ↓")}</div>}
     </div>
@@ -109,7 +105,7 @@ export function Bar({ v, max, color = "var(--color-brand)" }: { v: number | null
 }
 
 export function Lead() {
-  return <span className="ml-1.5 rounded-full bg-accent px-1.5 py-px align-middle text-[10.5px] font-semibold uppercase tracking-wide text-ink">{tr("lead", "선두")}</span>;
+  return <span className="ml-1.5 rounded-md bg-accent-soft px-1.5 py-px align-middle text-[11.5px] font-medium text-accent-strong ring-1 ring-accent">{tr("lead", "선두")}</span>;
 }
 
 /** Long explanation: first sentence, the rest one click away in place (never cut mid-word). */

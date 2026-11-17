@@ -61,7 +61,7 @@ export default function Login() {
           <span className="grid h-6 w-6 place-items-center rounded-md bg-ink font-display text-[15px] font-bold leading-none text-white">N</span>
           <span className="font-display text-[16px] font-semibold tracking-tight">Nykaa Market Intelligence</span>
         </div>
-        <h1 className="font-serif text-[34px] font-medium tracking-[-0.015em]">{TITLE()[mode]}</h1>
+        <h1 className="text-[34px] font-semibold tracking-[-0.025em]">{TITLE()[mode]}</h1>
         <p className="mt-2 text-sm text-ink-2">{tr("Brand and product intelligence for beauty on Nykaa India.", "Nykaa 인도 뷰티 시장의 브랜드·제품 인텔리전스")}</p>
         <form onSubmit={submit} className="mt-8 space-y-3">
           {mode !== "reset" && (

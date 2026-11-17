@@ -26,7 +26,7 @@ export function BrandSelect({ value, onChange, tiers, all, label = tr("Seen from
     <div className="relative">
       <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-2 rounded-full bg-surface px-3.5 py-2 text-[14.5px] ring-1 ring-line hover:ring-line-2">
         <span className="text-muted">{label}</span><b className="font-semibold">{value}</b>
-        {!tiers.inSet(value) && <span className="rounded bg-sunken px-1.5 text-[11.5px] font-semibold uppercase text-muted">{tr("scorecard", "간이 평가")}</span>}
+        {!tiers.inSet(value) && <span className="rounded bg-sunken px-1.5 text-[12px] font-medium text-muted">{tr("scorecard", "간이 평가")}</span>}
         <span className="text-muted">▾</span>
       </button>
       {open && (
@@ -43,7 +43,7 @@ export function BrandSelect({ value, onChange, tiers, all, label = tr("Seen from
               <Opt b={tiers.pinned} on={tiers.pinned === value} onPick={pick} tag={tr("pinned", "고정")} />
               {groups.map(({ g, brands }) => (
                 <div key={g} className="mt-2">
-                  <div className="px-2 pb-1 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Focus", "주요")} · {GROUP_LABEL[g]}</div>
+                  <div className="px-2 pb-1 text-[13px] font-medium text-muted">{tr("Focus", "주요")} · {GROUP_LABEL[g]}</div>
                   {brands.map((b) => <Opt key={b} b={b} on={b === value} onPick={pick} />)}
                 </div>
               ))}

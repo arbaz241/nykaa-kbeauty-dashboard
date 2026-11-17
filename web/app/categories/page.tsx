@@ -118,7 +118,7 @@ function AllView({ m, onPick, span }: { m: M; onPick: (c: string) => void; span:
           <>추적 {CATEGORIES.length}개 카테고리 전체 <Def k="ratingFlow">판매</Def>(= 100%) 중 비중 순, {monthsName(span.start, span.end)}: 스킨케어 {pct(skin, 0)}, 메이크업 {pct(1 - skin, 0)}. 상위 100위 브랜드 = 오늘 해당 카테고리 상위 100위에 제품이 있는 브랜드 (순위와 무관한 전체 판매 브랜드 수는 카테고리 페이지에). 선두·K-뷰티 1위·상위 5개: 카테고리 점유율. 상위 5개 수치를 누르면 브랜드명, 베스트셀러는 Nykaa에서 열림.</>)}>
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[1080px] text-[14px]">
-            <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted">
+            <thead><tr className="border-b border-line text-left text-[13px] text-muted">
               <th className="px-4 py-2.5">#</th><th className="px-2">{tr("Category", "카테고리")}</th><th className="px-2">{tr("Share of all buying", "전체 판매 비중")}</th><th className="px-2">{tr("Brands in the top 100", "상위 100위 브랜드")}</th>
               <th className="px-2">{tr("Leading brand", "선두 브랜드")}</th><th className="px-2">{tr("Leading Korean brand", "K-뷰티 1위")}</th><th className="px-2">{tr("Top 5 brands", "상위 5개")}</th><th className="px-2">{tr("Best-selling product", "최다 판매 제품")}</th><th className="px-4" /></tr></thead>
             <tbody>{rows.map((r, i) => (
@@ -158,7 +158,7 @@ function OriginsSection({ rows, span }: { rows: { c: string; agg: Map<string, { 
       note={tr(`Each bar is one category's share of buying by brand origin (${dayMonth(span.start)}–${dayMonth(span.end)}). Origin is where the brand is from; Indian brands "formulated in Korea" count as Indian.`, `막대 = 카테고리별 브랜드 국적의 판매 점유율 (${dayMonth(span.start)}–${dayMonth(span.end)}). 국적은 브랜드 본사 기준, "한국 제조" 인도 브랜드는 인도로 분류.`)}>
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[760px] text-[14px]">
-          <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Category", "카테고리")}</th><th className="px-2">{tr("Share of buying by origin", "국적별 판매 점유율")}</th><th className="px-2">{tr("Korean", "K-뷰티")}</th><th className="px-2 pr-4">{tr("Top Korean brand", "K-뷰티 1위")}</th></tr></thead>
+          <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">{tr("Category", "카테고리")}</th><th className="px-2">{tr("Share of buying by origin", "국적별 판매 점유율")}</th><th className="px-2">{tr("Korean", "K-뷰티")}</th><th className="px-2 pr-4">{tr("Top Korean brand", "K-뷰티 1위")}</th></tr></thead>
           <tbody>{rows.filter((r) => r.tot > 0).map((r) => (
             <tr key={r.c} className="border-b border-line/60 last:border-0">
               <td className="px-4 py-2.5 font-medium">{catName(r.c)}</td>
@@ -242,14 +242,14 @@ function CategoryView({ cat, m, tiers, span }: { cat: string; m: M; tiers: T; sp
         </Card>
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[820px] text-[14px]">
-            <thead><tr className="border-b border-line text-left text-[12.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">#</th><th className="px-2">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Share of all buying (est.)", "전체 판매 점유율 (추정)")}</th><th className="px-2">{tr("Products in the top 100", "상위 100위 제품")}</th><th className="px-2">{tr("Best seller", "베스트셀러")}</th><th className="px-4" /></tr></thead>
+            <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">#</th><th className="px-2">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Share of all buying (est.)", "전체 판매 점유율 (추정)")}</th><th className="px-2">{tr("Products in the top 100", "상위 100위 제품")}</th><th className="px-2">{tr("Best seller", "베스트셀러")}</th><th className="px-4" /></tr></thead>
             <tbody>{shownBrands.map((x) => x === "gap" ? (
               <tr key="gap" className="border-b border-line/60"><td colSpan={6} className="px-4 py-2"><button onClick={() => setAhead(true)} className="text-[13.5px] font-medium text-accent-strong">{tr(`… #11–#${upTo}: ${gap} more brand${gap > 1 ? "s" : ""} ahead of ${fx!.b} (show)`, `… 11–${upTo}위: ${fx!.b} 앞 브랜드 ${gap}개 더 보기`)}</button></td></tr>
             ) : (
               <Fragment key={x.b}>
                 <tr className={`border-b border-line/60 align-top ${x.b === focus ? "bg-accent-soft" : tiers.isPinned(x.b) ? "bg-accent-soft/40" : ""}`}>
                   <td className="px-4 py-2.5 tabular text-muted">{x.share > 0 ? brands.indexOf(x) + 1 : "–"}</td>
-                  <td className="px-2 py-2.5"><b className="font-medium">{x.b}</b> <span className={`ml-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${ORIGIN_CHIP[x.origin] ?? ORIGIN_CHIP.unknown}`}>{ORIGIN_LABEL[x.origin] ?? x.origin}</span>{tiers.isPinned(x.b) ? <span className="ml-1 rounded bg-brand px-1.5 py-px text-[11px] font-semibold uppercase text-on-brand">{tr("ours", "자사")}</span> : tiers.inSet(x.b) ? <span className="ml-1 text-[11.5px] font-semibold uppercase text-accent-strong">{tiers.group(x.b) === "korean" ? tr("K-beauty rival", "K-뷰티 경쟁사") : tr("main brand", "주요 브랜드")}</span> : null}</td>
+                  <td className="px-2 py-2.5"><b className="font-medium">{x.b}</b> <span className={`ml-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${ORIGIN_CHIP[x.origin] ?? ORIGIN_CHIP.unknown}`}>{ORIGIN_LABEL[x.origin] ?? x.origin}</span>{tiers.isPinned(x.b) ? <span className="ml-1 rounded bg-brand px-1.5 py-px text-[12px] font-medium text-on-brand">{tr("ours", "자사")}</span> : tiers.inSet(x.b) ? <span className="ml-1 text-[12px] font-medium text-accent-strong">{tiers.group(x.b) === "korean" ? tr("K-beauty rival", "K-뷰티 경쟁사") : tr("main brand", "주요 브랜드")}</span> : null}</td>
                   <td className="px-2 py-2.5 tabular"><div className="flex items-center gap-2"><span className="w-12">{x.share > 0 ? pct(x.share, 1) : "–"}</span><span className="h-1.5 rounded-full bg-brand" style={{ width: `${Math.max(2, (x.share / (leader?.share || 1)) * 120)}px` }} /></div>{x.change !== null && <Basis>{pts(x.change)} {tr(`vs ${prevMonths}`, `${prevMonths} 대비`)}</Basis>}</td>
                   <td className="px-2 py-2.5 tabular">{x.places}</td>
                   <td className="max-w-[300px] px-2 py-2.5">{x.seller ? <>{shortName(x.seller.name, x.b)} <span className="text-muted tabular">#{x.seller.rankEnd} · {inr(x.seller.price)}</span></> : <span className="text-muted">{x.places ? tr("no buying counted", "판매 집계 없음") : tr("left the top 100", "상위 100위 이탈")}</span>}</td>

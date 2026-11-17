@@ -171,9 +171,9 @@ export function Summary({ hero, products, bench, cat }: { hero: UspComparison | 
           </Opens>
         )}
         <div className={`grid gap-3 md:grid-cols-2 ${hero ? "border-t border-line pt-3" : ""}`}>
-          <div><div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-good">{tr("Strengths", "강점")}</div>
+          <div><div className="mb-1.5 text-[13px] font-medium text-good">{tr("Strengths", "강점")}</div>
             <div className="flex flex-wrap gap-1.5">{strong.length ? strong.map((s) => chip(s, true)) : <span className="text-[13px] text-muted">{tr("No measure where it beats most rivals", "대부분의 경쟁 제품을 앞서는 지표 없음")}</span>}</div></div>
-          <div><div className="mb-1.5 text-[12px] font-semibold uppercase tracking-[0.08em] text-bad">{tr("Gaps", "약점")}</div>
+          <div><div className="mb-1.5 text-[13px] font-medium text-bad">{tr("Gaps", "약점")}</div>
             <div className="flex flex-wrap gap-1.5">{weak.length ? weak.map((s) => chip(s, false)) : <span className="text-[13px] text-muted">{tr("No measure where it trails most rivals", "대부분의 경쟁 제품에 뒤지는 지표 없음")}</span>}</div></div>
         </div>
       </Card>
@@ -213,7 +213,7 @@ export function ProductHead({ p, color, options, onSwap }: { p: ProductFacts; co
   const open = useOpenProduct(); const detail = useDetail(); const tiers = useTiers();
   return (
     <div>
-      <div className="flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted">
+      <div className="flex items-center gap-1.5 text-[13px] font-medium text-muted">
         {color && <span className="h-2 w-2 rounded-full" style={{ background: color }} />}{ROLE_LABEL[p.role] ?? ""}
       </div>
       <div className="mt-2 flex items-start gap-2.5">

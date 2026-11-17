@@ -100,7 +100,7 @@ function AdminPage() {
           {msg && <p className={`mt-3 text-[14px] ${msg.kind === "ok" ? "text-good" : "text-bad"}`}>{msg.text}</p>}
           <Card className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[1080px] text-[14px]">
-              <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
+              <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted">
                 <th className="px-4 py-3">{tr("Brand", "브랜드")}</th><th className="px-3 py-3">{tr("Origin", "국적")}</th><th className="px-3 py-3">{tr("Confirmed", "확인")}</th><th className="px-3 py-3" title={tr("An Indian or global brand marketing itself as Korean", "K-뷰티 브랜드처럼 마케팅하는 인도·글로벌 브랜드")}>{tr("Korean-style marketing", "K-스타일 마케팅")}</th>
                 <th className="px-3 py-3 text-right">{tr("Top-100 slots today", "오늘 상위 100위 제품")}</th><th className="px-3 py-3">{tr("Why the classifier chose it", "자동 분류 근거")}</th><th className="px-3 py-3">{tr("Note", "메모")}</th><th className="px-4 py-3">{tr("Last change", "최근 변경")}</th>
               </tr></thead>
@@ -109,7 +109,7 @@ function AdminPage() {
                   const dirty = changed.some(([x]) => x === b.brand); const verify = /VERIFY/.test(b.evidence ?? "");
                   return (
                     <tr key={b.brand} className={`border-b border-line/70 align-top ${dirty ? "bg-[#fffbe8]" : verify ? "bg-[#fdf3ef]" : ""}`}>
-                      <td className="px-4 py-2.5 font-medium">{b.brand}{verify && <div className="text-[11.5px] font-semibold uppercase text-[#b4501f]">{tr("check: sources disagree", "확인 필요: 출처 불일치")}</div>}</td>
+                      <td className="px-4 py-2.5 font-medium">{b.brand}{verify && <div className="text-[12px] font-medium text-[#b4501f]">{tr("check: sources disagree", "확인 필요: 출처 불일치")}</div>}</td>
                       <td className="px-3 py-2"><select value={val(b, "origin")} onChange={(e) => set(b.brand, { origin: e.target.value })} className="rounded-lg border border-line bg-surface px-2 py-1 text-[13.5px]">{ORIGINS.map((o) => <option key={o} value={o}>{ORIGIN_LABEL[o]}</option>)}</select></td>
                       <td className="px-3 py-2.5"><input type="checkbox" checked={val(b, "confirmed")} onChange={(e) => set(b.brand, { confirmed: e.target.checked })} className="h-4 w-4 accent-black" /></td>
                       <td className="px-3 py-2.5"><input type="checkbox" checked={val(b, "k_marketing")} onChange={(e) => set(b.brand, { k_marketing: e.target.checked })} className="h-4 w-4 accent-black" title={b.k_marketing_evidence ?? ""} /></td>

@@ -49,10 +49,13 @@ const NAV = (): NavItem[] => [
 ];
 // owner 20 Oct 2026: brands and products should read as two clearly separate halves
 const PartHead = ({ id, n, title, sub, kind }: { id: string; n: number; title: string; sub: React.ReactNode; kind: "brands" | "products" }) => (
-  <div id={id} className={`mt-12 scroll-mt-32 rounded-[24px] px-7 py-6 ${kind === "brands" ? "bg-brand text-on-brand" : "bg-ink text-page"}`}>
-    <div className="text-[13px] font-semibold uppercase tracking-[0.14em] opacity-80">{tr(`Part ${n} of 2 · ${kind === "brands" ? "brands" : "products"}`, `2부 중 ${n}부 · ${kind === "brands" ? "브랜드" : "제품"}`)}</div>
-    <h2 className="mt-1.5 font-serif text-[30px] font-medium leading-tight tracking-[-0.015em]">{title}</h2>
-    <p className="mt-1 max-w-[760px] text-[14.5px] leading-relaxed opacity-85">{sub}</p>
+  <div id={id} className="mt-12 flex scroll-mt-28 items-stretch overflow-hidden rounded-2xl bg-surface ring-1 ring-line">
+    <div className={`grid w-20 shrink-0 place-items-center text-[40px] font-semibold tracking-[-0.04em] md:w-28 md:text-[52px] ${kind === "brands" ? "bg-brand text-tea" : "bg-ink text-page"}`}>{n}</div>
+    <div className="min-w-0 px-6 py-5">
+      <div className="text-[13px] font-medium text-muted">{tr(`Part ${n} of 2 · ${kind === "brands" ? "brands" : "products"}`, `2부 중 ${n}부 · ${kind === "brands" ? "브랜드" : "제품"}`)}</div>
+      <h2 className="mt-1 text-[26px] font-semibold leading-tight tracking-[-0.025em]">{title}</h2>
+      <p className="mt-1 max-w-[760px] text-[14.5px] leading-relaxed text-ink-2">{sub}</p>
+    </div>
   </div>
 );
 
@@ -213,7 +216,7 @@ function CompetitivePage() {
           {hero && productIds.some((p) => !tiers.inSet(p.brand)) && <p className="mt-4 rounded-xl bg-accent-soft px-4 py-2.5 text-[14px] text-ink-2">{tr(<>{[...new Set(productIds.filter((p) => !tiers.inSet(p.brand)).map((p) => p.brand))].join(", ")} {productIds.filter((p) => !tiers.inSet(p.brand)).length === 1 ? "is" : "are"} compared here because the comparison was made before your main brands were chosen; it is not one of them.</>,
             <>이 히어로의 경쟁 제품은 주요 브랜드 설정 전 AI 비교용으로 선정. {[...new Set(productIds.filter((p) => !tiers.inSet(p.brand)).map((p) => p.brand))].join(", ")}: 주요 브랜드 외, 분석 결과는 그대로 유지.</>)}</p>}
           <Card className="mt-5 px-4 py-3.5 ring-2 ring-brand/30">
-            <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Category", "카테고리")}</div>
+            <div className="mb-2 text-[13px] font-medium text-muted">{tr("Category", "카테고리")}</div>
             <div className="flex flex-wrap gap-1.5">
               {ORDER.filter((c) => HERO_ORDER.includes(c) || sells(c)).map((c) => {
                 const n = (uspC.data ?? []).filter((g) => shelfCat(g.category) === c).length;
@@ -226,7 +229,7 @@ function CompetitivePage() {
               })}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
-              <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Innisfree hero", "Innisfree 히어로")}</span>
+              <span className="mr-1 text-[13px] font-medium text-muted">{tr("Innisfree hero", "Innisfree 히어로")}</span>
               {plain && plainName && (
                 <button onClick={() => setHeroPick(plain)}
                   className={`rounded-full px-3 py-1 text-[13.5px] ring-1 transition ${!hero ? "bg-brand text-on-brand ring-brand" : "bg-surface text-ink-2 ring-line hover:text-ink"}`}>

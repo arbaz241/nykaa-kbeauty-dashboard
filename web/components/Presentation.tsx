@@ -76,7 +76,7 @@ export default function Presentation({
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-[14px]">
             <thead>
-              <tr className="border-b border-line bg-sunken text-[12.5px] uppercase tracking-[0.08em] text-muted">
+              <tr className="border-b border-line bg-sunken text-[13px] text-muted">
                 <th className="px-5 py-2.5 text-left font-semibold">Image treatment</th>
                 <th className="px-5 py-2.5 text-right font-semibold">{anchor}</th>
                 <th className="px-5 py-2.5 text-right font-semibold">All rivals</th>

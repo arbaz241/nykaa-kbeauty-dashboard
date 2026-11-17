@@ -55,7 +55,7 @@ export default function RivalPicker({ cat, anchorBrand, current, edited, rows, c
   return (
     <Card className="mt-3 px-4 py-3">
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Rivals in view", "비교 중인 경쟁 제품")}</span>
+        <span className="mr-1 text-[13px] font-medium text-muted">{tr("Rivals in view", "비교 중인 경쟁 제품")}</span>
         {current.map((c) => (
           <span key={c.pid} className={`inline-flex items-center gap-1 rounded-full py-1 pl-3 pr-1.5 text-[13.5px] ring-1 ${c.role === "anchor" ? "bg-brand text-on-brand ring-brand" : c.role === "added" ? "bg-[#fbeee4] text-ink ring-[#f0c9a8]" : "bg-surface text-ink-2 ring-line"}`}>
             <span className="max-w-[220px] truncate">{c.brand} · {shortName(c.name, c.brand)}</span>
@@ -72,8 +72,8 @@ export default function RivalPicker({ cat, anchorBrand, current, edited, rows, c
               className="w-full rounded-xl border border-line bg-page px-3 py-1.5 text-[13.5px] outline-none focus:border-accent-strong" />
             <div className="mt-1.5 max-h-[260px] overflow-y-auto">{q ? (found.length ? found.map(opt) : <p className="px-2 py-2 text-[13px] text-muted">{tr("No match on the shelf or in the tracked ranges.", "랭킹·추적 라인업에 일치하는 제품 없음.")}</p>) : <p className="px-2 py-2 text-[13px] text-muted">{tr("Today's top 100 and the tracked brands' ranges.", "오늘의 상위 100위와 추적 브랜드 라인업.")}</p>}</div>
           </div>
-          <div><div className="px-2 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Shelf leaders here", "이 카테고리 랭킹 상위")}</div>{leaders.map(opt)}</div>
-          <div><div className="px-2 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">{tr("Rising challengers (chosen period)", "상승 중인 도전자 (선택 기간)")}</div>{climbers.length ? climbers.map(opt) : <p className="px-2 py-1.5 text-[13px] text-muted">{tr("None climbed 5+ places in the period.", "기간 중 5계단 이상 오른 제품 없음.")}</p>}</div>
+          <div><div className="px-2 text-[13px] font-medium text-muted">{tr("Shelf leaders here", "이 카테고리 랭킹 상위")}</div>{leaders.map(opt)}</div>
+          <div><div className="px-2 text-[13px] font-medium text-muted">{tr("Rising challengers (chosen period)", "상승 중인 도전자 (선택 기간)")}</div>{climbers.length ? climbers.map(opt) : <p className="px-2 py-1.5 text-[13px] text-muted">{tr("None climbed 5+ places in the period.", "기간 중 5계단 이상 오른 제품 없음.")}</p>}</div>
         </div>
       )}
       <p className="mt-2 text-[12.5px] text-muted">{tr("Your changes are kept in this browser only. Added products get every number below; the AI-written message comparison covers the analysed set only.", "변경 사항은 이 브라우저에만 저장. 추가한 제품도 아래 모든 수치가 나오지만, AI 메시지 비교는 분석된 구성만 해당.")}</p>

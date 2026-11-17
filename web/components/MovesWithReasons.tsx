@@ -41,7 +41,7 @@ export default function MovesWithReasons() {
     return { up, down };
   }, [win, flow, scope, tiers, ix, events.data, runs, offers.data, dims]);
 
-  if (!m.ready || !win) return <div className="skeleton mt-8 h-48 rounded-[16px]" />;
+  if (!m.ready || !win) return <div className="skeleton mt-8 h-48 rounded-xl" />;
   const explained = [...moves.up, ...moves.down].filter((x) => x.why.length).length;
   const total = moves.up.length + moves.down.length;
 
@@ -85,11 +85,11 @@ export default function MovesWithReasons() {
       right={<div className="flex flex-col items-end gap-2"><PeriodBar /><div className="flex gap-1.5"><button className={pill(scope === "set", "sm")} onClick={() => setScope("set")}>{tr("Focus & K-beauty", "주요·K-뷰티")}</button><button className={pill(scope === "all", "sm")} onClick={() => setScope("all")}>{tr("All brands", "전체 브랜드")}</button></div></div>}>
       <div className="grid gap-3">
         <Card className="px-5 py-3">
-          <div className="pt-1 text-[13px] font-semibold uppercase tracking-[0.1em] text-good">{tr("Climbed", "상승")}</div>
+          <div className="pt-1 text-[13px] font-medium text-good">{tr("Climbed", "상승")}</div>
           <ul className="divide-y divide-line/60">{moves.up.length ? moves.up.map(row) : <li className="py-2 text-[13.5px] text-muted">{tr("No listing climbed 5+ places in this period.", "이 기간 5계단 이상 오른 제품 없음.")}</li>}</ul>
         </Card>
         <Card className="px-5 py-3">
-          <div className="pt-1 text-[13px] font-semibold uppercase tracking-[0.1em] text-bad">{tr("Slipped", "하락")}</div>
+          <div className="pt-1 text-[13px] font-medium text-bad">{tr("Slipped", "하락")}</div>
           <ul className="divide-y divide-line/60">{moves.down.length ? moves.down.map(row) : <li className="py-2 text-[13.5px] text-muted">{tr("No listing slipped 5+ places in this period.", "이 기간 5계단 이상 내린 제품 없음.")}</li>}</ul>
         </Card>
       </div>

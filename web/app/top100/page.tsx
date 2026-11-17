@@ -209,7 +209,7 @@ function TopPage() {
               : movers.up[0] ? tr(`${movers.up[0].r.brand} climbed the most (#${movers.up[0].t.from} to #${movers.up[0].t.to}); ${movers.fresh.length} product${movers.fresh.length === 1 ? " is" : "s are"} new to this top 100 and ${movers.gone.length} dropped out.`,
                 `${movers.up[0].r.brand} 상승 폭 최대 (#${movers.up[0].t.from} → #${movers.up[0].t.to}). 신규 진입 ${movers.fresh.length}개, 이탈 ${movers.gone.length}개`)
               : tr(`No product moved three places or more; ${movers.fresh.length} new to this top 100 and ${movers.gone.length} dropped out.`, `3계단 이상 움직인 제품 없음. 신규 진입 ${movers.fresh.length}개, 이탈 ${movers.gone.length}개`)}>
-            {!hist ? <div className="grid gap-4 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-64 rounded-[16px]" />)}</div> : (
+            {!hist ? <div className="grid gap-4 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-64 rounded-xl" />)}</div> : (
               <>
                 <div className="grid gap-4 lg:grid-cols-3">
                   {([["up", tr("Climbed the most", "상승 폭 상위"), "bg-good", movers.up], ["down", tr("Fell the most", "하락 폭 상위"), "bg-bad", movers.down], ["new", tr("New in the top 100", "신규 진입"), "bg-accent-strong", movers.fresh]] as const).map(([k, title, dot, list]) => (
@@ -227,7 +227,7 @@ function TopPage() {
                   ))}
                 </div>
                 {movers.gone.length > 0 && (
-                  <details className="group mt-4 rounded-[16px] bg-hero px-5 py-3.5 ring-1 ring-line">
+                  <details className="group mt-4 rounded-xl bg-hero px-5 py-3.5 ring-1 ring-line">
                     <summary className="flex cursor-pointer list-none items-center gap-2 text-[14px] [&::-webkit-details-marker]:hidden">
                       <span className="h-2 w-2 rounded-full bg-faint" /><b>{tr(`${movers.gone.length} dropped out of the top 100`, `상위 100위 이탈 ${movers.gone.length}개`)}</b>
                       <span className="text-muted">{tr(`listed in the period's opening days, on none of its closing days`, `기간 초에 있었으나 기간 말에 하루도 없음`)}</span><span className="ml-auto text-muted transition group-open:rotate-90">›</span>
@@ -263,7 +263,7 @@ function TopPage() {
             )}
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1080px] text-[14px]">
-                <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.06em] text-muted [&>th]:whitespace-nowrap">
+                <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted [&>th]:whitespace-nowrap">
                   <th className="px-4 py-3 text-right">#</th>
                   <th className="px-2 py-3">{tr("Rank trend", "순위 추이")}{since ? <span className="font-normal normal-case tracking-normal"> · {tr(`since ${dayMonth(since)}`, `${dayMonth(since)} 이후`)}</span> : null}</th>
                   <th className="px-3 py-3">{tr("Product", "제품")}</th><th className="px-2 py-3">{tr("Badge", "배지")}</th>{isSun && <th className="px-2 py-3 text-right">SPF</th>}<th className="px-3 py-3">{tr("Targets", "타깃 고민")}</th>
@@ -280,7 +280,7 @@ function TopPage() {
                         <td className="px-3 py-3"><div className="flex items-start gap-3">
                           <Thumb src={r.image_url} />
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5"><span className="font-semibold">{r.brand}</span><span className={`whitespace-nowrap rounded-full px-2 py-px text-[11.5px] font-semibold ${ORIGIN_CHIP[r.origin]}`}>{ORIGIN_LABEL[r.origin]}</span>{tag && <span className={`text-[11px] font-semibold uppercase tracking-[0.05em] ${tag === "Focus" || tag === "Anchor" ? "text-accent-strong" : "text-muted"}`}>{TAG_WORD(tag)}</span>}</div>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5"><span className="font-semibold">{r.brand}</span><span className={`whitespace-nowrap rounded-full px-2 py-px text-[11.5px] font-semibold ${ORIGIN_CHIP[r.origin]}`}>{ORIGIN_LABEL[r.origin]}</span>{tag && <span className={`text-[13px] font-medium ${tag === "Focus" || tag === "Anchor" ? "text-accent-strong" : "text-muted"}`}>{TAG_WORD(tag)}</span>}</div>
                             <div className="mt-0.5 max-w-[440px] leading-snug text-ink-2">{shortName(r.name, r.brand)}</div>
                             {!countsIn(r.subcategory, r.nykaa_l3, r.name) && <div className="text-[12px] text-muted">{r.nykaa_l3 ? tr(`Nykaa files it under ${r.nykaa_l3}`, `Nykaa 분류: ${r.nykaa_l3}`) : tr(`No Nykaa label; by its name: ${nameHome(r.name) === "other" ? "not one of our categories" : CATEGORY_LABEL[nameHome(r.name) ?? ""] ?? "elsewhere"}`, `Nykaa 분류 없음, 상품명 기준: ${nameHome(r.name) === "other" ? "추적 카테고리 외" : CATEGORY_LABEL[nameHome(r.name) ?? ""] ?? "다른 카테고리"}`)}</div>}
                           </div>

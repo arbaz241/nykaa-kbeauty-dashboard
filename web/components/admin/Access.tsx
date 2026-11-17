@@ -78,7 +78,7 @@ export default function Access() {
       <Card className="mt-3 overflow-x-auto">
         {visitors.error ? <p className="px-5 py-4 text-[14px] text-bad">{(visitors.error as Error).message}</p> : !visitors.data ? <p className="px-5 py-4 text-[14px] text-muted">{tr("Loading…", "불러오는 중…")}</p> : !vs.length ? <p className="px-5 py-4 text-[14px] text-muted">{tr("No visits in this period.", "이 기간 방문 없음.")}</p> : (
           <table className="w-full min-w-[900px] text-[14px]">
-            <thead><tr className="border-b border-line text-left text-[12px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Who", "누구")}</th><th className="px-2">{tr("IP address", "IP 주소")}</th><th className="px-2">{tr("Device", "기기")}</th><th className="px-2">{tr("First visit", "첫 방문")}</th><th className="px-2">{tr("Last visit", "마지막 방문")}</th><th className="px-2 text-right">{tr("Pages opened", "열람 페이지")}</th><th className="px-2 pr-4">{tr("Last page", "마지막 페이지")}</th></tr></thead>
+            <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">{tr("Who", "누구")}</th><th className="px-2">{tr("IP address", "IP 주소")}</th><th className="px-2">{tr("Device", "기기")}</th><th className="px-2">{tr("First visit", "첫 방문")}</th><th className="px-2">{tr("Last visit", "마지막 방문")}</th><th className="px-2 text-right">{tr("Pages opened", "열람 페이지")}</th><th className="px-2 pr-4">{tr("Last page", "마지막 페이지")}</th></tr></thead>
             <tbody>{vs.map((v) => (
               <tr key={v.visitor} className="border-b border-line/60 align-top last:border-0">
                 <td className="px-4 py-2">{v.guest ? <span className="text-ink-2">{tr("Guest", "게스트")} <span className="text-[12px] text-muted">{v.visitor.slice(0, 8)}</span></span> : <b className="font-medium">{v.who}</b>}</td>
@@ -91,7 +91,7 @@ export default function Access() {
               </tr>))}</tbody>
           </table>)}
       </Card>
-      <details className="mt-3 rounded-[14px] bg-surface px-5 py-3 ring-1 ring-line">
+      <details className="mt-3 rounded-xl bg-surface px-5 py-3 ring-1 ring-line">
         <summary className="cursor-pointer text-[14px] font-medium">{tr("Every visit, newest first", "모든 방문, 최신순")}</summary>
         <div className="mt-2 max-h-[420px] overflow-auto">
           <table className="w-full min-w-[820px] text-[13.5px]">

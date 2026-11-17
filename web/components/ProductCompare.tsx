@@ -77,7 +77,7 @@ export default function ProductCompare({ picks, colors, asOf, onChoose, extras =
     return v.length > 1 ? (dir === "high" ? Math.max(...v) : Math.min(...v)) : null;
   };
   const bests = { rank: bestOf((r) => r.rank, "low"), rating: bestOf((r) => r.rating, "high"), ratings: bestOf((r) => r.rating_count, "high"), perMl: bestOf((r) => perMl(r as ShelfRow), "low"), price: bestOf((r) => r.price, "low") };
-  const Lead = ({ on }: { on: boolean }) => (on ? <span className="ml-2 rounded-full bg-accent px-1.5 py-px align-middle text-[11px] font-semibold uppercase tracking-wide text-ink">lead</span> : null);
+  const Lead = ({ on }: { on: boolean }) => (on ? <span className="ml-2 rounded-full bg-accent px-1.5 py-px align-middle text-[13px] font-medium text-ink">lead</span> : null);
 
   const pos = (r: CompareRow) => praise(r, extras.aspects?.get(r.product_id), "pos");
   const neg = (r: CompareRow) => praise(r, extras.aspects?.get(r.product_id), "neg");
@@ -117,11 +117,11 @@ export default function ProductCompare({ picks, colors, asOf, onChoose, extras =
     <div className="overflow-x-auto rounded-2xl bg-surface shadow-card ring-1 ring-line">
       <div className="min-w-[860px]">
         <div className="grid border-b border-line" style={{ gridTemplateColumns: cols }}>
-          <div className="px-5 py-4 text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">As of {asOf.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</div>
+          <div className="px-5 py-4 text-[13px] font-medium text-muted">As of {asOf.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</div>
           {picks.map((p) => (
             <div key={p.brand} className="border-l border-line px-5 py-4">
               <div className="mb-3 flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: colors[p.brand] }} /><span className="text-[13px] font-semibold uppercase tracking-[0.08em] text-ink-2">{p.brand}</span></div>
+                <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: colors[p.brand] }} /><span className="text-[13px] font-medium text-ink-2">{p.brand}</span></div>
                 <Chooser pick={p} onChoose={(r) => onChoose(p.brand, r)} />
               </div>
               {p.product ? (

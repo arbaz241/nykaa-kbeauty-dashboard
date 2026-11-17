@@ -104,7 +104,7 @@ export function Brands({ facts, anchor, cat, colors, brands, known, rows, isDefa
     <ActionSection id="brands" kicker={tr("Brand scorecard · Innisfree vs the main rival brands", "브랜드 스코어카드 · Innisfree vs 주요 경쟁 브랜드")} title={title}
       note={isDefault ? tr("Opens on the main brands with the most top-100 places in Innisfree's categories (3 Korean, 1 Indian, 1 global). Change the set below; the brand names stay pinned at the top as you scroll the table.", "기본값: Innisfree 카테고리에서 상위 100위 제품 수가 가장 많은 주요 브랜드 (K-뷰티 3, 인도 1, 글로벌 1). 아래에서 변경 가능, 표를 내려도 브랜드 이름은 위에 고정.") : tr("Your brand set. The brand names stay pinned at the top as you scroll the table.", "직접 고른 브랜드. 표를 내려도 브랜드 이름은 위에 고정.")}>
       <Card className="mb-4 px-4 py-3">
-        <div className="mb-2 flex items-center justify-between gap-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">
+        <div className="mb-2 flex items-center justify-between gap-2 text-[13px] font-medium text-muted">
           <span>{tr("Brands compared · up to 6, Innisfree always included", "비교 브랜드 · 최대 6개, Innisfree 항상 포함")}</span>
           {!isDefault && <button onClick={onReset} className="normal-case tracking-normal text-ink-2 underline decoration-line-2 underline-offset-2 hover:text-ink">{tr("Back to the default brands", "기본 브랜드로 되돌리기")}</button>}
         </div>
@@ -189,7 +189,7 @@ export function HeadToHead({ anchor, uspBy, comps, colors, onPick }: {
       <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {comps.map((g) => (
           <button key={g.anchor_product_id} onClick={() => onPick(shelfCat(g.category), g.anchor_product_id)} className="rounded-xl px-3 py-2.5 text-left ring-1 ring-line transition hover:bg-page hover:ring-brand">
-            <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-muted">{CATEGORY_LABEL[shelfCat(g.category)]}</div>
+            <div className="text-[13px] font-medium text-muted">{CATEGORY_LABEL[shelfCat(g.category)]}</div>
             <div className="mt-0.5 text-[13.5px] font-semibold leading-snug">{shortTitle(g.anchor_name, anchor)}</div>
             <ul className="mt-1.5 space-y-1">{g.products.filter((id) => id !== g.anchor_product_id).map((id) => { const p = uspBy.get(id); if (!p) return null;
               const benefit = [...p.analysis.key_benefits].sort((x, y) => y.emphasis - x.emphasis)[0]?.benefit;
@@ -224,7 +224,7 @@ export function PriceBasket({ facts, anchor }: { facts: BrandFacts[]; anchor: st
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-[13.5px] tabular">
           <thead>
-            <tr className="border-b border-line text-left text-[12px] uppercase tracking-[0.08em] text-muted">
+            <tr className="border-b border-line text-left text-[13px] text-muted">
               <th className="px-4 py-2.5 font-semibold">{tr("Brand", "브랜드")}</th>
               {PRICE_BASKET.map((c) => <th key={c} className="px-3 py-2.5 font-semibold">{CATEGORY_LABEL[c]}</th>)}
             </tr>

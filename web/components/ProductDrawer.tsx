@@ -60,7 +60,7 @@ function Drawer({ p, onClose }: { p: ProductRef; onClose: () => void }) {
       <div className="absolute inset-0 bg-ink/20 backdrop-blur-[2px]" onClick={onClose} />
       <aside className="absolute right-0 top-0 h-full w-full max-w-[720px] overflow-y-auto bg-page shadow-pop">
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-line bg-page/90 px-7 py-3 backdrop-blur">
-          <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-muted">{tr("Quick look", "간단히 보기")}</span>
+          <span className="text-[13px] font-medium text-muted">{tr("Quick look", "간단히 보기")}</span>
           <span className="ml-auto mr-2 flex gap-2">
             <Link href={productHref(p.product_id)} onClick={onClose} className="rounded-lg bg-brand px-2.5 py-1 text-[14px] font-medium text-on-brand hover:opacity-90">{tr("Full product page →", "제품 전체 페이지 →")}</Link>
             <Link href={brandHref(p.brand)} onClick={onClose} className="rounded-lg px-2.5 py-1 text-[14px] text-ink-2 ring-1 ring-line hover:bg-surface">{tr(`${p.brand} page`, `${p.brand} 페이지`)}</Link>
@@ -74,8 +74,8 @@ function Drawer({ p, onClose }: { p: ProductRef; onClose: () => void }) {
               {p.image ? <img src={p.image} alt="" className="h-[85%] w-[85%] object-contain" /> : <span className="text-[13px] text-muted">{tr("No image", "이미지 없음")}</span>}
             </div>
             <div className="min-w-0">
-              <div className="text-[13px] font-semibold uppercase tracking-[0.08em] text-muted">{p.brand}{p.madeIn ? tr(` · Made in ${p.madeIn}`, ` · ${tx(p.madeIn)} 생산`) : ""}</div>
-              <h3 className="mt-1 font-serif text-[24px] font-medium leading-snug tracking-[-0.012em]">{shortName(p.name, p.brand)}</h3>
+              <div className="text-[13px] font-medium text-muted">{p.brand}{p.madeIn ? tr(` · Made in ${p.madeIn}`, ` · ${tx(p.madeIn)} 생산`) : ""}</div>
+              <h3 className="mt-1 text-[24px] font-semibold leading-snug tracking-[-0.025em]">{shortName(p.name, p.brand)}</h3>
               <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[15px] tabular">
                 {p.price != null && <span><b className="text-[18px]">{inr(p.price)}</b>{p.mrp && p.price && p.mrp > p.price ? <span className="ml-1.5 text-muted line-through">{inr(p.mrp)}</span> : null}</span>}
                 {p.rating != null && <span>★ {p.rating.toFixed(1)} <span className="text-muted">· {tr(`${compact(p.rating_count)} ratings`, `평가 ${compact(p.rating_count)}건`)}</span></span>}

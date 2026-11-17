@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import { Figtree, Fraunces } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
-// revamp 16 Nov 2026: Figtree for text and figures, Fraunces for page titles and finding sentences (both self-hosted by Next)
-const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
-const headline = Fraunces({ variable: "--font-headline", subsets: ["latin"], axes: ["opsz"] });
+// v3 (owner 18 Nov 2026): one sans family for everything, Geist (vercel/geist-font, self-hosted by Next from the npm package)
 
 export const metadata: Metadata = {
   title: "Nykaa Market Intelligence",
@@ -15,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${headline.variable} h-full antialiased`}>
+    <html lang="en" className={`${GeistSans.variable} h-full antialiased`}>
       {/* Korean font, split by unicode range so a page only downloads the Hangul it shows (public/fonts/pretendard) */}
       {/* eslint-disable-next-line @next/next/no-css-tags -- a static file in public/, not a module */}
       <head><link rel="stylesheet" href="/fonts/pretendard/pretendard.css" /></head>

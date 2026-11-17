@@ -252,15 +252,15 @@ function DemandPage() {
 
           <section id="summary" className="mt-6 scroll-mt-32">
             {verdict && <Verdict eyebrow={tr(<>Verdict for {A}</>, <>{A} 종합 판단</>)} points={(tr([
-              <><b className="text-on-brand">Demand:</b> {compact(anchorD?.last3 ?? 0)} reviews in {dw.recent} ({pct((anchorD?.last3 ?? 0) / Math.max(1, demTot))} of all tracked reviews). Top {A} product: {topProducts.find((p) => isA(p.brand)) ? shortName(topProducts.find((p) => isA(p.brand))!.label, A) : "none tracked"}.</>,
-              up && dn ? <><b className="text-on-brand">Main brands:</b> {up.brand} rose fastest ({signed(up.growth)}, {compact(up.prev3)} → {compact(up.same3 ?? up.last3)} reviews); {dn.brand} fell hardest ({signed(dn.growth)}, {compact(dn.prev3)} → {compact(dn.same3 ?? dn.last3)}).</> : null,
-              <><b className="text-on-brand">Search:</b> outside the unpaid top 10 on {absent} of {keywords.length} keywords; {anchorS?.top5 ?? 0} unpaid top-5 places today.</>,
-              <><b className="text-on-brand">Ads:</b> {anchorS?.ads ?? 0} of {totalAds} ad slots today; the main brands hold {pct(focusAds / Math.max(1, totalAds), 0)}, led by {topAdv?.brand ?? "none"} ({topAdv?.ads ?? 0}).</>,
+              <><b className="font-semibold text-ink">Demand:</b> {compact(anchorD?.last3 ?? 0)} reviews in {dw.recent} ({pct((anchorD?.last3 ?? 0) / Math.max(1, demTot))} of all tracked reviews). Top {A} product: {topProducts.find((p) => isA(p.brand)) ? shortName(topProducts.find((p) => isA(p.brand))!.label, A) : "none tracked"}.</>,
+              up && dn ? <><b className="font-semibold text-ink">Main brands:</b> {up.brand} rose fastest ({signed(up.growth)}, {compact(up.prev3)} → {compact(up.same3 ?? up.last3)} reviews); {dn.brand} fell hardest ({signed(dn.growth)}, {compact(dn.prev3)} → {compact(dn.same3 ?? dn.last3)}).</> : null,
+              <><b className="font-semibold text-ink">Search:</b> outside the unpaid top 10 on {absent} of {keywords.length} keywords; {anchorS?.top5 ?? 0} unpaid top-5 places today.</>,
+              <><b className="font-semibold text-ink">Ads:</b> {anchorS?.ads ?? 0} of {totalAds} ad slots today; the main brands hold {pct(focusAds / Math.max(1, totalAds), 0)}, led by {topAdv?.brand ?? "none"} ({topAdv?.ads ?? 0}).</>,
             ], [
-              <><b className="text-on-brand">리뷰:</b> {dw.recent} 리뷰 {compact(anchorD?.last3 ?? 0)}건 (추적 제품 전체 리뷰의 {pct((anchorD?.last3 ?? 0) / Math.max(1, demTot))}). {A} 대표 제품: {topProducts.find((p) => isA(p.brand)) ? shortName(topProducts.find((p) => isA(p.brand))!.label, A) : "추적 제품 없음"}.</>,
-              up && dn ? <><b className="text-on-brand">주요 경쟁사:</b> 가장 빠른 상승: {up.brand}({signed(up.growth)}, 리뷰 {compact(up.prev3)} → {compact(up.same3 ?? up.last3)}건), 가장 큰 하락: {dn.brand}({signed(dn.growth)}, {compact(dn.prev3)} → {compact(dn.same3 ?? dn.last3)}건).</> : null,
-              <><b className="text-on-brand">검색:</b> 키워드 {keywords.length}개 중 {absent}개에서 자연 검색 상위 10위 밖. 오늘 자연 검색 상위 5위 {anchorS?.top5 ?? 0}개.</>,
-              <><b className="text-on-brand">광고:</b> 오늘 광고 구좌 {totalAds}개 중 {anchorS?.ads ?? 0}개. 주요 브랜드 {pct(focusAds / Math.max(1, totalAds), 0)}, 선두 {topAdv?.brand ?? "없음"}({topAdv?.ads ?? 0}개).</>,
+              <><b className="font-semibold text-ink">리뷰:</b> {dw.recent} 리뷰 {compact(anchorD?.last3 ?? 0)}건 (추적 제품 전체 리뷰의 {pct((anchorD?.last3 ?? 0) / Math.max(1, demTot))}). {A} 대표 제품: {topProducts.find((p) => isA(p.brand)) ? shortName(topProducts.find((p) => isA(p.brand))!.label, A) : "추적 제품 없음"}.</>,
+              up && dn ? <><b className="font-semibold text-ink">주요 경쟁사:</b> 가장 빠른 상승: {up.brand}({signed(up.growth)}, 리뷰 {compact(up.prev3)} → {compact(up.same3 ?? up.last3)}건), 가장 큰 하락: {dn.brand}({signed(dn.growth)}, {compact(dn.prev3)} → {compact(dn.same3 ?? dn.last3)}건).</> : null,
+              <><b className="font-semibold text-ink">검색:</b> 키워드 {keywords.length}개 중 {absent}개에서 자연 검색 상위 10위 밖. 오늘 자연 검색 상위 5위 {anchorS?.top5 ?? 0}개.</>,
+              <><b className="font-semibold text-ink">광고:</b> 오늘 광고 구좌 {totalAds}개 중 {anchorS?.ads ?? 0}개. 주요 브랜드 {pct(focusAds / Math.max(1, totalAds), 0)}, 선두 {topAdv?.brand ?? "없음"}({topAdv?.ads ?? 0}개).</>,
             ]) as React.ReactNode[]).filter(Boolean)} foot={soWhat && <><b>{tr("Note:", "참고:")}</b> {soWhat}</>}>{verdict}</Verdict>}
             {outliers.length > 0 && <p className="mt-3 text-[13.5px] text-ink-2"><span className="text-muted">{tr("Other notable movers, outside the main brands:", "주요 브랜드 외 눈에 띄는 변화:")}</span> {outliers.map((o, i) => <span key={o.brand}>{i ? "; " : ""}<b className="font-medium">{o.brand}</b> {signed(o.growth)} ({tr(`${compact(o.prev3)} → ${compact(o.same3 ?? o.last3)} reviews`, `리뷰 ${compact(o.prev3)} → ${compact(o.same3 ?? o.last3)}건`)})</span>)}.</p>}
           </section>
@@ -289,7 +289,7 @@ function DemandPage() {
               <div className="min-w-0">
                 <div className="mb-2 text-[15px] font-semibold">{tr("Review growth by brand", "브랜드별 리뷰 성장률")} <span className="text-[13px] font-normal text-muted">· {tr(`${A} and the main brands; search for any other · click a brand for its products`, `${A}와 주요 브랜드. 다른 브랜드는 검색 · 브랜드를 누르면 제품 표시`)}</span></div>
                 <Card className="overflow-x-auto"><div className="min-w-[600px]">
-                  <div className="grid grid-cols-[minmax(170px,1.4fr)_110px_1fr_120px_100px] border-b border-line px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted">
+                  <div className="grid grid-cols-[minmax(170px,1.4fr)_110px_1fr_120px_100px] border-b border-line px-4 py-2.5 text-[13px] font-medium text-muted">
                     <span>{tr("Brand", "브랜드")}</span><span>{tr("12 months", "12개월")}</span><span>{tr("Reviews, last 3 mo", "최근 3개월 리뷰")}</span><span className="text-right">{tr(`Same products, ${dw.prior} → now`, `같은 제품, ${dw.prior} → 현재`)}</span><span className="pl-3">{tr("Change", "변화")}</span>
                   </div>
                   {market && (
@@ -328,12 +328,12 @@ function DemandPage() {
               <div className="min-w-0">
                 <div className="mb-2 text-[15px] font-semibold">{tr("Top products by written reviews", "리뷰 상위 제품")} <span className="text-[13px] font-normal text-muted">· {tr("main brands; search for others", "주요 브랜드. 다른 브랜드는 검색")}</span></div>
                 <Card className="overflow-hidden">
-                  <div className="grid grid-cols-[20px_36px_1fr_auto] gap-2.5 border-b border-line px-4 py-2 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted"><span>#</span><span /><span>{tr("Product", "제품")}</span><span className="text-right">{tr(`Reviews · vs ${dw.prior}`, `리뷰 · ${dw.prior} 대비`)}</span></div>
+                  <div className="grid grid-cols-[20px_36px_1fr_auto] gap-2.5 border-b border-line px-4 py-2 text-[13px] font-medium text-muted"><span>#</span><span /><span>{tr("Product", "제품")}</span><span className="text-right">{tr(`Reviews · vs ${dw.prior}`, `리뷰 · ${dw.prior} 대비`)}</span></div>
                   <TieredList rows={topProducts} brandOf={(p) => p.brand} tiers={tiers} top={10} noun={tr("products", "제품")} setNoun={tr("main-brand products", "주요 브랜드 제품")} render={(p, i) => (
                     <button key={p.key} onClick={() => openProduct(p.key, p.label, p.brand, p.url)} className={`grid w-full grid-cols-[20px_36px_1fr_auto] items-center gap-2.5 border-b border-line px-4 py-1.5 text-left hover:bg-sunken/50 ${isA(p.brand) ? "bg-accent-soft/50" : ""}`}>
                       <span className="text-[12.5px] text-muted tabular">{i + 1}</span>
                       <Thumb src={imgFor(p.key)} />
-                      <span className="min-w-0"><span className="block text-[12px] font-semibold uppercase tracking-[0.05em] text-ink-2">{p.brand}</span><span className="block truncate text-[13.5px] leading-snug">{shortName(p.label, p.brand)}</span></span>
+                      <span className="min-w-0"><span className="block text-[13px] font-medium text-ink-2">{p.brand}</span><span className="block truncate text-[13.5px] leading-snug">{shortName(p.label, p.brand)}</span></span>
                       <span className="max-w-[230px] text-right text-[13.5px] tabular"><b>{compact(p.last3)}</b><span className={`block text-[12px] leading-snug ${p.growth === null ? "text-muted" : mkt !== null && p.growth >= mkt ? "text-good" : "text-bad"}`}>{p.growth === null ? (fillFor(p.key) ? fillText(fillFor(p.key)!) : (p.prev3 === null ? tr(`history doesn't reach ${dw.prior}`, `이력이 ${dw.prior}까지 안 닿음`) : tr(`new: no ${dw.prior}`, `신규: ${dw.prior} 없음`)) ): signed(p.growth)}</span><MoMInline values={p.monthly ?? p.spark} win={win} open={p.open} /></span>
                     </button>
                   )} />
@@ -348,7 +348,7 @@ function DemandPage() {
             <Card className="overflow-x-auto">
               <table className="w-full min-w-[760px] text-[13.5px]">
                 <thead><tr className="border-b border-line">
-                  <th className="sticky left-0 bg-surface px-4 py-2.5 text-left text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted">{tr("Keyword", "키워드")}</th>
+                  <th className="sticky left-0 bg-surface px-4 py-2.5 text-left text-[13px] font-medium text-muted">{tr("Keyword", "키워드")}</th>
                   {grid.cols.map((b) => <th key={b} className={`px-1.5 py-2.5 text-center text-[12px] font-semibold ${isA(b) ? "text-accent-strong" : "text-ink-2"}`}><span className="block max-w-[78px] truncate" title={b}>{b}</span><span className="block text-[11px] font-normal text-muted">{tr(`${grid.reach(b)} kw`, `${grid.reach(b)}개`)}</span></th>)}
                 </tr></thead>
                 <tbody>{keywords.map((k) => (
@@ -375,7 +375,7 @@ function DemandPage() {
               </Card>
             </div>
             <Card className="mt-4 overflow-hidden">
-              <div className="grid grid-cols-[minmax(180px,1.5fr)_1fr_1fr] border-b border-line px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted"><span>{tr("Unpaid places by brand, all keywords", "브랜드별 자연 검색 노출, 전체 키워드")}</span><span>{tr("Top 5", "상위 5")}</span><span>{tr("Top 10", "상위 10")}</span></div>
+              <div className="grid grid-cols-[minmax(180px,1.5fr)_1fr_1fr] border-b border-line px-5 py-2.5 text-[13px] font-medium text-muted"><span>{tr("Unpaid places by brand, all keywords", "브랜드별 자연 검색 노출, 전체 키워드")}</span><span>{tr("Top 5", "상위 5")}</span><span>{tr("Top 10", "상위 10")}</span></div>
               <TieredList rows={sov.filter((s) => s.top10 > 0).sort((a, b) => (isA(a.brand) ? -1 : isA(b.brand) ? 1 : b.top5 - a.top5 || b.top10 - a.top10))} brandOf={(s) => s.brand} tiers={tiers} top={10} render={(s) => {
                 const mx = Math.max(1, ...sov.map((x) => x.top5));
                 return (
@@ -427,7 +427,7 @@ function DemandPage() {
               {adGrid.brands.length === 0 && <p className="mt-2 text-[13.5px] text-muted">{adAll ? tr("No ads recorded in this period.", "이 기간에 기록된 광고 없음.") : tr("No ads recorded on this keyword in this period.", "이 기간 이 키워드에 기록된 광고 없음.")}</p>}
             </Card>
             <Card className="mt-4 overflow-hidden">
-              <div className="grid grid-cols-[minmax(180px,1.5fr)_1fr_1fr_1fr] border-b border-line px-5 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-muted"><span>{tr("Ads by brand, all keywords", "브랜드별 광고, 전체 키워드")}</span><span>{tr("Ad slots today", "오늘 광고 구좌")}</span><span>{tr("Ad keyword-days, 7 d", "광고 키워드-일, 7일")}</span><span>{tr("Unpaid top 10 today", "오늘 자연 검색 상위 10")}</span></div>
+              <div className="grid grid-cols-[minmax(180px,1.5fr)_1fr_1fr_1fr] border-b border-line px-5 py-2.5 text-[13px] font-medium text-muted"><span>{tr("Ads by brand, all keywords", "브랜드별 광고, 전체 키워드")}</span><span>{tr("Ad slots today", "오늘 광고 구좌")}</span><span>{tr("Ad keyword-days, 7 d", "광고 키워드-일, 7일")}</span><span>{tr("Unpaid top 10 today", "오늘 자연 검색 상위 10")}</span></div>
               <TieredList rows={[...sov].filter((s) => s.ads || s.adDays || isA(s.brand)).sort((a, b) => (isA(a.brand) ? -1 : isA(b.brand) ? 1 : b.adDays - a.adDays || b.ads - a.ads))} brandOf={(s) => s.brand} tiers={tiers} top={10} render={(s) => {
                 const mx = Math.max(1, ...sov.map((x) => x.adDays));
                 return (
@@ -507,7 +507,7 @@ function DemandPage() {
         <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] font-semibold ${paid ? "bg-warn-soft text-warn" : "bg-brand text-on-brand"}`}>{paid ? "AD" : pos}</span>
         <Thumb src={imgFor(r.product_id)} />
         <span className="min-w-0 flex-1">
-          <span className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-ink-2">{r.brand}{tiers.inSet(r.brand) && <span className="ml-1.5 rounded bg-sunken px-1 text-[11px] text-muted">{tr("focus", "주요")}</span>}</span>
+          <span className="block text-[13px] font-medium text-ink-2">{r.brand}{tiers.inSet(r.brand) && <span className="ml-1.5 rounded bg-sunken px-1 text-[11px] text-muted">{tr("focus", "주요")}</span>}</span>
           <span className="block text-[13.5px] leading-snug group-hover:underline">{shortName(r.name, r.brand)}</span>
         </span>
         <span className="text-[13px] text-ink-2 tabular">{inr(r.price)}</span>

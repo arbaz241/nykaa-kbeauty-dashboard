@@ -33,7 +33,7 @@ type Tag = "anchor" | "focus" | "korean" | "rival";
 const TAG_STYLE: Record<Tag, string> = { anchor: "bg-brand text-on-brand", focus: "bg-[#e4f0eb] text-[#1f5646]", korean: "bg-[#eef4f1] text-[#4b6a5e]", rival: "bg-[#faefe2] text-[#8a5a22]" };
 const TAG_LABEL: Record<Tag, string> = labels({ anchor: ["Anchor", "기준"], focus: ["Focus", "주요"], korean: ["Other K-beauty", "기타 K-뷰티"], rival: ["Rival in its categories", "동일 카테고리 경쟁사"] });
 function TierTag({ tier }: { tier: Tag | null }) {
-  return tier ? <span className={`ml-1.5 rounded px-1.5 py-[1px] text-[11px] font-semibold uppercase tracking-[0.05em] ${TAG_STYLE[tier]}`}>{TAG_LABEL[tier]}</span> : null;
+  return tier ? <span className={`ml-1.5 rounded px-1.5 py-[1px] text-[13px] font-medium ${TAG_STYLE[tier]}`}>{TAG_LABEL[tier]}</span> : null;
 }
 const ratings = (r: { rating?: number | null; rating_count?: number | null }) =>
   r.rating_count ? `${r.rating ? `★ ${r.rating.toFixed(1)} · ` : ""}${tr(`${compact(r.rating_count)} ratings`, `평가 ${compact(r.rating_count)}건`)}` : tr("no ratings yet", "아직 평가 없음");
@@ -195,15 +195,15 @@ function MarketPage() {
             const lfl = listing[0]?.both ?? 0;
             return (
               <Verdict eyebrow={tr("The shelf today", "오늘의 랭킹")} points={tr([
-                <><b className="text-on-brand">K-beauty&rsquo;s share:</b> {(kL * 100).toFixed(1)}% of the top-100 places on the {baseCats.size} categories tracked since {day(first)}, {kL >= kFirst ? "up" : "down"} {Math.abs((kL - kFirst) * 100).toFixed(1)} pts. Across all {CATEGORIES.length} categories today it is {(kNow * 100).toFixed(1)}%; the gap is new categories, not growth.</>,
-                <><b className="text-on-brand">Focus brands, 14 days:</b> {ahead} gained places, {behind} lost, counted on the {lfl} categories tracked on both days.{gain && gain.change > 0 ? ` ${gain.brand} gained most (+${gain.change}).` : ""}{loss && loss.change < 0 ? ` ${loss.brand} lost most (${loss.change}).` : ""}</>,
-                <><b className="text-on-brand">Korean store:</b> its top three brands hold {storeLeaders.slice(0, 3).reduce((a, s) => a + s.n, 0)} of 100 places, led by {storeLeaders[0]?.b ?? "none"} ({storeLeaders[0]?.n ?? 0}); {storeLeaders.slice(0, 10).filter((s) => isFocus(s.b)).length} of its top 10 brands are focus brands.</>,
-                <><b className="text-on-brand">Launches:</b> {launches.length} launches from the brands in view are catching on{launches[0] ? `, fastest ${launches[0].r.brand} (${launches[0].perDay.toFixed(1)} ratings a day)` : ""}; {launches.some((l) => norm(l.r.brand) === norm(set.anchor)) ? `${set.anchor} has one` : `${set.anchor} has none`}.</>,
+                <><b className="font-semibold text-ink">K-beauty&rsquo;s share:</b> {(kL * 100).toFixed(1)}% of the top-100 places on the {baseCats.size} categories tracked since {day(first)}, {kL >= kFirst ? "up" : "down"} {Math.abs((kL - kFirst) * 100).toFixed(1)} pts. Across all {CATEGORIES.length} categories today it is {(kNow * 100).toFixed(1)}%; the gap is new categories, not growth.</>,
+                <><b className="font-semibold text-ink">Focus brands, 14 days:</b> {ahead} gained places, {behind} lost, counted on the {lfl} categories tracked on both days.{gain && gain.change > 0 ? ` ${gain.brand} gained most (+${gain.change}).` : ""}{loss && loss.change < 0 ? ` ${loss.brand} lost most (${loss.change}).` : ""}</>,
+                <><b className="font-semibold text-ink">Korean store:</b> its top three brands hold {storeLeaders.slice(0, 3).reduce((a, s) => a + s.n, 0)} of 100 places, led by {storeLeaders[0]?.b ?? "none"} ({storeLeaders[0]?.n ?? 0}); {storeLeaders.slice(0, 10).filter((s) => isFocus(s.b)).length} of its top 10 brands are focus brands.</>,
+                <><b className="font-semibold text-ink">Launches:</b> {launches.length} launches from the brands in view are catching on{launches[0] ? `, fastest ${launches[0].r.brand} (${launches[0].perDay.toFixed(1)} ratings a day)` : ""}; {launches.some((l) => norm(l.r.brand) === norm(set.anchor)) ? `${set.anchor} has one` : `${set.anchor} has none`}.</>,
               ], [
-                <><b className="text-on-brand">K-뷰티 점유율:</b> {day(first)}부터 추적한 카테고리 {baseCats.size}개 기준 상위 100위 제품의 {(kL * 100).toFixed(1)}%, {Math.abs((kL - kFirst) * 100).toFixed(1)}%p {kL >= kFirst ? "상승" : "하락"}. 오늘 전체 {CATEGORIES.length}개 카테고리 기준으로는 {(kNow * 100).toFixed(1)}%. 차이는 성장이 아니라 새로 추가된 카테고리 때문.</>,
-                <><b className="text-on-brand">주요 브랜드, 14일:</b> {ahead}곳 상승, {behind}곳 하락 (두 날짜 모두 추적한 카테고리 {lfl}개 기준).{gain && gain.change > 0 ? ` 가장 많이 오른 곳: ${gain.brand}(+${gain.change}).` : ""}{loss && loss.change < 0 ? ` 가장 많이 내린 곳: ${loss.brand}(${loss.change}).` : ""}</>,
-                <><b className="text-on-brand">K-뷰티 스토어:</b> 상위 3개 브랜드가 100개 중 {storeLeaders.slice(0, 3).reduce((a, s) => a + s.n, 0)}개, 선두는 {storeLeaders[0]?.b ?? "없음"}({storeLeaders[0]?.n ?? 0}). 상위 10개 브랜드 중 주요 브랜드는 {storeLeaders.slice(0, 10).filter((s) => isFocus(s.b)).length}곳.</>,
-                <><b className="text-on-brand">신제품:</b> 대상 브랜드의 신제품 {launches.length}개가 반응을 얻는 중{launches[0] ? `. 가장 빠른 제품: ${launches[0].r.brand}(하루 평가 ${launches[0].perDay.toFixed(1)}건)` : ""}. {launches.some((l) => norm(l.r.brand) === norm(set.anchor)) ? `${set.anchor} 신제품 있음` : `${set.anchor} 신제품 없음`}.</>,
+                <><b className="font-semibold text-ink">K-뷰티 점유율:</b> {day(first)}부터 추적한 카테고리 {baseCats.size}개 기준 상위 100위 제품의 {(kL * 100).toFixed(1)}%, {Math.abs((kL - kFirst) * 100).toFixed(1)}%p {kL >= kFirst ? "상승" : "하락"}. 오늘 전체 {CATEGORIES.length}개 카테고리 기준으로는 {(kNow * 100).toFixed(1)}%. 차이는 성장이 아니라 새로 추가된 카테고리 때문.</>,
+                <><b className="font-semibold text-ink">주요 브랜드, 14일:</b> {ahead}곳 상승, {behind}곳 하락 (두 날짜 모두 추적한 카테고리 {lfl}개 기준).{gain && gain.change > 0 ? ` 가장 많이 오른 곳: ${gain.brand}(+${gain.change}).` : ""}{loss && loss.change < 0 ? ` 가장 많이 내린 곳: ${loss.brand}(${loss.change}).` : ""}</>,
+                <><b className="font-semibold text-ink">K-뷰티 스토어:</b> 상위 3개 브랜드가 100개 중 {storeLeaders.slice(0, 3).reduce((a, s) => a + s.n, 0)}개, 선두는 {storeLeaders[0]?.b ?? "없음"}({storeLeaders[0]?.n ?? 0}). 상위 10개 브랜드 중 주요 브랜드는 {storeLeaders.slice(0, 10).filter((s) => isFocus(s.b)).length}곳.</>,
+                <><b className="font-semibold text-ink">신제품:</b> 대상 브랜드의 신제품 {launches.length}개가 반응을 얻는 중{launches[0] ? `. 가장 빠른 제품: ${launches[0].r.brand}(하루 평가 ${launches[0].perDay.toFixed(1)}건)` : ""}. {launches.some((l) => norm(l.r.brand) === norm(set.anchor)) ? `${set.anchor} 신제품 있음` : `${set.anchor} 신제품 없음`}.</>,
               ])} foot={tr(<><b>So what:</b> {me ? `${set.anchor} holds ${me.n} places (best #${me.best}, ${me.change === 0 ? "unchanged" : `${me.change > 0 ? "+" : ""}${me.change}`} in 14 days)` : `${set.anchor} holds no place`} while {gain && gain.change > 0 ? `${gain.brand} adds ${gain.change}` : "the focus brands hold steady"}: {me && gain && gain.change > me.change + 2 ? "visibility is drifting to rivals; the movers below show where." : "no sharp shift this fortnight; watch the movers below."}</>,
                 <><b>시사점:</b> {me ? `${set.anchor}: 상위 100위 제품 ${me.n}개(최고 #${me.best}, 14일간 ${me.change === 0 ? "변화 없음" : `${me.change > 0 ? "+" : ""}${me.change}`})` : `${set.anchor}: 상위 100위 제품 없음`}, {gain && gain.change > 0 ? `${gain.brand} ${gain.change}개 증가` : "주요 브랜드는 큰 변화 없음"}. {me && gain && gain.change > me.change + 2 ? "노출이 경쟁사로 옮겨 가는 중. 어디인지는 아래 순위 변동에서 확인." : "이번 2주는 큰 변화 없음. 아래 순위 변동 참고."}</>)}>
                 {tr(<>K-beauty holds {(kL * 100).toFixed(1)}% of the top-100 places on like-for-like shelves ({kL >= kFirst ? "+" : "−"}{Math.abs((kL - kFirst) * 100).toFixed(1)} pts since {day(first)}); {set.anchor} holds {anchorSlots} of all {rows.length.toLocaleString("en-IN")} places{anchorSlots ? `, best #${anchorBest}` : ""}{anchorInStore ? `, and ${anchorInStore.n} of the Korean store's top 100` : ", and none in the Korean store's top 100"}.</>,
@@ -259,7 +259,7 @@ function MarketPage() {
             <div className="mb-2 mt-6 text-[15px] font-semibold">{tr("Top-100 listings by brand today", "오늘 브랜드별 상위 100위 제품 수")} <span className="text-[13px] font-normal text-muted">· {tr("click a brand for every listing behind its count", "브랜드를 누르면 집계에 들어간 제품 전체 표시")}</span></div>
             <Card className="overflow-x-auto">
               <div className="min-w-[720px]">
-                <div className="grid grid-cols-[minmax(170px,1.4fr)_90px_80px_80px_80px_110px] border-b border-line px-4 py-2.5 text-[11.5px] font-semibold uppercase tracking-[0.08em] text-muted">
+                <div className="grid grid-cols-[minmax(170px,1.4fr)_90px_80px_80px_80px_110px] border-b border-line px-4 py-2.5 text-[13px] font-medium text-muted">
                   <span>{tr("Brand", "브랜드")}</span><span className="text-right">{tr("Listings", "제품 수")}</span><span className="text-right">{tr("In top 20", "상위 20위")}</span><span className="text-right">{tr("Best", "최고")}</span><span className="text-right">{tr("Paid", "광고")}</span><span className="text-right">{tr("14-day change", "14일 변화")}</span>
                 </div>
                 <TieredList rows={listing} brandOf={(l) => l.brand} tiers={tiers} top={12} render={(l) => (
@@ -304,7 +304,7 @@ function MarketPage() {
               <div className="grid gap-4 lg:grid-cols-2">
                 {([[tr("Climbing", "상승"), up], [tr("Falling", "하락"), down]] as const).map(([title, list]) => (
                   <Card key={title} className="p-4">
-                    <div className="mb-1 grid grid-cols-[1fr_96px_64px] gap-3 px-2 text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
+                    <div className="mb-1 grid grid-cols-[1fr_96px_64px] gap-3 px-2 text-[13px] font-medium text-muted">
                       <span>{title}</span><span className="text-right">{tr("Rank", "순위")}</span><span className="text-right">{tr("Places", "계단")}</span>
                     </div>
                     {!moversData.data ? <p className="px-2 text-[13.5px] text-muted">{tr("Loading…", "불러오는 중…")}</p> : !list.length ? <p className="px-2 py-2 text-[13.5px] text-muted">{tr("No moves in this window.", "이 기간 변동 없음.")}</p> : list.map((m) => <MoveRow key={m.key} m={m} tier={tagOf(m.brand)} onOpen={() => m.row && open(ref(m.row))} />)}
@@ -318,7 +318,7 @@ function MarketPage() {
                     <p className="mb-1 px-2 text-[13px] text-muted">{note}</p>
                     {(moreLists ? list : list.slice(0, 8)).map((m) => (
                       <button key={m.key} onClick={() => m.row && open(ref(m.row))} disabled={!m.row} className="grid w-full grid-cols-[1fr_auto] items-center gap-3 rounded-xl px-2 py-1.5 text-left enabled:hover:bg-page">
-                        <span className="min-w-0"><span className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-ink-2">{m.brand}<TierTag tier={tagOf(m.brand)} /> <span className="font-normal normal-case tracking-normal text-muted">· {CATEGORY_LABEL[m.sub]}</span></span>
+                        <span className="min-w-0"><span className="block text-[13px] font-medium text-ink-2">{m.brand}<TierTag tier={tagOf(m.brand)} /> <span className="font-normal normal-case tracking-normal text-muted">· {CATEGORY_LABEL[m.sub]}</span></span>
                           <span className="block truncate text-[13.5px]">{shortName(m.name, m.brand)}</span></span>
                         <span className="text-right text-[13.5px] tabular">{m.to ? <b>#{m.to}</b> : <span className="text-muted">{tr("was", "이전")} #{m.from}</span>}
                           {(m.isAd || m.wasAd) && <span className="ml-1.5 rounded bg-[#fff4d6] px-1 text-[11.5px] text-[#8a6100]">{m.isAd ? tr("paid slot", "광고 구좌") : tr("was paid", "이전 광고")}</span>}</span>
@@ -345,7 +345,7 @@ function MarketPage() {
               <>Nykaa 앱 순서 기준 스토어 첫 100개 제품(제품 유형 혼합). 브랜드는 차지한 수 순, 브랜드를 누르면 제품 표시. <Opens detail={{ kicker: "방법", title: "K-뷰티 스토어 표의 의미", body: <Points items={["Nykaa는 세럼, 선크림, 마스크, 메이크업을 함께 파는 K-뷰티 전용 스토어(카테고리 30710)를 운영.", "매일 아침 Nykaa 앱의 기본 순서(인기순, 웹사이트 순서와 다를 수 있음)대로 첫 100개 제품 수집.", "브랜드 정렬: 100개 중 차지한 수 → 최고 순위.", "순위는 광고로 살 수 있음: 광고 열은 광고 구좌 수. 평가가 적은 브랜드가 위에 있는 이유인 경우가 많음.", "평가 수: Nykaa는 한 제품의 모든 용량(예: 본품과 미니)에 같은 평가를 보여 주므로 브랜드 합계에선 한 번만 집계."]} /> }}>방법</Opens> <a href={STORE_URL} target="_blank" rel="noreferrer" className="ml-1 underline underline-offset-2">스토어 열기 ↗</a></>)}>
             <Card className="overflow-x-auto">
               <table className="w-full min-w-[860px] text-[14px]">
-                <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
+                <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted">
                   <th className="px-5 py-3">{tr("Brand", "브랜드")}</th><th className="px-3 py-3 text-right">{tr("Places in top 100", "상위 100위 제품")}</th><th className="px-3 py-3 text-right">{tr("In top 20", "상위 20위")}</th>
                   <th className="px-3 py-3 text-right">{tr("Best", "최고")}</th><th className="px-3 py-3 text-right">{tr("Typical", "보통")}</th><th className="px-3 py-3 text-right">{tr("Paid", "광고")}</th>
                   <th className="px-3 py-3 text-right">{tr("Ratings on these products", "해당 제품 평가 수")}</th><th className="px-5 py-3 text-right">{tr("Avg rating", "평균 별점")}</th>
@@ -394,7 +394,7 @@ function MarketPage() {
             note={tr(`First reviewed under 90 days ago, already in a top 100, with at least 10 ratings; ordered by ratings gained per day. ${allLaunches.length - launches.length} other launches are left out.`, `첫 리뷰 90일 미만, 이미 상위 100위 진입, 평가 10건 이상인 제품. 하루 평균 평가 증가 순. 그 외 신제품 ${allLaunches.length - launches.length}개 제외.`)}>
             <Card className="overflow-x-auto">
               <table className="w-full min-w-[860px] text-[14px]">
-                <thead><tr className="border-b border-line text-left text-[12px] font-semibold uppercase tracking-[0.06em] text-muted">
+                <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted">
                   <th className="px-5 py-3" colSpan={2}>{tr("Product", "제품")}</th><th className="px-3 py-3">{tr("Shelf & rank", "카테고리·순위")}</th><th className="px-3 py-3 text-right">{tr("Ratings", "평가 수")}</th>
                   <th className="px-3 py-3 text-right">{tr("First review", "첫 리뷰")}</th><th className="px-5 py-3 text-right">{tr("Ratings / day", "하루 평가")}</th>
                 </tr></thead>
@@ -407,7 +407,7 @@ function MarketPage() {
                           {r.image_url ? <img src={r.image_url} alt="" className="h-8 w-8 object-contain" /> : null}
                         </span>
                       </td>
-                      <td className="py-2 pr-3"><span className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-ink-2">{r.brand}<TierTag tier={tagOf(r.brand)} /></span><span className="block max-w-[420px] truncate">{shortName(r.name, r.brand)}</span></td>
+                      <td className="py-2 pr-3"><span className="block text-[13px] font-medium text-ink-2">{r.brand}<TierTag tier={tagOf(r.brand)} /></span><span className="block max-w-[420px] truncate">{shortName(r.name, r.brand)}</span></td>
                       <td className="px-3 py-2 text-ink-2">#{r.rank} {CATEGORY_LABEL[r.subcategory]}{r.is_ad && <span className="ml-1.5 rounded bg-[#fff4d6] px-1 text-[11.5px] text-[#8a6100]">{tr("paid", "광고")}</span>}</td>
                       <td className="px-3 py-2 text-right tabular">{(r.rating_count ?? 0).toLocaleString("en-US")}{r.rating ? <span className="text-muted"> ★ {r.rating.toFixed(1)}</span> : null}</td>
                       <td className="px-3 py-2 text-right tabular text-ink-2">{day(r.first_review_date!)} <span className="text-muted">· {tr(`${age}d ago`, `${age}일 전`)}</span></td>
@@ -434,7 +434,7 @@ function MoveRow({ m, tier, onOpen }: { m: Move; tier: Tag | null; onOpen: () =>
   return (
     <button onClick={onOpen} disabled={!m.row} className="grid w-full grid-cols-[1fr_96px_64px] items-center gap-3 rounded-xl px-2 py-2 text-left enabled:hover:bg-page">
       <span className="min-w-0">
-        <span className="block text-[12.5px] font-semibold uppercase tracking-[0.06em] text-ink-2">{m.brand}<TierTag tier={tier} /> <span className="font-normal normal-case tracking-normal text-muted">· {CATEGORY_LABEL[m.sub]}</span></span>
+        <span className="block text-[13px] font-medium text-ink-2">{m.brand}<TierTag tier={tier} /> <span className="font-normal normal-case tracking-normal text-muted">· {CATEGORY_LABEL[m.sub]}</span></span>
         <span className="block truncate text-[14px]">{shortName(m.name, m.brand)}</span>
         <span className="block text-[12.5px] text-muted">{ratings(m)}{m.isAd && <span className="ml-1.5 rounded bg-[#fff4d6] px-1 text-[11.5px] text-[#8a6100]">{tr("paid slot today", "오늘 광고 구좌")}</span>}</span>
       </span>
