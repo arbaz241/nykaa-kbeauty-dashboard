@@ -3,9 +3,11 @@
 import { useMemo, useState } from "react";
 import { useShelfDaily } from "@/lib/data";
 import { CATEGORY_LABEL } from "@/lib/format";
-import { rankIndex, recordOf, type Trend } from "@/lib/rankHistory";
+import { rankIndex, recordOf, weeklyMiddle, type Trend } from "@/lib/rankHistory";
 import { dayMonth, tr } from "@/lib/i18n";
-import LineChart, { type Marker } from "./LineChart";
+import { type Marker } from "./LineChart";
+import RankChart from "./RankChart";
+import { smoothPath } from "./LineChart";
 
 /* Rank history pieces (owner 16 Nov 2026): a product photo, the small trend line in a table row, and the full
  * day-by-day chart with the product's record on each list. */
@@ -33,36 +35,35 @@ export function Move({ t }: { t: Trend | null }) {
   return <span className={`whitespace-nowrap text-[13px] font-semibold tabular ${t.gain > 0 ? "text-good" : "text-bad"}`}>{t.gain > 0 ? "▲" : "▼"} {Math.abs(t.gain)}</span>;
 }
 
-/** Rank over time in a table row: higher on the chart = nearer #1; breaks = days outside the top 100. The scale spans
- *  at least 30 places, so a one-place wobble stays flat and a real climb shows. A day listed on its own shows as a dot. */
-export function RankSpark({ t, width = 104, height = 30 }: { t: Trend | null; width?: number; height?: number }) {
+/** Rank over time in a table row, v4 (owner 18 Nov 2026: the daily line zig-zagged and broke). The line is the middle
+ *  of the past 7 days (Nykaa reshuffles its order day to day), on one scale for every row: #1 at the top, #100 at the
+ *  bottom, logarithmic so the top 10 has room. A product listed on too few days for a line shows its days as dots. */
+export function RankSpark({ t, width = 112, height = 32 }: { t: Trend | null; width?: number; height?: number }) {
   const vals = t?.values ?? [];
-  const seen = vals.filter((v): v is number => v !== null);
-  if (!seen.length) return null;
-  let lo = Math.min(...seen); let hi = Math.max(...seen);
-  if (hi - lo < 30) { const pad = (30 - (hi - lo)) / 2; lo = Math.max(1, lo - pad); hi = lo + 30; }
-  const color = t!.entered ? "var(--color-accent-strong)" : (t!.gain ?? 0) >= 3 ? "var(--color-good)" : (t!.gain ?? 0) <= -3 ? "var(--color-bad)" : "#8b9792";
+  if (!vals.some((v) => v !== null)) return null;
+  const mid = weeklyMiddle(vals);
   const x = (i: number) => 3 + (i * (width - 6)) / Math.max(1, vals.length - 1);
-  const y = (v: number) => 4 + ((v - lo) / (hi - lo)) * (height - 8);
-  const segs: string[] = []; let cur = "";
-  vals.forEach((v, i) => { if (v === null) { if (cur) segs.push(cur); cur = ""; } else cur += `${cur ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`; });
-  if (cur) segs.push(cur);
-  // a day listed on its own has no line to carry it: a dot
-  const lone = vals.flatMap((v, i) => (v !== null && vals[i - 1] == null && vals[i + 1] == null && i !== vals.length - 1 ? [i] : []));
-  let last = vals.length - 1; while (last > 0 && vals[last] === null) last--;
+  const y = (v: number) => 3 + (Math.log(Math.max(1, v)) / Math.log(100)) * (height - 6);
+  const color = t!.entered ? "var(--color-accent-strong)" : (t!.gain ?? 0) >= 3 ? "var(--color-good)" : (t!.gain ?? 0) <= -3 ? "var(--color-bad)" : "#7f8b85";
+  const runs: (readonly [number, number])[][] = []; let cur: (readonly [number, number])[] = [];
+  mid.forEach((v, i) => { if (v === null) { if (cur.length) runs.push(cur); cur = []; } else cur.push([x(i), y(v)] as const); });
+  if (cur.length) runs.push(cur);
+  const drawn = runs.some((r) => r.length > 1);
+  let last = mid.length - 1; while (last > 0 && mid[last] === null) last--;
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden className="shrink-0">
-      {segs.map((d, k) => <path key={k} d={d} fill="none" stroke={color} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />)}
-      {lone.map((i) => <circle key={i} cx={x(i)} cy={y(vals[i]!)} r={1.6} fill={color} />)}
-      <circle cx={x(last)} cy={y(vals[last]!)} r={2.75} fill={color} stroke="#fff" strokeWidth={1.5} />
+      <line x1={0} x2={width} y1={y(10)} y2={y(10)} stroke="#e9eeeb" strokeDasharray="2 3" />
+      {drawn ? runs.map((r, k) => (r.length > 1 ? <path key={k} d={smoothPath(r)} fill="none" stroke={color} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" /> : null))
+        : vals.map((v, i) => (v === null ? null : <circle key={i} cx={x(i)} cy={y(v)} r={2.2} fill={color} />))}
+      {drawn && mid[last] !== null && <circle cx={x(last)} cy={y(mid[last]!)} r={3} fill={color} stroke="#fff" strokeWidth={1.5} />}
     </svg>
   );
 }
 
-const SERIES = ["#0e3b2e", "#2456c9", "#d0812b", "#8a5bd6"];
+const SERIES = ["#0f5a42", "#2a5fd8", "#d0812b", "#c23a78"];
 
 function Fact({ k, v, sub, tone }: { k: string; v: React.ReactNode; sub?: React.ReactNode; tone?: string }) {
-  return <div className="min-w-0"><div className="text-[12px] text-muted">{k}</div><div className={`mt-0.5 font-display text-[22px] font-semibold leading-tight tabular ${tone ?? ""}`}>{v}</div>{sub && <div className="text-[12px] text-muted">{sub}</div>}</div>;
+  return <div className="min-w-0"><div className="text-[12px] text-muted">{k}</div><div className={`display mt-0.5 text-[24px] leading-tight tabular ${tone ?? ""}`}>{v}</div>{sub && <div className="text-[12px] text-muted">{sub}</div>}</div>;
 }
 
 /** A product's day-by-day position on every list it has appeared in since collection began, with its record. */
@@ -109,13 +110,13 @@ export function RankHistoryBlock({ productId, cat }: { productId: string; cat?: 
           ))}
         </div>
       </div>
-      <div className="mb-4 grid grid-cols-2 gap-x-5 gap-y-3 rounded-xl bg-tea-soft/70 px-4 py-3.5 sm:grid-cols-4">
+      <div className="mb-4 grid grid-cols-2 gap-x-5 gap-y-3 rounded-xl bg-hero px-4 py-3.5 ring-1 ring-line sm:grid-cols-4">
         <Fact k={tr(`${catName(main)} · ${dayMonth(rec.latestDay)}`, `${catName(main)} · ${dayMonth(rec.latestDay)}`)} v={out ? tr("Outside", "100위 밖") : `#${rec.latest}`} sub={out ? tr(`last listed #${rec.lastListed.rank} on ${dayMonth(rec.lastListed.day)}`, `마지막 순위 #${rec.lastListed.rank} (${dayMonth(rec.lastListed.day)})`) : tr("Nykaa's position today", "오늘 Nykaa 순위")} />
         <Fact k={tr("Best", "최고")} v={`#${rec.best.rank}`} sub={dayMonth(rec.best.day)} tone="text-good" />
         <Fact k={tr("Lowest", "최저")} v={`#${rec.worst.rank}`} sub={dayMonth(rec.worst.day)} />
-        <Fact k={tr("In the top 100", "상위 100위 진입일")} v={tr(`${rec.listed} of ${rec.since} days`, `${rec.since}일 중 ${rec.listed}일`)} sub={tr(`first seen ${dayMonth(rec.first)}`, `첫 진입 ${dayMonth(rec.first)}`) + (rec.sponsored ? tr(` · ${rec.sponsored} in a sponsored slot`, ` · 광고 구좌 ${rec.sponsored}일`) : "")} />
+        <Fact k={tr("In the top 100", "상위 100위 진입일")} v={<>{rec.listed}<span className="text-[15px] font-medium text-muted">{tr(` of ${rec.since} days`, ` / ${rec.since}일`)}</span></>} sub={tr(`first seen ${dayMonth(rec.first)}`, `첫 진입 ${dayMonth(rec.first)}`) + (rec.sponsored ? tr(` · ${rec.sponsored} in a sponsored slot`, ` · 광고 구좌 ${rec.sponsored}일`) : "")} />
       </div>
-      <LineChart labels={days.map((d) => dayMonth(d))} series={series} invert height={230} markers={markers} />
+      <RankChart labels={days.map((d) => dayMonth(d))} series={series} height={250} markers={markers} />
     </div>
   );
 }

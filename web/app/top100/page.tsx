@@ -11,13 +11,14 @@ import { Missing, Points } from "@/components/Detail";
 import { ORIGIN_LABEL, marketSet, norm } from "@/lib/brands";
 import { useTiers } from "@/lib/tiers";
 import { useNykaaShelf, useShelfDaily, useShelfProducts } from "@/lib/data";
-import { rankIndex, trendOf, windowStart, type Trend } from "@/lib/rankHistory";
+import { rankIndex, rowHistory, trendOf, windowStart, type Trend } from "@/lib/rankHistory";
 import { countsIn, nameHome } from "@/lib/market";
 import { CATEGORIES, CATEGORY_LABEL, CATEGORY_URL, PER_SHEET, compact, inr, median, packMl, sheetCount, shortName } from "@/lib/format";
 import type { ShelfRow } from "@/lib/types";
 import { push } from "@/lib/group";
 import { onePerRatingPool } from "@/lib/pools";
 import { dayMonth, josa, tr } from "@/lib/i18n";
+import { ChevronDown } from "lucide-react";
 import { tx } from "@/lib/dict";
 
 type OriginKey = "all" | "kbeauty" | "local" | "global";
@@ -88,6 +89,8 @@ function TopPage() {
   const [concern, setConcern] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [inView, setInView] = useState(false);
+  // benchmark (CoinMarketCap "Columns"): targets and pack size are one click away, so the table reads at a glance
+  const [wide, setWide] = useState(false);
   // rank history (owner 16 Nov 2026): the daily rows load after the table is on screen and never hold it back
   const daily = useShelfDaily(); const names = useShelfProducts();
   const [span, setSpan] = useState<number | null>(30);
@@ -143,20 +146,26 @@ function TopPage() {
   const spanChips = hist ? <Chips value={String(span) as "7" | "30" | "null"} onChange={(v) => setSpan(v === "null" ? null : Number(v))} options={[["7", tr("7 days", "7일")], ["30", tr("30 days", "30일")], ["null", tr(`All · since ${dayMonth(hist.days[0])}`, `전체 · ${dayMonth(hist.days[0])}부터`)]]} /> : null;
   return (
     <Shell active="Top 100" asOf={asOf}>
-      <PageHead eyebrow={tr("Top 100", "상위 100위")} title={tr("Every list's top 100, as Nykaa shows it", "목록별 상위 100위 (Nykaa 노출 순서)")} sub={tr("Each tracked list's top 100 on Nykaa, in the order the Nykaa app shows them tonight, with who holds it by origin. Who is winning on buying is on the Market tab.", "추적 중인 목록별 Nykaa 상위 100위. 오늘 밤 Nykaa 앱 순서 그대로, 브랜드 국적별 점유 포함. 판매 기준 승자는 시장 탭.")} />
+      <PageHead eyebrow={tr("Rankings · Top 100", "랭킹 · 상위 100위")} title={tr(`${CATEGORY_LABEL[cat]} top 100`, `${CATEGORY_LABEL[cat]} 상위 100위`)}
+        sub={tr("In the order the Nykaa app shows it this morning, with who holds each place and how each product has moved. Who is winning on buying is on Market share.", "오늘 아침 Nykaa 앱 순서 그대로, 자리별 브랜드와 제품별 순위 변동. 판매 기준 승자는 시장 점유율 탭.")}
+        right={<div className="flex flex-wrap items-end gap-3">
+          {/* benchmark (Appfigures, Similarweb): one dropdown in place of a wall of category buttons */}
+          <label className="flex flex-col gap-1 text-[12.5px] font-medium text-muted">{tr("List", "목록")}
+            <span className="relative">
+              <select value={cat} onChange={(e) => { setCat(e.target.value); setConcern(null); }}
+                className="h-11 min-w-[230px] cursor-pointer appearance-none rounded-xl bg-surface pl-4 pr-10 text-[15px] font-semibold text-ink shadow-card ring-1 ring-line-2 transition hover:ring-brand-2">
+                {CATEGORIES.map((c) => <option key={c} value={c}>{CATEGORY_LABEL[c]}</option>)}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
+            </span>
+          </label>
+          <a href={CATEGORY_URL[cat]} target="_blank" rel="noreferrer" className="flex h-11 items-center rounded-xl px-3 text-[14px] font-medium text-ink-2 ring-1 ring-line hover:bg-sunken hover:text-ink">{tr("Open on Nykaa ↗", "Nykaa에서 보기 ↗")}</a>
+        </div>} />
       {!shelf.data ? <Loading what={tr("the shelves", "랭킹 데이터")} /> : (
         <>
-          <div className="mt-7 flex flex-wrap gap-2">
-            {CATEGORIES.map((c) => (
-              <button key={c} onClick={() => { setCat(c); setConcern(null); }} aria-pressed={cat === c}
-                className={`rounded-full px-4 py-2 text-[14.5px] transition ${cat === c ? "bg-brand font-medium text-on-brand" : "bg-surface text-ink-2 ring-1 ring-line hover:text-ink"}`}>{CATEGORY_LABEL[c]}</button>
-            ))}
-          </div>
-
           <SectionNav items={nav} />
 
           <ActionSection id="holds" kicker={`${CATEGORY_LABEL[cat]} · ${tr("who holds the top 100", "상위 100위 점유")}${noAds ? tr(", sponsored slots removed", ", 광고 구좌 제외") : ""}${ownOnly ? tr(", other categories' listings removed", ", 다른 카테고리 제품 제외") : ""}`}
-            right={<a href={CATEGORY_URL[cat]} target="_blank" rel="noreferrer" className="text-[13.5px] text-ink-2 underline underline-offset-4 hover:text-ink">{tr("This listing on Nykaa ↗", "Nykaa에서 이 목록 보기 ↗")}</a>}
             title={(() => {
               const by = ORIGIN_CARDS().map((o) => ({ o, n: summaryRows.filter((r) => r.origin === o.key).length })).sort((a, b) => b.n - a.n);
               const best = summaryRows.find((r) => r.origin === "kbeauty");
@@ -212,9 +221,10 @@ function TopPage() {
             {!hist ? <div className="grid gap-4 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton h-64 rounded-xl" />)}</div> : (
               <>
                 <div className="grid gap-4 lg:grid-cols-3">
-                  {([["up", tr("Climbed the most", "상승 폭 상위"), "bg-good", movers.up], ["down", tr("Fell the most", "하락 폭 상위"), "bg-bad", movers.down], ["new", tr("New in the top 100", "신규 진입"), "bg-accent-strong", movers.fresh]] as const).map(([k, title, dot, list]) => (
-                    <Card key={k} className="p-5">
-                      <div className="mb-2 flex items-center gap-2 text-[15px] font-semibold"><span className={`h-2 w-2 rounded-full ${dot}`} />{title}<span className="ml-auto text-[12.5px] font-normal text-muted tabular">{list.length}</span></div>
+                  {([["up", tr("Climbed the most", "상승 폭 상위"), "bg-good", "bg-good-soft", movers.up], ["down", tr("Fell the most", "하락 폭 상위"), "bg-bad", "bg-bad-soft", movers.down], ["new", tr("New in the top 100", "신규 진입"), "bg-accent-strong", "bg-accent-soft", movers.fresh]] as const).map(([k, title, dot, wash, list]) => (
+                    <Card key={k} className="overflow-hidden p-5">
+                      {/* benchmark (CoinGecko "Trending" / "Top gainers"): each box wears its meaning as a soft colour band */}
+                      <div className={`-mx-5 -mt-5 mb-2 flex items-center gap-2 px-5 py-3 text-[15px] font-semibold ${wash}`}><span className={`h-2 w-2 rounded-full ${dot}`} />{title}<span className="ml-auto text-[12.5px] font-medium text-ink-2 tabular">{list.length}</span></div>
                       <ShowAll items={[...list]} n={5} empty={<p className="py-3 text-[14px] text-muted">{tr("None in this period.", "이 기간에 없음.")}</p>} render={({ r, t }) => (
                         <button key={r.product_id} onClick={() => open(ref(r))} className="flex w-full items-center gap-3 border-t border-line/70 py-2.5 text-left first:border-t-0 hover:bg-hero">
                           <Thumb src={r.image_url} size={40} />
@@ -252,6 +262,7 @@ function TopPage() {
               <Chips value={badge} onChange={setBadge} options={[["all", tr("All", "전체")], ["bestseller", tr("Bestseller", "베스트셀러")], ["new", tr("New", "신상품")], ["paid", tr("Sponsored", "광고")]]} />
               <button onClick={() => setInView(!inView)} className={`rounded-full px-3.5 py-1.5 text-[13.5px] ring-1 transition ${inView ? "bg-brand text-on-brand ring-brand" : "text-ink-2 ring-line hover:bg-sunken"}`}>{tr("Focus brands only", "주요 브랜드만")}</button>
               <span className="ml-auto text-[13.5px] text-muted tabular"><b className="text-ink">{shown.length}</b> / {base.length} {tr("shown", "표시")}</span>
+              <button onClick={() => setWide(!wide)} aria-pressed={wide} className={`rounded-lg px-3 py-1.5 text-[13.5px] ring-1 transition ${wide ? "bg-brand-soft text-brand ring-brand/30" : "text-ink-2 ring-line hover:bg-sunken"}`}>{wide ? tr("Fewer columns", "열 줄이기") : tr("More columns: targets, size", "열 더 보기: 고민·용량")}</button>
               <button onClick={exportCsv} className="rounded-lg px-3 py-1.5 text-[13.5px] text-ink-2 ring-1 ring-line hover:bg-sunken">⇩ CSV</button>
             </div>
             {concerns.length > 0 && (
@@ -262,21 +273,28 @@ function TopPage() {
               </div>
             )}
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[1080px] text-[14px]">
+              <table className="w-full min-w-[1120px] text-[14px]">
                 <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted [&>th]:whitespace-nowrap">
                   <th className="px-4 py-3 text-right">#</th>
-                  <th className="px-2 py-3">{tr("Rank trend", "순위 추이")}{since ? <span className="font-normal normal-case tracking-normal"> · {tr(`since ${dayMonth(since)}`, `${dayMonth(since)} 이후`)}</span> : null}</th>
-                  <th className="px-3 py-3">{tr("Product", "제품")}</th><th className="px-2 py-3">{tr("Badge", "배지")}</th>{isSun && <th className="px-2 py-3 text-right">SPF</th>}<th className="px-3 py-3">{tr("Targets", "타깃 고민")}</th>
+                  <th className="px-3 py-3">{tr("Product", "제품")}</th>
+                  <th className="px-2 py-3">{tr("Trend", "추이")}{since ? <span className="font-normal"> · {tr(`since ${dayMonth(since)}`, `${dayMonth(since)} 이후`)}</span> : null}</th>
+                  {/* benchmark (Billboard): every row carries its own history */}
+                  <th className="px-2 py-3 text-right" title={tr("Middle of the days it was listed in the last 7 collected days", "최근 수집 7일 중 노출일의 중앙값")}>{tr("Usual spot", "보통 순위")}<div className="font-normal">{tr("this week", "이번 주")}</div></th>
+                  <th className="px-2 py-3 text-right">{tr("Last", "지난")}<div className="font-normal">{tr("week", "주")}</div></th>
+                  <th className="px-2 py-3 text-right">{tr("Best", "최고")}</th>
+                  <th className="px-2 py-3 text-right">{tr("Days in", "상위 100")}<div className="font-normal">{tr("top 100", "노출일")}</div></th>
+                  <th className="px-2 py-3">{tr("Badge", "배지")}</th>{isSun && <th className="px-2 py-3 text-right">SPF</th>}{wide && <th className="px-3 py-3">{tr("Targets", "타깃 고민")}</th>}
                   <th className="px-2 py-3 text-right">{tr("MRP · sells at", "정가 · 판매가")}</th>
-                  <th className="px-2 py-3 text-right">{tr("Size · MRP per unit", "용량 · 단위 정가")}</th><th className="px-4 py-3 text-right">{tr("Rating · ratings", "별점 · 평가 수")}</th>
+                  {wide && <th className="px-2 py-3 text-right">{tr("Size · MRP per unit", "용량 · 단위 정가")}</th>}<th className="px-4 py-3 text-right">{tr("Rating · ratings", "별점 · 평가 수")}</th>
                 </tr></thead>
                 <tbody>
                   {shown.map(({ r, pos }) => {
-                    const tag = tagOf(r.brand); const anchor = tag === "Anchor"; const t = trends.get(r.product_id) ?? null; const u = unit(r);
+                    const tag = tagOf(r.brand); const anchor = tag === "Anchor"; const t = trends.get(r.product_id) ?? null; const u = unit(r); const rh = hist ? rowHistory(hist, r.product_id) : null;
+                    // today's place far from its usual one this week: shaded, so a one-day jump is not read as a real climb
+                    const odd = !!rh?.thisWeek && rh.thisDays >= 4 && Math.abs(rh.thisWeek - r.rank) >= Math.max(10, r.rank);
                     return (
                       <tr key={r.product_id} onClick={() => open(ref(r))} className={`cursor-pointer border-b border-line/70 align-top transition-colors hover:bg-hero ${anchor ? "bg-tea-soft/60" : ""}`}>
                         <td className="px-4 py-3 text-right tabular"><b className="text-[17px] leading-none">{pos}</b><div className="mt-0.5 whitespace-nowrap text-[11.5px] text-muted">{pos !== r.rank ? `Nykaa #${r.rank} · ` : ""}{tr("page", "페이지")} {page(r.rank)}</div></td>
-                        <td className="px-2 py-3">{!hist ? <div className="skeleton h-[30px] w-[104px] rounded-md" /> : <div className="flex items-center gap-2.5"><RankSpark t={t} /><Move t={t} /></div>}</td>
                         <td className="px-3 py-3"><div className="flex items-start gap-3">
                           <Thumb src={r.image_url} />
                           <div className="min-w-0">
@@ -285,6 +303,11 @@ function TopPage() {
                             {!countsIn(r.subcategory, r.nykaa_l3, r.name) && <div className="text-[12px] text-muted">{r.nykaa_l3 ? tr(`Nykaa files it under ${r.nykaa_l3}`, `Nykaa 분류: ${r.nykaa_l3}`) : tr(`No Nykaa label; by its name: ${nameHome(r.name) === "other" ? "not one of our categories" : CATEGORY_LABEL[nameHome(r.name) ?? ""] ?? "elsewhere"}`, `Nykaa 분류 없음, 상품명 기준: ${nameHome(r.name) === "other" ? "추적 카테고리 외" : CATEGORY_LABEL[nameHome(r.name) ?? ""] ?? "다른 카테고리"}`)}</div>}
                           </div>
                         </div></td>
+                        <td className="px-2 py-3">{!hist ? <div className="skeleton h-[30px] w-[112px] rounded-md" /> : <div className="flex items-center gap-2.5"><RankSpark t={t} /><Move t={t} /></div>}</td>
+                        <td className="px-2 py-3 text-right tabular">{!hist ? null : rh?.thisWeek ? <><span className={`rounded-md px-1.5 py-0.5 font-semibold ${odd ? "bg-sun-soft text-warn" : ""}`}>#{rh.thisWeek}</span>{rh.thisDays < 7 && <div className="mt-0.5 text-[11.5px] text-muted">{tr(`${rh.thisDays} of 7 days`, `7일 중 ${rh.thisDays}일`)}</div>}</> : <span className="text-[12.5px] text-muted">{tr("not listed", "순위 밖")}</span>}</td>
+                        <td className="px-2 py-3 text-right tabular text-ink-2">{!hist ? null : rh?.lastWeek ? `#${rh.lastWeek}` : <span className="text-[12.5px] text-muted">{tr("not listed", "순위 밖")}</span>}</td>
+                        <td className="px-2 py-3 text-right tabular text-ink-2">{rh?.best ? `#${rh.best}` : null}</td>
+                        <td className="whitespace-nowrap px-2 py-3 text-right tabular text-ink-2">{rh ? <>{rh.days}<span className="text-muted"> / {rh.of}</span></> : null}</td>
                         <td className="px-2 py-3"><div className="flex flex-col items-start gap-1">
                           {r.is_ad && <span className="rounded bg-[#fff4d6] px-1.5 text-[11.5px] font-semibold text-[#8a6100]">{tr("SPONSORED", "광고")}</span>}
                           {r.is_bestseller && <span className="rounded bg-[#fce8f1] px-1.5 text-[11.5px] font-semibold text-[#b03a72]">{tr("BESTSELLER", "베스트셀러")}</span>}
@@ -292,11 +315,11 @@ function TopPage() {
                           {!r.is_ad && !r.is_bestseller && !r.is_new_tag && <span className="text-[12px] text-muted">{tr("none", "없음")}</span>}
                         </div></td>
                         {isSun && <td className="px-2 py-3 text-right tabular">{spf(r.name) ?? <Missing>{tr("not stated", "표기 없음")}</Missing>}</td>}
-                        <td className="px-3 py-3"><div className="flex max-w-[200px] flex-wrap gap-1">{(r.concerns ?? []).slice(0, 3).map((c) => <span key={c} className="rounded-full bg-sunken px-2 py-0.5 text-[12px] text-ink-2">{tx(c)}</span>)}{!r.concerns?.length && <Missing>{tr("not listed", "표기 없음")}</Missing>}</div></td>
+                        {wide && <td className="px-3 py-3"><div className="flex max-w-[200px] flex-wrap gap-1">{(r.concerns ?? []).slice(0, 3).map((c) => <span key={c} className="rounded-full bg-sunken px-2 py-0.5 text-[12px] text-ink-2">{tx(c)}</span>)}{!r.concerns?.length && <Missing>{tr("not listed", "표기 없음")}</Missing>}</div></td>}
                         <td className="whitespace-nowrap px-2 py-3 text-right tabular"><div className="font-semibold">{r.mrp ? inr(r.mrp) : inr(r.price)}</div>
                           <div className="text-[12.5px] text-muted">{r.price && r.mrp && r.price < r.mrp ? <>{tr("sells at", "판매가")} <span className="text-ink-2">{inr(r.price)}</span>{r.discount_pct ? <> · <span className="font-medium text-good">{tr(`${Math.round(r.discount_pct)}% off`, `${Math.round(r.discount_pct)}% 할인`)}</span></> : null}</> : tr("sells at MRP, no discount", "정가 판매, 할인 없음")}</div></td>
-                        <td className="whitespace-nowrap px-2 py-3 text-right tabular"><div className="text-ink-2">{r.pack_size ?? (packMl(r.name) ? <span title={tr("Read from the product name; Nykaa's listing leaves the size out", "상품명 기준 용량 (Nykaa 목록에 미표기)")}>{packMl(r.name)} ml/g*</span> : <Missing>{tr("not on Nykaa's list", "Nykaa 목록에 없음")}</Missing>)}</div>
-                          <div className="text-[12.5px] text-muted">{u ? <>₹{Math.round(u.v).toLocaleString("en-IN")}/{u.per}{u.est ? "*" : ""}</> : <Missing>{tr("no size", "용량 없음")}</Missing>}</div></td>
+                        {wide && <td className="whitespace-nowrap px-2 py-3 text-right tabular"><div className="text-ink-2">{r.pack_size ?? (packMl(r.name) ? <span title={tr("Read from the product name; Nykaa's listing leaves the size out", "상품명 기준 용량 (Nykaa 목록에 미표기)")}>{packMl(r.name)} ml/g*</span> : <Missing>{tr("not on Nykaa's list", "Nykaa 목록에 없음")}</Missing>)}</div>
+                          <div className="text-[12.5px] text-muted">{u ? <>₹{Math.round(u.v).toLocaleString("en-IN")}/{u.per}{u.est ? "*" : ""}</> : <Missing>{tr("no size", "용량 없음")}</Missing>}</div></td>}
                         <td className="whitespace-nowrap px-4 py-3 text-right"><Stars v={r.rating} />
                           <div className="text-[12.5px] text-muted tabular">{r.rating_count ? tr(`${r.rating_count.toLocaleString("en-US")} ratings`, `평가 ${r.rating_count.toLocaleString("en-US")}건`) : <Missing>{tr("none yet", "아직 없음")}</Missing>}</div></td>
                       </tr>
@@ -307,7 +330,7 @@ function TopPage() {
               {!shown.length && <p className="px-5 py-6 text-[14px] text-muted">{tr("Nothing matches these filters.", "필터에 맞는 제품 없음")}</p>}
             </div>
             <div className="flex flex-wrap justify-between gap-2 border-t border-line px-4 py-3 text-[12.5px] text-muted">
-              <span>{tr(`Nykaa app ranking, top 100, collected ${asOf}. ▲▼ = places gained or lost over the chosen period (middle position of its first week against the middle of its last week; under three places reads as steady; "on N of M days" = listed too seldom to read a move). Click a row for its full rank history, demand and reviews.`, `Nykaa 앱 순위 상위 100위, ${asOf} 수집. ▲▼ = 선택 기간의 순위 상승·하락 (첫 주 중앙값 대비 마지막 주 중앙값, 3계단 미만은 유지, "M일 중 N일" = 노출 일수가 적어 변동 판단 불가). 행을 누르면 전체 순위 이력·수요·리뷰`)}</span>
+              <span>{tr(`Usual spot = the middle of the days a product was listed in the last 7 collected days (last week: the 7 before); shaded when today's place is far from it. Best = its best place since collection began. Days in top 100 = days listed out of days collected. `, `보통 순위 = 최근 수집 7일 중 노출일의 중앙값 (지난주 = 그 이전 7일), 오늘 순위와 차이가 크면 음영. 최고 = 수집 시작 이후 최고 순위. 상위 100 노출일 = 수집일 중 노출일. `)}{tr(`Nykaa app ranking, top 100, collected ${asOf}. ▲▼ = places gained or lost over the chosen period (middle position of its first week against the middle of its last week; under three places reads as steady; "on N of M days" = listed too seldom to read a move). Click a row for its full rank history, demand and reviews.`, `Nykaa 앱 순위 상위 100위, ${asOf} 수집. ▲▼ = 선택 기간의 순위 상승·하락 (첫 주 중앙값 대비 마지막 주 중앙값, 3계단 미만은 유지, "M일 중 N일" = 노출 일수가 적어 변동 판단 불가). 행을 누르면 전체 순위 이력·수요·리뷰`)}</span>
               <span>{tr("Origin: brand classification · Badges: Nykaa’s own tags on the listing · * size read from the product name (Nykaa’s list leaves it out; from 21 Oct it comes from each product’s own page)", "국적: 브랜드 분류 · 배지: 상품에 붙은 Nykaa 태그 · * 상품명에서 읽은 용량 (Nykaa 목록에 없음, 10월 21일부터 상품 페이지에서 채움)")}</span>
             </div>
           </Card>

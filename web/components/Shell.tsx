@@ -8,30 +8,30 @@ import { DefinitionsButton } from "./Tiered";
 import { useIsAdmin, useSession } from "./AuthGate";
 import LangToggle from "./LangToggle";
 import CommandMenu from "./CommandMenu";
-import { BadgePercent, BookOpen, ChartPie, Menu, Newspaper, Settings, Sparkles, Swords, TrendingUp, Trophy, X } from "lucide-react";
+import { ArrowLeftRight, BookOpen, ChartPie, House, ListOrdered, Menu, Settings, Sparkles, Tag, TrendingUp, X } from "lucide-react";
+import { brandHref } from "./Links";
 import { dayMonth, tr } from "@/lib/i18n";
 import { noteSection, parseTrail, startTrail, subscribeTrail, trailText } from "@/lib/trail";
 
 /** `label` is the page's id (pages pass it as `active`); `text` is what the reader sees; `group` is the side-menu
- *  heading it sits under (v3, owner 18 Nov 2026). */
+ *  heading it sits under. v4 (owner 18 Nov 2026, "the way you have grouped them doesn't really make sense"): grouped by
+ *  the question the reader is asking, as Appfigures does (benchmark), with icons that say what the page holds. */
 const NAV = () => [
-  // Round 4 order (owner 17 Oct 2026): Nykaa as a whole first, then one level down per tab. Plan v2: the first tab is
-  // the Brief; brand and product pages open from any name or from the search box
-  { label: "Overview", text: tr("Brief", "브리핑"), href: "/overview/", icon: Newspaper, group: tr("Start here", "시작") },
-  // plan v3: Categories and Brands are one Market tab
-  { label: "Top by category", text: tr("Market", "시장"), href: "/categories/", icon: ChartPie, group: tr("The shelf", "랭킹") },
-  { label: "Top 100", text: tr("Top 100", "상위 100위"), href: "/top100/", icon: Trophy, group: tr("The shelf", "랭킹") },
-  { label: "Analysis", text: tr("K-beauty", "K-뷰티"), href: "/analysis/", icon: Sparkles, group: tr("The shelf", "랭킹") },
-  { label: "Competitive Analysis", text: tr("Competitive analysis", "경쟁 분석"), href: "/compare/", icon: Swords, group: tr("Brands", "브랜드") },
+  // the Brief is home; brand and product pages open from any name or from the search box
+  { label: "Overview", text: tr("Brief", "브리핑"), href: "/overview/", icon: House, group: "" },
+  { label: "Top 100", text: tr("Top 100", "상위 100위"), href: "/top100/", icon: ListOrdered, group: tr("Rankings", "랭킹") },
+  { label: "Top by category", text: tr("Market share", "시장 점유율"), href: "/categories/", icon: ChartPie, group: tr("Rankings", "랭킹") },
+  { label: "Analysis", text: tr("K-beauty brands", "K-뷰티 브랜드"), href: "/analysis/", icon: Sparkles, group: tr("Brands", "브랜드") },
+  { label: "Competitive Analysis", text: tr("Compare brands", "브랜드 비교"), href: "/compare/", icon: ArrowLeftRight, group: tr("Brands", "브랜드") },
   { label: "Demand", text: tr("Demand & search", "수요·검색"), href: "/demand/", icon: TrendingUp, group: tr("Shoppers", "소비자") },
-  { label: "Offers", text: tr("Offers & events", "프로모션·이벤트"), href: "/offers/", icon: BadgePercent, group: tr("Shoppers", "소비자") },
+  { label: "Offers", text: tr("Offers & events", "프로모션·이벤트"), href: "/offers/", icon: Tag, group: tr("Shoppers", "소비자") },
 ];
 
 /** The "N" tile (same mark as app/icon.svg). */
 export function LogoMark({ size = 28, onDark }: { size?: number; onDark?: boolean }) {
   return (
     <span style={{ width: size, height: size, fontSize: size * 0.52 }}
-      className={`grid shrink-0 place-items-center rounded-[8px] font-semibold leading-none tracking-[-0.04em] ${onDark ? "bg-tea text-brand" : "bg-brand text-white"}`}>N</span>
+      className={`grid shrink-0 place-items-center rounded-[8px] font-semibold leading-none tracking-[-0.04em] ${onDark ? "bg-tea text-brand" : "bg-brand text-white"} display`}>N</span>
   );
 }
 
@@ -98,40 +98,48 @@ export default function Shell({ active: asked, asOf: rawAsOf, children }: { acti
   const nav = isAdmin ? [...NAV(), { label: "Admin", text: tr("Admin", "관리"), href: "/admin/", icon: Settings, group: tr("Owner", "관리자") }] : NAV();
   const groups = [...new Set(nav.map((n) => n.group))];
   const here = nav.find((n) => n.label === active);
-  const rail = (
+  const link = (n: { label: string; text: string; href: string; icon: React.ComponentType<{ className?: string }> }) => (
+    <Link key={n.label} href={n.href} onClick={() => setMenu(false)} aria-current={n.label === active ? "page" : undefined}
+      className={`rail-link flex items-center gap-3 rounded-lg px-3 py-[7px] text-[14.5px] transition ${n.label === active ? "bg-brand-soft font-semibold text-brand" : "text-ink-2 hover:bg-sunken hover:text-ink"}`}>
+      <n.icon className={`h-[17px] w-[17px] shrink-0 ${n.label === active ? "text-brand-2" : "text-muted"}`} />{n.text}
+    </Link>
+  );
+  const rail = (drawer: boolean) => (
     <>
-      <Link href="/overview/" onClick={() => setMenu(false)} className="flex items-center gap-2.5 px-3 pb-6 pt-5" aria-label={tr("Nykaa Market Intelligence, home", "Nykaa Market Intelligence 홈")}>
-        <LogoMark size={30} onDark />
-        <span className="leading-tight"><span className="block text-[15px] font-semibold tracking-[-0.01em] text-on-rail">Nykaa Market</span><span className="block text-[12.5px] text-on-rail-muted">{tr("Beauty intelligence", "뷰티 인텔리전스")}</span></span>
+      <Link href="/overview/" onClick={() => setMenu(false)} className="flex items-center gap-2.5 px-4 pb-4 pt-5" aria-label={tr("Nykaa Market Intelligence, home", "Nykaa Market Intelligence 홈")}>
+        <LogoMark size={32} />
+        <span className="leading-tight"><span className="display block text-[16px] tracking-[-0.01em] text-ink">Nykaa Market</span><span className="block text-[12.5px] text-muted">{tr("Beauty shelf tracker", "뷰티 진열 트래커")}</span></span>
       </Link>
+      <div className="px-3 pb-4"><CommandMenu wide keys={!drawer} pages={nav.map((n) => ({ text: n.text, href: n.href, icon: n.icon }))} /></div>
       <nav aria-label={tr("Primary", "주 메뉴")} className="flex-1 space-y-5 overflow-y-auto px-3">
         {groups.map((g) => (
-          <div key={g}>
-            <div className="px-3 pb-1.5 text-[12px] font-medium text-on-rail-muted/80">{g}</div>
-            {nav.filter((n) => n.group === g).map((n) => (
-              <Link key={n.label} href={n.href} onClick={() => setMenu(false)} aria-current={n.label === active ? "page" : undefined}
-                className={`rail-link flex items-center gap-3 rounded-lg px-3 py-2 text-[14.5px] transition ${n.label === active ? "bg-white/[0.09] font-medium text-on-rail" : "text-on-rail-muted hover:bg-white/[0.05] hover:text-on-rail"}`}>
-                <n.icon className={`h-[18px] w-[18px] shrink-0 ${n.label === active ? "text-tea" : ""}`} aria-hidden />{n.text}
+          <div key={g || "home"} className="space-y-0.5">
+            {g && <div className="px-3 pb-1 text-[12px] font-medium text-muted">{g}</div>}
+            {nav.filter((n) => n.group === g).map(link)}
+            {/* the focus brand, one click from anywhere (benchmark: Appfigures pins "Your apps") */}
+            {g === tr("Brands", "브랜드") && (
+              <Link href={brandHref("Innisfree")} onClick={() => setMenu(false)} className="flex items-center gap-3 rounded-lg px-3 py-[7px] text-[14px] text-ink-2 hover:bg-sunken hover:text-ink">
+                <span className="grid h-[17px] w-[17px] place-items-center"><span className="h-2 w-2 rounded-full bg-[#2c6e5a]" /></span>Innisfree
               </Link>
-            ))}
+            )}
           </div>
         ))}
       </nav>
-      <div className="m-3 rounded-xl bg-white/[0.05] p-3.5 text-[13px] text-on-rail-muted ring-1 ring-white/[0.08]">
-        <div className="flex items-center gap-2 font-medium text-on-rail"><span className="live-dot h-1.5 w-1.5 rounded-full bg-tea" />{asOf ? tr(`Data as of ${asOf}`, `${asOf} 기준 데이터`) : tr("Refreshed nightly", "매일 밤 갱신")}</div>
-        <div className="mt-1">{tr("Read from Nykaa every night", "매일 밤 Nykaa에서 수집")}</div>
-        <DefinitionsButton className="mt-2.5 flex items-center gap-1.5 font-medium text-tea hover:underline" />
+      <div className="m-3 rounded-xl bg-hero p-3.5 text-[13px] text-muted ring-1 ring-line">
+        <div className="flex items-center gap-2 font-semibold text-ink"><span className="live-dot h-2 w-2 rounded-full bg-good" />{asOf ? tr(`Data as of ${asOf}`, `${asOf} 기준 데이터`) : tr("Refreshed every morning", "매일 아침 갱신")}</div>
+        <div className="mt-1">{tr("Read from the Nykaa app every morning", "매일 아침 Nykaa 앱에서 수집")}</div>
+        <DefinitionsButton className="mt-2 flex items-center gap-1.5 font-medium text-brand-2 hover:underline" />
       </div>
     </>
   );
   return (
     <div className="app">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">{tr("Skip to content", "본문으로 건너뛰기")}</a>
-      <aside className="rail fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col lg:flex">{rail}</aside>
+      <aside className="rail fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col lg:flex">{rail(false)}</aside>
       {menu && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <button type="button" aria-label={tr("Close menu", "메뉴 닫기")} onClick={() => setMenu(false)} className="cmdk-overlay absolute inset-0 bg-ink/40" />
-          <aside className="rail cmdk-panel absolute inset-y-0 left-0 flex w-[272px] max-w-[85vw] flex-col">{rail}</aside>
+          <button type="button" aria-label={tr("Close menu", "메뉴 닫기")} onClick={() => setMenu(false)} className="cmdk-overlay absolute inset-0 bg-ink/30" />
+          <aside className="rail cmdk-panel absolute inset-y-0 left-0 flex w-[272px] max-w-[85vw] flex-col">{rail(true)}</aside>
         </div>
       )}
       <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur-md">
@@ -141,11 +149,11 @@ export default function Shell({ active: asked, asOf: rawAsOf, children }: { acti
           </button>
           <Link href="/overview/" className="lg:hidden" aria-label={tr("Home", "홈")}><LogoMark size={26} /></Link>
           <div className="hidden min-w-0 items-center gap-2 text-[14px] sm:flex">
-            <span className="text-muted">Nykaa Market</span><span className="text-faint">/</span>
+            {here?.group && <><span className="text-muted">{here.group}</span><span className="text-faint">/</span></>}
             <span className="truncate font-medium text-ink">{here?.text ?? ""}</span>
           </div>
           <div className="ml-auto flex items-center gap-2.5">
-            <CommandMenu pages={nav.map((n) => ({ text: n.text, href: n.href, icon: n.icon }))} />
+            <div className="lg:hidden"><CommandMenu keys={false} pages={nav.map((n) => ({ text: n.text, href: n.href, icon: n.icon }))} /></div>
             <LangToggle />
             <UserMenu />
           </div>

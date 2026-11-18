@@ -1,55 +1,64 @@
 @import "tailwindcss";
 
-/* Nykaa Market Intelligence design system, v3 (owner 18 Nov 2026: "still looking old … not very modern … the font has
- * gone bad"). An app, not a magazine: a deep-forest side menu holds the tabs, the content sits on white in one sans
- * family (Geist, Vercel's open-source face, with Pretendard for Hangul), hairline borders instead of shadows, no serif,
- * no all-caps labels. Owner rules kept: white background (12 Oct), the four origin colours, forest green as the brand.
- * Utilities read these as bg-surface, text-ink-2, border-line, bg-brand, bg-accent ...
+/* Nykaa Market Intelligence design system, v4 (owner 18 Nov 2026: "too dull … the color scheme, the fonts … a bit
+ * better liveliness"; benchmark of 20 data sites, claude.ai/artifact/HVFnCaBqhwX4jx82ydUWFJ). A light app: white
+ * side menu grouped by job, Inter for reading, Bricolage Grotesque for titles and big numbers, a fresh emerald
+ * brand with three bright helpers (rose, sky, sun) used for state and highlights only. Owner rules kept: white
+ * background (12 Oct), the four origin colours, green as the brand.
+ * Utilities read these as bg-surface, text-ink-2, border-line, bg-brand, bg-rose-soft ...
  * Components never use raw hex for UI chrome; data series may (lib/brands.ts SLOT_COLORS). */
 @theme {
   /* surfaces */
   --color-page: #ffffff;
   --color-surface: #ffffff;
-  --color-sunken: #f4f6f5;
-  --color-hero: #f8faf9;
+  --color-sunken: #f2f6f4;
+  --color-hero: #f6faf8;
   /* text, four levels: ink, ink-2 (supporting), muted (metadata, AA on page and surface), faint (disabled only) */
-  --color-ink: #0f1a14;
-  --color-ink-2: #3a4640;
-  --color-muted: #636f68;
-  --color-faint: #a0a8a3;
+  --color-ink: #0c1a13;
+  --color-ink-2: #34433b;
+  --color-muted: #5c6962;
+  --color-faint: #a1aba5;
   /* edges */
-  --color-line: #e7eae8;
-  --color-line-2: #d2d8d4;
-  /* brand: deep forest green (active states, primary buttons, the anchor brand) */
-  --color-brand: #0e3b2e;
-  --color-brand-2: #17503f;
-  --color-on-brand: #f5f8f6;
-  --color-on-brand-muted: #b9cdc4;
-  /* the side menu: one step darker than the brand so the active tab (tea) reads at a glance */
+  --color-line: #e5ebe7;
+  --color-line-2: #cfd8d3;
+  /* brand: emerald forest (active states, primary buttons, the anchor brand) */
+  --color-brand: #0f5a42;
+  --color-brand-2: #12704f;
+  --color-brand-soft: #e6f4ed;
+  --color-on-brand: #f5faf7;
+  --color-on-brand-muted: #b9d6c8;
+  /* kept for older code; the v4 menu is light */
   --color-rail: #0b2a20;
   --color-rail-2: #12382b;
   --color-on-rail: #e9f1ec;
   --color-on-rail-muted: #93ad9f;
-  /* accent: the single blue. Fill = pale blue behind dark text; strong = links, focus rings, blue text on white (AA) */
-  --color-accent: #a9c8ff;
-  --color-accent-soft: #e8f0ff;
-  --color-accent-strong: #2456c9;
-  /* green tea: highlights and the key-finding panel. Fill only, never text on white */
-  --color-tea: #cfe7b4;
-  --color-tea-soft: #f2f8eb;
-  /* meaning */
-  --color-good: #1b7f4b;
-  --color-good-soft: #e3f3e9;
-  --color-bad: #b8382e;
-  --color-bad-soft: #f9e6e3;
+  /* blue: links, "new" badges, focus rings. Fill = pale blue behind dark text; strong = blue text on white (AA) */
+  --color-accent: #b9cffc;
+  --color-accent-soft: #ebf1ff;
+  --color-accent-strong: #2a5fd8;
+  /* rose: the lively accent (active tab marker, chapter numbers, highlights). Strong = text on white (AA) */
+  --color-rose: #e0457f;
+  --color-rose-soft: #fdedf3;
+  --color-rose-strong: #b8245d;
+  /* sun: warm highlight for sponsored slots and offers */
+  --color-sun: #f4b63a;
+  --color-sun-soft: #fff5dc;
+  /* mint: highlights and the key-finding panel. Fill only, never text on white */
+  --color-tea: #b5e4ca;
+  --color-tea-soft: #eef9f3;
+  /* meaning: up = green, down = orange (told apart by lightness too) */
+  --color-good: #138049;
+  --color-good-soft: #e1f5e9;
+  --color-bad: #c2410c;
+  --color-bad-soft: #fdeee3;
   --color-warn: #96610f;
   --color-warn-soft: #f8ecd2;
 
   /* Korean letters fall through to Pretendard (public/fonts/pretendard, loaded in pieces by unicode range) */
-  --font-sans: var(--font-geist-sans), "Pretendard Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-geist-sans), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
-  /* v3 has no serif: older code that still says font-serif gets the same sans */
-  --font-serif: var(--font-geist-sans), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  /* no serif in v4: older code that still says font-serif gets the display face */
+  --font-serif: var(--font-bricolage), var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 12px;
   --radius-inner: 8px;
@@ -63,6 +72,9 @@ html { background: var(--color-page); color: var(--color-ink); -webkit-font-smoo
 body { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
 :lang(ko) .font-serif { font-weight: 650; letter-spacing: -0.01em; }
 h1, h2 { text-wrap: balance; letter-spacing: -0.022em; }
+/* titles and big numbers in the display face (Bricolage Grotesque: rounded, lively, still a clean sans) */
+h1, h2, .display { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 650; }
+:lang(ko) :is(h1, h2, .display) { font-family: var(--font-sans); }
 h3, p { text-wrap: pretty; }
 .tabular { font-variant-numeric: tabular-nums; }
 /* Korean breaks between words, never inside one; very long English names may still wrap */
@@ -79,10 +91,10 @@ h3, p { text-wrap: pretty; }
 
 /* App frame: a fixed side menu on wide screens, the page to its right. */
 .app { min-height: 100vh; }
-@media (min-width: 1024px) { .app { padding-left: 248px; } }
-.rail { background: radial-gradient(120% 60% at 0% 0%, #164634 0%, transparent 60%), var(--color-rail); }
+@media (min-width: 1024px) { .app { padding-left: 256px; } }
+.rail { background: var(--color-surface); border-right: 1px solid var(--color-line); }
 .rail-link { position: relative; }
-.rail-link[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-tea); }
+.rail-link[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-rose); }
 
 /* Page grid: content sits in the centre column (max 1280px, 32px gutters); a header band (.bleed) spans all three. */
 .page-grid { display: grid; grid-template-columns: minmax(20px, 1fr) minmax(0, 1280px) minmax(20px, 1fr); }
@@ -91,11 +103,12 @@ h3, p { text-wrap: pretty; }
 .page-grid > .bleed { grid-column: 1 / -1; }
 .page-grid > :first-child:not(.bleed) { margin-top: 28px; }
 
-/* Page header: white, a faint dot grid fading out to the right (the one texture on the page). */
+/* Page header: white with one soft glow of the brand colours at the top right (the one decorative moment per page). */
 .page-head { position: relative; overflow: hidden; }
-.page-head::after { content: ""; position: absolute; inset: 0 0 0 auto; width: min(560px, 50%); pointer-events: none;
-  background-image: radial-gradient(var(--color-line-2) 1px, transparent 1px); background-size: 14px 14px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); mask-image: linear-gradient(90deg, transparent, #000 70%); opacity: 0.7; }
+.page-head::after { content: ""; position: absolute; top: -140px; right: -80px; width: min(720px, 70%); height: 420px; pointer-events: none;
+  background: radial-gradient(closest-side at 30% 55%, rgba(53, 196, 128, 0.26), transparent 70%),
+    radial-gradient(closest-side at 62% 40%, rgba(224, 69, 127, 0.18), transparent 70%),
+    radial-gradient(closest-side at 82% 70%, rgba(61, 124, 240, 0.17), transparent 70%); filter: blur(8px); }
 .page-head > * { position: relative; z-index: 1; }
 
 /* Section number: SectionNav writes the same number the tab strip shows (kept off when there is no strip). */
@@ -133,18 +146,17 @@ h3, p { text-wrap: pretty; }
 /* The first section sits right under the tab strip: no rule above it, less air. */
 [data-section-nav] + section { margin-top: 24px; border-top: 0; padding-top: 8px; }
 
-/* Key finding panel: tea wash with a fine dot grid on the right. */
+/* Key finding panel: mint wash with a soft rose glow in the far corner. */
 .verdict { position: relative; overflow: hidden; }
-.verdict::after { content: ""; position: absolute; inset: 0 0 0 auto; width: min(420px, 40%); pointer-events: none;
-  background-image: radial-gradient(rgba(14, 59, 46, 0.16) 1px, transparent 1px); background-size: 12px 12px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
-.verdict > * { position: relative; z-index: 1; }
+.verdict::after { content: ""; position: absolute; top: -120px; right: -120px; width: 360px; height: 360px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(224, 69, 127, 0.12), transparent 70%); }
+.verdict > * { position: relative; }
 
-/* Tables: quiet header row, hairline rows, a soft highlight under the pointer (utilities on a row still win). */
+/* Tables: quiet header row, hairline rows, a soft mint highlight under the pointer (utilities on a row still win). */
 thead th { background: var(--color-hero); font-weight: 500; color: var(--color-muted); }
 thead tr:first-child th:first-child { border-top-left-radius: 11px; }
 thead tr:first-child th:last-child { border-top-right-radius: 11px; }
 @layer base {
   tbody tr { transition: background-color 120ms; }
-  tbody tr:hover { background: #f8faf9; }
+  tbody tr:hover { background: #f4faf7; }
 }

@@ -93,3 +93,27 @@ export function recordOf(h: CatHistory, pid: string) {
     first: h.days[first], listed, since, sponsored: h.ad.get(pid)?.size ?? 0,
   };
 }
+
+/** The middle of each day's past week (v4, owner 18 Nov 2026: the daily line zig-zagged and broke). Nykaa reshuffles
+ *  its order day to day, so the chart line is the median of the days listed in the 7 days up to each day, drawn only
+ *  where at least 3 of those 7 days were listed; the daily positions stay on the chart as dots. */
+export function weeklyMiddle(values: (number | null)[], need = 3): (number | null)[] {
+  return values.map((_, i) => {
+    const w = values.slice(Math.max(0, i - 6), i + 1).filter((v): v is number => v !== null);
+    return w.length >= need ? median(w) : null;
+  });
+}
+
+/** Billboard-style row history (benchmark): the usual spot this week and last week (middle of the days listed in the
+ *  last 7 collected days and the 7 before), the best place since collection began, and days in the top 100. */
+export function rowHistory(h: CatHistory, pid: string) {
+  const xs = h.rank.get(pid); if (!xs) return null;
+  const listed = (a: (number | null)[]) => a.filter((v): v is number => v !== null);
+  const tw = listed(xs.slice(-7)); const lw = listed(xs.slice(-14, -7)); const all = listed(xs);
+  const first = xs.findIndex((v) => v !== null);
+  return {
+    thisWeek: tw.length ? Math.round(median(tw)!) : null, thisDays: tw.length,
+    lastWeek: lw.length ? Math.round(median(lw)!) : null, lastDays: lw.length,
+    best: all.length ? Math.min(...all) : null, days: all.length, of: xs.length, firstDay: first < 0 ? null : h.days[first],
+  };
+}

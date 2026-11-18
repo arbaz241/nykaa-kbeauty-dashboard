@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation";
 import AuthGate from "@/components/AuthGate";
 import Shell from "@/components/Shell";
 import PeriodBar from "@/components/PeriodBar";
+import RankChart from "@/components/RankChart";
 import LineChart, { type Marker } from "@/components/LineChart";
 import { MoMStrip, openEnded } from "@/components/MonthOnMonth";
 import { Card, Loading, PageHead, Verdict } from "@/components/ui";
@@ -161,7 +162,7 @@ function Product() {
       <ActionSection id="shelf" right={<PeriodBar />} kicker={tr("Rank & why", "순위 및 변동 요인")} title={mv && Math.abs(mv.gain) >= 5 ? tr(`${mv.gain > 0 ? "Up" : "Down"} ${Math.abs(mv.gain)} places in ${main ? catName(main).toLowerCase() : ""} over the ${spanLabel(m.period.days)}`, `${spanLabel(m.period.days)} ${main ? catName(main) : ""}에서 ${Math.abs(mv.gain)}계단 ${mv.gain > 0 ? "상승" : "하락"}`) : tr("Its place on Nykaa's lists", "Nykaa 목록 속 위치")}
         note={tr("Daily rank in each category's top 100 since tracking began (1 = top; gaps = outside the top 100). Shaded: Nykaa sales and days the brand was on Nykaa's homepage.", "수집 시작 이후 카테고리별 상위 100위 일별 순위 (1 = 최상위, 끊김 = 100위 밖). 음영 = Nykaa 세일, 브랜드 홈페이지 노출일.")}>
         <Card className="p-5">
-          {series.some((s) => s.values.some((v) => v !== null)) ? <LineChart labels={allDays.map((d) => dayMonth(d))} series={series} invert height={240} markers={markers} />
+          {series.some((s) => s.values.some((v) => v !== null)) ? <RankChart labels={allDays.map((d) => dayMonth(d))} series={series} height={260} markers={markers} />
             : <p className="text-[14px] text-muted">{tr("Not in any tracked top 100 since tracking began.", "수집 시작 이후 추적 상위 100위에 든 적 없음.")}</p>}
           {!!moves.length && (
             <div className="mt-4 overflow-x-auto">

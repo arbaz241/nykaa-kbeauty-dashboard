@@ -31,8 +31,8 @@ export function SectionNav({ items }: { items: NavItem[] }) {
         {items.map((i, n) => (
           <li key={i.id}><a href={`#${i.id}`} aria-current={active === i.id ? "true" : undefined}
             className={`relative flex items-center gap-2 whitespace-nowrap px-3 py-3.5 text-[14px] transition ${active === i.id ? "font-medium text-ink" : "text-muted hover:text-ink"}`}>
-            <span className={`text-[12px] tabular ${active === i.id ? "text-brand-2" : "text-faint"}`}>{n + 1}</span>
-            <span className={`absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-ink transition-opacity ${active === i.id ? "opacity-100" : "opacity-0"}`} />{i.label}
+            <span className={`text-[12px] tabular ${active === i.id ? "text-rose-strong" : "text-faint"}`}>{n + 1}</span>
+            <span className={`absolute inset-x-2 -bottom-px h-[2px] rounded-full bg-brand transition-opacity ${active === i.id ? "opacity-100" : "opacity-0"}`} />{i.label}
           </a></li>
         ))}
       </ol>
@@ -48,8 +48,8 @@ export function ActionSection({ id, kicker, title, note, children, right }: {
     <section id={id} className="mt-14 scroll-mt-28 border-t border-line pt-9">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div className="max-w-[900px]">
-          <div className="flex items-center gap-2 text-[13.5px] font-medium text-brand-2"><span className="chapter-no grid h-5 min-w-5 place-items-center rounded-md bg-brand px-1 text-[11.5px] font-semibold text-on-brand tabular" />{kicker}</div>
-          <h2 className="mt-2 text-[21px] font-semibold leading-[1.3] tracking-[-0.022em] md:text-[24px]">{title}</h2>
+          <div className="flex items-center gap-2 text-[13.5px] font-medium text-brand-2"><span className="chapter-no grid h-5 min-w-5 place-items-center rounded-md bg-rose-soft px-1 text-[11.5px] font-semibold text-rose-strong tabular" />{kicker}</div>
+          <h2 className="mt-2 text-[22px] leading-[1.25] tracking-[-0.022em] md:text-[26px]">{title}</h2>
           {/* owner 21 Oct 2026: "too much information in every place… make it clickable, information when needed": the
               method note under every section title is one click away instead of always on the page */}
           {note && (

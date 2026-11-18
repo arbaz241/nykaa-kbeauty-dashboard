@@ -87,7 +87,7 @@ function Drawer({ p, onClose }: { p: ProductRef; onClose: () => void }) {
 
           {error && <p className="mt-6 text-[14px] text-bad">{tr("Could not load history", "이력 불러오기 실패")}: {String(error.message)}</p>}
 
-          <Block title={tr("Rank history", "순위 이력")} note={tr("Nykaa's position on each list, every day since collection began (1 = top). Breaks are days outside the top 100; shaded days were a sponsored slot.", "수집 시작 이후 목록별 Nykaa 일별 순위 (1 = 최상위). 끊긴 구간 = 100위 밖, 음영 = 광고 구좌.")}>
+          <Block title={tr("Rank history", "순위 이력")} note={tr("Nykaa's position on each list since collection began. Dots are single days; the line is the usual position (middle of the past 7 days). Shaded days were a sponsored slot.", "수집 시작 이후 목록별 Nykaa 순위. 점 = 그날 순위, 선 = 보통 순위 (지난 7일 중앙값), 음영 = 광고 구좌.")}>
             <RankHistoryBlock productId={p.product_id} cat={p.cat} />
           </Block>
 
