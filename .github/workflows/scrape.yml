@@ -4,11 +4,11 @@ run-name: ${{ inputs.mode == 'dry-run' && 'Nykaa scrape (dry run)' || inputs.cat
 
 on:
   schedule:
-    # 00:05 UTC = 09:05 KST, the time the Mac ran it from 24 Oct to 26 Nov (owner 26 Nov 2026: back on GitHub).
-    # The job itself adds up to 15 min of random jitter. GitHub's scheduler is best effort (on 12 Oct it started six
-    # hours late), so a scheduled run that starts after 03:30 UTC stands down and leaves the day to the Mac backup
-    # (13:35 KST, first week of the switch; it stands down too when today already has data).
-    - cron: "5 0 * * *"
+    # 01:17 UTC = 10:17 KST (owner 26 Nov 2026: back on GitHub). 00:05 UTC sits in GitHub's midnight rush and started
+    # 7-8 hours late on 27-29 Nov; an odd minute off the hour is picked up sooner. The job adds up to 15 min of
+    # jitter. A scheduled run that starts after 04:30 UTC stands down and leaves the day to the Mac backup
+    # (15:05 KST, first weeks of the switch; it stands down too when today already has data).
+    - cron: "17 1 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -55,8 +55,8 @@ jobs:
             echo "dry run, partial run or forced: going ahead"; echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
           today=$(date -u +%F)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H%M)" -gt 0330 ]; then
-            echo "scheduled run started after 03:30 UTC: standing down (the Mac backup covers today)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%H%M)" -gt 0430 ]; then
+            echo "scheduled run started after 04:30 UTC: standing down (the Mac backup covers today)"
             echo "run=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           # Today's shelf rankings may come from another runner (the Mac): one run per day whoever ran it
