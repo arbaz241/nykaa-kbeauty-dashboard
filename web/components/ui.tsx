@@ -5,22 +5,22 @@ import { tr } from "@/lib/i18n";
 export function SectionHead({ title, note }: { title: string; note?: string }) {
   return (
     <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-      <h2 className="text-[20px] font-semibold tracking-[-0.02em]">{title}</h2>
+      <h2 className="text-[19px] tracking-[-0.022em]">{title}</h2>
       {note && <p className="max-w-[720px] text-[14px] text-muted">{note}</p>}
     </div>
   );
 }
 
-/** Page header (v3): title and one sentence on white with a fading dot grid, key controls on the right.
+/** Page header (v5): title and one sentence on white with a fading dot grid, key controls on the right. The eyebrow
+ *  is kept as an accessible label only: the top bar's trail already names the page's group.
  *  Must be the first child inside <Shell> so it can span the page edge to edge. */
 export function PageHead({ title, sub, right, eyebrow }: { title: string; sub: React.ReactNode; right?: React.ReactNode; eyebrow?: string }) {
   return (
     <section className="bleed page-head border-b border-line">
-      <div className="mx-auto flex max-w-[1344px] flex-wrap items-end justify-between gap-x-10 gap-y-4 px-5 pb-7 pt-8 md:px-8 md:pb-8 md:pt-10">
-        <div className="rise max-w-[860px]">
-          {eyebrow && <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-surface/80 px-2.5 py-1 text-[12.5px] font-medium text-brand-2 ring-1 ring-line"><span className="h-1.5 w-1.5 rounded-full bg-rose" />{eyebrow}</div>}
-          <h1 className="text-[32px] leading-[1.08] tracking-[-0.03em] md:text-[42px]">{title}</h1>
-          {sub && <p className="mt-2.5 max-w-[720px] text-[16px] leading-relaxed text-ink-2">{sub}</p>}
+      <div className="mx-auto flex max-w-[1344px] flex-wrap items-end justify-between gap-x-10 gap-y-4 px-5 pb-8 pt-9 md:px-8 md:pb-10 md:pt-12">
+        <div className="rise max-w-[820px]" aria-label={eyebrow}>
+          <h1 className="text-[30px] leading-[1.05] md:text-[40px]">{title}</h1>
+          {sub && <p className="mt-3 max-w-[680px] text-[15.5px] leading-[1.6] text-muted">{sub}</p>}
         </div>
         {right}
       </div>
@@ -32,9 +32,9 @@ export function PageHead({ title, sub, right, eyebrow }: { title: string; sub: R
  *  under the headline. */
 export function Verdict({ eyebrow, children, points, foot }: { eyebrow: React.ReactNode; children: React.ReactNode; points?: React.ReactNode[]; foot?: React.ReactNode }) {
   return (
-    <section className="verdict rise rounded-2xl bg-tea-soft px-6 py-6 ring-1 ring-tea md:px-8 md:py-7">
-      <div className="flex items-center gap-2 text-[13px] font-semibold text-brand-2"><span className="h-2 w-2 rounded-full bg-rose" />{eyebrow}</div>
-      <p className="display mt-2.5 max-w-[88ch] text-[21px] leading-[1.3] tracking-[-0.018em] text-ink md:text-[25px]">{children}</p>
+    <section className="verdict rise rounded-[18px] bg-tea-soft px-6 py-6 ring-1 ring-tea md:px-8 md:py-8">
+      <div className="text-[13px] font-medium text-brand-2">{eyebrow}</div>
+      <p className="display mt-2 max-w-[80ch] text-[20px] leading-[1.35] tracking-[-0.02em] text-ink md:text-[23px]">{children}</p>
       {!!points?.length && (
         <ul className="mt-4 grid max-w-[110ch] gap-x-8 gap-y-2 text-[14.5px] leading-snug text-ink-2 md:grid-cols-2">
           {points.map((x, i) => <li key={i} className="flex gap-2.5"><span className="mt-[0.5em] h-1.5 w-1.5 shrink-0 rounded-full bg-brand-2/60" /><span className="min-w-0">{x}</span></li>)}
@@ -47,26 +47,26 @@ export function Verdict({ eyebrow, children, points, foot }: { eyebrow: React.Re
 
 export function Stat({ value, label, sub, tone }: { value: string; label: string; sub?: React.ReactNode; tone?: "good" | "bad" }) {
   return (
-    <div className="h-full rounded-xl bg-surface px-5 pb-4 pt-4 ring-1 ring-line">
-      <div className="text-[13.5px] font-medium text-muted">{label}</div>
-      <div className={`display mt-2 text-[34px] leading-none tracking-[-0.03em] tabular ${tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : ""}`}>{value}</div>
+    <div className="h-full rounded-[14px] bg-surface px-5 pb-4 pt-4 shadow-card ring-1 ring-line">
+      <div className="text-[13px] text-muted">{label}</div>
+      <div className={`display mt-2.5 text-[32px] leading-none tracking-[-0.035em] tabular ${tone === "good" ? "text-good" : tone === "bad" ? "text-bad" : ""}`}>{value}</div>
       {sub && <div className="mt-2.5 text-[13.5px] leading-snug text-ink-2">{sub}</div>}
     </div>
   );
 }
 
 export function Insight({ children }: { children: React.ReactNode }) {
-  return <div className="rounded-xl bg-surface px-5 py-4 text-[15px] leading-relaxed ring-1 ring-line">{children}</div>;
+  return <div className="rounded-[14px] bg-surface px-5 py-4 text-[15px] leading-relaxed ring-1 ring-line">{children}</div>;
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-xl bg-surface shadow-card ring-1 ring-line ${className}`}>{children}</div>;
+  return <div className={`rounded-[14px] bg-surface shadow-card ring-1 ring-line ${className}`}>{children}</div>;
 }
 
 /** Pill toggle used for every filter (categories, keywords, heroes). Selected = forest green. */
 export function pill(on: boolean, size: "sm" | "md" = "md") {
   const pad = size === "sm" ? "px-2.5 py-1 text-[13.5px]" : "px-3 py-1.5 text-[14px]";
-  return `press rounded-lg transition ${pad} ${on ? "bg-brand font-medium text-on-brand shadow-card" : "bg-surface text-ink-2 ring-1 ring-line hover:bg-sunken hover:text-ink"}`;
+  return `press rounded-full transition ${pad} ${on ? "bg-ink font-medium text-white" : "bg-surface text-ink-2 ring-1 ring-line hover:bg-sunken hover:text-ink"}`;
 }
 
 /** Skeleton blocks instead of a bare "Loading…" line. */

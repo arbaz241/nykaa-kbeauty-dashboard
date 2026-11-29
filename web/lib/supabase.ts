@@ -112,16 +112,41 @@ async function flush() {
   setTimeout(prefetchRest, 1500);
   for (const b of batch) {
     const doc = error ? undefined : (data as Record<string, Doc> | null)?.[b.view];
-    if (doc) b.resolve(rowsOf(doc) as never[]); else fetchFresh<never>(b.view, "*", 1000).then(b.resolve, b.reject);
+    // 29 Nov 2026: a bundle that runs out of time (8 s per request) used to send every view to page-by-page reads,
+    // ~250 requests on the Top 100 page. Ask for that view's document alone first; page only if that fails too.
+    if (doc) b.resolve(rowsOf(doc) as never[]);
+    else (error && batch.length > 1 ? single(b.view) : Promise.resolve(null))
+      .then((one) => one ?? fetchFresh<never>(b.view, "*", 1000)).then(b.resolve, b.reject);
   }
 }
+async function single(view: string): Promise<never[] | null> {
+  const { data, error } = await supabase().rpc("web_bundle", { names: [view] });
+  const doc = error ? undefined : (data as Record<string, Doc> | null)?.[view];
+  return doc ? (rowsOf(doc) as never[]) : null;
+}
 
-/** Once a page has its data, fetch every other tab's in one background request, so the next tab opens at once. */
+/** Once a page has its data, fetch every other tab's in the background, so the next tab opens at once. 29 Nov 2026:
+ *  in small groups, two at a time, once the browser is idle: all 30 documents in one request (23 MB) could run past
+ *  the database's time limit and slowed the page the reader was on. */
 let prefetched = false;
 function prefetchRest() {
   if (prefetched) return;
   prefetched = true;
-  for (const view of SNAPSHOT) fetchAll(view).catch(() => { /* that tab fetches it itself */ });
+  const idle = (fn: () => void) => ("requestIdleCallback" in window ? window.requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1000));
+  const rest = [...SNAPSHOT].filter((v) => ![...memory.keys()].some((k) => k.startsWith(`${v}|`)));
+  const groups: string[][] = [];
+  for (let i = 0; i < rest.length; i += 4) groups.push(rest.slice(i, i + 4));
+  const next = async (): Promise<void> => {
+    const g = groups.shift(); if (!g) return;
+    const { data, error } = await supabase().rpc("web_bundle", { names: g });
+    for (const view of g) {
+      const doc = error ? undefined : (data as Record<string, Doc> | null)?.[view];
+      if (!doc || memory.has(`${view}|*`)) continue;
+      const rows = shown(rowsOf(doc)); memory.set(`${view}|*`, rows); writeCached(`${view}|*`, rows);
+    }
+    return next();
+  };
+  idle(() => { next().catch(() => {}); next().catch(() => { /* each tab fetches its own when opened */ }); });
 }
 
 /** A bundle document: plain rows (021), or the compact column form (022) — one array per column, and a repeating

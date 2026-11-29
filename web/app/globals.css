@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* Nykaa Market Intelligence design system, v4 (owner 18 Nov 2026: "too dull … the color scheme, the fonts … a bit
- * better liveliness"; benchmark of 20 data sites, claude.ai/artifact/HVFnCaBqhwX4jx82ydUWFJ). A light app: white
- * side menu grouped by job, Inter for reading, Bricolage Grotesque for titles and big numbers, a fresh emerald
- * brand with three bright helpers (rose, sky, sun) used for state and highlights only. Owner rules kept: white
+/* Nykaa Market Intelligence design system, v5 (owner 29 Nov 2026: "cleaner, minimalist … nice and easy to navigate,
+ * immersive"; references Linear, Particl, Stripe). Quiet chrome so the data carries the colour: one family (Inter,
+ * Display cut for titles and big numbers), near-black ink, hairline edges, an emerald brand, a fine dot grid as the
+ * only decoration. v4 kept: the light side menu grouped by job, rose/sky/sun for state only. Owner rules kept: white
  * background (12 Oct), the four origin colours, green as the brand.
  * Utilities read these as bg-surface, text-ink-2, border-line, bg-brand, bg-rose-soft ...
  * Components never use raw hex for UI chrome; data series may (lib/brands.ts SLOT_COLORS). */
@@ -11,16 +11,16 @@
   /* surfaces */
   --color-page: #ffffff;
   --color-surface: #ffffff;
-  --color-sunken: #f2f6f4;
-  --color-hero: #f6faf8;
+  --color-sunken: #f4f6f5;
+  --color-hero: #f8faf9;
   /* text, four levels: ink, ink-2 (supporting), muted (metadata, AA on page and surface), faint (disabled only) */
-  --color-ink: #0c1a13;
-  --color-ink-2: #34433b;
-  --color-muted: #5c6962;
-  --color-faint: #a1aba5;
+  --color-ink: #0b1310;
+  --color-ink-2: #3a4540;
+  --color-muted: #5f6a65;
+  --color-faint: #a3aca8;
   /* edges */
-  --color-line: #e5ebe7;
-  --color-line-2: #cfd8d3;
+  --color-line: #e9edeb;
+  --color-line-2: #d3dad6;
   /* brand: emerald forest (active states, primary buttons, the anchor brand) */
   --color-brand: #0f5a42;
   --color-brand-2: #12704f;
@@ -44,8 +44,8 @@
   --color-sun: #f4b63a;
   --color-sun-soft: #fff5dc;
   /* mint: highlights and the key-finding panel. Fill only, never text on white */
-  --color-tea: #b5e4ca;
-  --color-tea-soft: #eef9f3;
+  --color-tea: #d5ece0;
+  --color-tea-soft: #f3faf6;
   /* meaning: up = green, down = orange (told apart by lightness too) */
   --color-good: #138049;
   --color-good-soft: #e1f5e9;
@@ -56,24 +56,25 @@
 
   /* Korean letters fall through to Pretendard (public/fonts/pretendard, loaded in pieces by unicode range) */
   --font-sans: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-bricolage), var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
-  /* no serif in v4: older code that still says font-serif gets the display face */
-  --font-serif: var(--font-bricolage), var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  /* no serif since v4: older code that still says font-serif gets the display face */
+  --font-serif: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 12px;
+  --radius-card: 14px;
   --radius-inner: 8px;
-  --shadow-card: 0 1px 2px rgba(15, 26, 20, 0.04);
+  --shadow-card: 0 1px 2px rgba(11, 19, 16, 0.04), 0 0 0 1px rgba(11, 19, 16, 0.02);
   --shadow-lift: 0 8px 24px -12px rgba(15, 26, 20, 0.18), 0 1px 3px rgba(15, 26, 20, 0.05);
   --shadow-pop: 0 24px 48px -16px rgba(15, 26, 20, 0.28), 0 2px 8px rgba(15, 26, 20, 0.08);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 html { background: var(--color-page); color: var(--color-ink); -webkit-font-smoothing: antialiased; scroll-padding-top: 112px; }
-body { font-family: var(--font-sans); font-feature-settings: "ss01", "cv11"; }
+body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss03"; font-optical-sizing: auto; }
 :lang(ko) .font-serif { font-weight: 650; letter-spacing: -0.01em; }
-h1, h2 { text-wrap: balance; letter-spacing: -0.022em; }
-/* titles and big numbers in the display face (Bricolage Grotesque: rounded, lively, still a clean sans) */
-h1, h2, .display { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 650; }
+h1, h2 { text-wrap: balance; letter-spacing: -0.025em; }
+/* titles and big numbers: Inter's Display cut (optical size follows the font size), semibold, tight */
+h1, h2, .display { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 600; }
+h1 { letter-spacing: -0.035em; }
 :lang(ko) :is(h1, h2, .display) { font-family: var(--font-sans); }
 h3, p { text-wrap: pretty; }
 .tabular { font-variant-numeric: tabular-nums; }
@@ -91,10 +92,9 @@ h3, p { text-wrap: pretty; }
 
 /* App frame: a fixed side menu on wide screens, the page to its right. */
 .app { min-height: 100vh; }
-@media (min-width: 1024px) { .app { padding-left: 256px; } }
-.rail { background: var(--color-surface); border-right: 1px solid var(--color-line); }
+@media (min-width: 1024px) { .app { padding-left: 240px; } }
+.rail { background: var(--color-hero); border-right: 1px solid var(--color-line); }
 .rail-link { position: relative; }
-.rail-link[aria-current="page"]::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--color-rose); }
 
 /* Page grid: content sits in the centre column (max 1280px, 32px gutters); a header band (.bleed) spans all three. */
 .page-grid { display: grid; grid-template-columns: minmax(20px, 1fr) minmax(0, 1280px) minmax(20px, 1fr); }
@@ -103,12 +103,13 @@ h3, p { text-wrap: pretty; }
 .page-grid > .bleed { grid-column: 1 / -1; }
 .page-grid > :first-child:not(.bleed) { margin-top: 28px; }
 
-/* Page header: white with one soft glow of the brand colours at the top right (the one decorative moment per page). */
+/* Page header (v5): white, with a fine dot grid that fades in from the right, a measured-paper texture for a data
+ * site and the one decorative moment per page (the v4 colour glow read as decoration). */
 .page-head { position: relative; overflow: hidden; }
-.page-head::after { content: ""; position: absolute; top: -140px; right: -80px; width: min(720px, 70%); height: 420px; pointer-events: none;
-  background: radial-gradient(closest-side at 30% 55%, rgba(53, 196, 128, 0.26), transparent 70%),
-    radial-gradient(closest-side at 62% 40%, rgba(224, 69, 127, 0.18), transparent 70%),
-    radial-gradient(closest-side at 82% 70%, rgba(61, 124, 240, 0.17), transparent 70%); filter: blur(8px); }
+.page-head::after { content: ""; position: absolute; inset: 0 0 0 auto; width: min(760px, 62%); pointer-events: none;
+  background-image: radial-gradient(rgba(15, 90, 66, 0.30) 1.1px, transparent 1.4px); background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(120% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  mask-image: radial-gradient(130% 120% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%); }
 .page-head > * { position: relative; z-index: 1; }
 
 /* Section number: SectionNav writes the same number the tab strip shows (kept off when there is no strip). */
@@ -146,17 +147,14 @@ h3, p { text-wrap: pretty; }
 /* The first section sits right under the tab strip: no rule above it, less air. */
 [data-section-nav] + section { margin-top: 24px; border-top: 0; padding-top: 8px; }
 
-/* Key finding panel: mint wash with a soft rose glow in the far corner. */
-.verdict { position: relative; overflow: hidden; }
-.verdict::after { content: ""; position: absolute; top: -120px; right: -120px; width: 360px; height: 360px; pointer-events: none;
-  background: radial-gradient(closest-side, rgba(224, 69, 127, 0.12), transparent 70%); }
-.verdict > * { position: relative; }
+/* Key finding panel: a pale mint surface, nothing else. */
+.verdict { position: relative; }
 
 /* Tables: quiet header row, hairline rows, a soft mint highlight under the pointer (utilities on a row still win). */
-thead th { background: var(--color-hero); font-weight: 500; color: var(--color-muted); }
+thead th { background: var(--color-surface); font-weight: 500; color: var(--color-muted); box-shadow: inset 0 -1px 0 var(--color-line); }
 thead tr:first-child th:first-child { border-top-left-radius: 11px; }
 thead tr:first-child th:last-child { border-top-right-radius: 11px; }
 @layer base {
   tbody tr { transition: background-color 120ms; }
-  tbody tr:hover { background: #f4faf7; }
+  tbody tr:hover { background: #f6f9f7; }
 }

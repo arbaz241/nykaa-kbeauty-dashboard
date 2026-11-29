@@ -180,11 +180,13 @@ function TopPage() {
               const g = summaryRows.filter((r) => r.origin === o.key); const s = originSummary(g, summaryRows.length, isSun);
               const anchorHere = o.key === "kbeauty" ? anchorRows.filter((r) => !noAds || !r.is_ad) : [];
               return (
-                <div key={o.key} className="rounded-2xl bg-surface p-5 shadow-card ring-1 ring-line" style={{ borderTop: `3px solid ${o.tone}` }}>
+                <div key={o.key} className="rounded-[14px] bg-surface p-5 shadow-card ring-1 ring-line">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-[16px] font-semibold">{o.title}</span>
-                    {s && <span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${o.chip}`}>{tr(`${s.n} listings`, `${s.n}개`)} · {Math.round(s.share * 100)}%</span>}
+                    <span className="flex items-center gap-2 font-display text-[16px] font-semibold"><span className="h-2.5 w-2.5 rounded-full" style={{ background: o.tone }} />{o.title}</span>
+                    {s && <span className="text-[12.5px] font-medium text-muted tabular">{tr(`${s.n} listings`, `${s.n}개`)} · <span className="text-ink">{Math.round(s.share * 100)}%</span></span>}
                   </div>
+                  {/* v5: the origin's share of this top 100 as a thin bar in its colour, in place of the coloured top edge */}
+                  {s && <div className="mt-3 h-1 rounded-full bg-sunken"><div className="h-1 rounded-full" style={{ width: `${Math.max(2, s.share * 100)}%`, background: o.tone }} /></div>}
                   {!s ? <p className="mt-3 text-[14px] text-muted">{tr(`No ${o.short} in this top 100.`, `이 상위 100위에 ${o.short} 없음.`)}</p> : (
                     <>
                       <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 text-[13px]">

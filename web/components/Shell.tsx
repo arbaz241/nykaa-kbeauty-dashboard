@@ -100,33 +100,33 @@ export default function Shell({ active: asked, asOf: rawAsOf, children }: { acti
   const here = nav.find((n) => n.label === active);
   const link = (n: { label: string; text: string; href: string; icon: React.ComponentType<{ className?: string }> }) => (
     <Link key={n.label} href={n.href} onClick={() => setMenu(false)} aria-current={n.label === active ? "page" : undefined}
-      className={`rail-link flex items-center gap-3 rounded-lg px-3 py-[7px] text-[14.5px] transition ${n.label === active ? "bg-brand-soft font-semibold text-brand" : "text-ink-2 hover:bg-sunken hover:text-ink"}`}>
-      <n.icon className={`h-[17px] w-[17px] shrink-0 ${n.label === active ? "text-brand-2" : "text-muted"}`} />{n.text}
+      className={`rail-link flex items-center gap-3 rounded-lg px-2.5 py-[7px] text-[14px] transition ${n.label === active ? "bg-surface font-medium text-ink shadow-card ring-1 ring-line" : "text-ink-2 hover:bg-black/[0.035] hover:text-ink"}`}>
+      <n.icon className={`h-[16px] w-[16px] shrink-0 ${n.label === active ? "text-brand" : "text-muted"}`} />{n.text}
     </Link>
   );
   const rail = (drawer: boolean) => (
     <>
       <Link href="/overview/" onClick={() => setMenu(false)} className="flex items-center gap-2.5 px-4 pb-4 pt-5" aria-label={tr("Nykaa Market Intelligence, home", "Nykaa Market Intelligence 홈")}>
-        <LogoMark size={32} />
-        <span className="leading-tight"><span className="display block text-[16px] tracking-[-0.01em] text-ink">Nykaa Market</span><span className="block text-[12.5px] text-muted">{tr("Beauty shelf tracker", "뷰티 진열 트래커")}</span></span>
+        <LogoMark size={30} />
+        <span className="leading-tight"><span className="display block text-[15px] tracking-[-0.02em] text-ink">Nykaa Market</span><span className="block text-[12px] text-muted">{tr("Beauty shelf tracker", "뷰티 진열 트래커")}</span></span>
       </Link>
       <div className="px-3 pb-4"><CommandMenu wide keys={!drawer} pages={nav.map((n) => ({ text: n.text, href: n.href, icon: n.icon }))} /></div>
       <nav aria-label={tr("Primary", "주 메뉴")} className="flex-1 space-y-5 overflow-y-auto px-3">
         {groups.map((g) => (
           <div key={g || "home"} className="space-y-0.5">
-            {g && <div className="px-3 pb-1 text-[12px] font-medium text-muted">{g}</div>}
+            {g && <div className="px-2.5 pb-1 text-[11.5px] font-medium tracking-[0.01em] text-faint">{g}</div>}
             {nav.filter((n) => n.group === g).map(link)}
             {/* the focus brand, one click from anywhere (benchmark: Appfigures pins "Your apps") */}
             {g === tr("Brands", "브랜드") && (
-              <Link href={brandHref("Innisfree")} onClick={() => setMenu(false)} className="flex items-center gap-3 rounded-lg px-3 py-[7px] text-[14px] text-ink-2 hover:bg-sunken hover:text-ink">
-                <span className="grid h-[17px] w-[17px] place-items-center"><span className="h-2 w-2 rounded-full bg-[#2c6e5a]" /></span>Innisfree
+              <Link href={brandHref("Innisfree")} onClick={() => setMenu(false)} className="flex items-center gap-3 rounded-lg px-2.5 py-[7px] text-[14px] text-ink-2 hover:bg-black/[0.035] hover:text-ink">
+                <span className="grid h-[16px] w-[16px] place-items-center"><span className="h-2 w-2 rounded-full bg-[#2c6e5a]" /></span>Innisfree
               </Link>
             )}
           </div>
         ))}
       </nav>
-      <div className="m-3 rounded-xl bg-hero p-3.5 text-[13px] text-muted ring-1 ring-line">
-        <div className="flex items-center gap-2 font-semibold text-ink"><span className="live-dot h-2 w-2 rounded-full bg-good" />{asOf ? tr(`Data as of ${asOf}`, `${asOf} 기준 데이터`) : tr("Refreshed every morning", "매일 아침 갱신")}</div>
+      <div className="m-3 border-t border-line px-1 pt-3.5 text-[12.5px] text-muted">
+        <div className="flex items-center gap-2 font-medium text-ink"><span className="live-dot h-2 w-2 rounded-full bg-good" />{asOf ? tr(`Data as of ${asOf}`, `${asOf} 기준 데이터`) : tr("Refreshed every morning", "매일 아침 갱신")}</div>
         <div className="mt-1">{tr("Read from the Nykaa app every morning", "매일 아침 Nykaa 앱에서 수집")}</div>
         <DefinitionsButton className="mt-2 flex items-center gap-1.5 font-medium text-brand-2 hover:underline" />
       </div>
@@ -135,14 +135,14 @@ export default function Shell({ active: asked, asOf: rawAsOf, children }: { acti
   return (
     <div className="app">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">{tr("Skip to content", "본문으로 건너뛰기")}</a>
-      <aside className="rail fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col lg:flex">{rail(false)}</aside>
+      <aside className="rail fixed inset-y-0 left-0 z-40 hidden w-[240px] flex-col lg:flex">{rail(false)}</aside>
       {menu && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <button type="button" aria-label={tr("Close menu", "메뉴 닫기")} onClick={() => setMenu(false)} className="cmdk-overlay absolute inset-0 bg-ink/30" />
           <aside className="rail cmdk-panel absolute inset-y-0 left-0 flex w-[272px] max-w-[85vw] flex-col">{rail(true)}</aside>
         </div>
       )}
-      <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-line bg-page/80 backdrop-blur-xl">
         <div className="flex h-14 items-center gap-3 px-5 md:px-8">
           <button type="button" aria-label={tr("Menu", "메뉴")} aria-expanded={menu} onClick={() => setMenu(!menu)} className="press -ml-1 grid h-9 w-9 place-items-center rounded-lg text-ink-2 hover:bg-sunken lg:hidden">
             {menu ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
