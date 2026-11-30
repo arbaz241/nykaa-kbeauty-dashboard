@@ -174,45 +174,45 @@ function OffersPage() {
         note={tr(<>Innisfree and the main brands (Admin › Brand tiers), by origin. Discount = how far the selling price is below the printed price (MRP) on the brand&rsquo;s top-100 listings tonight (typical = middle value; deepest = its largest). Own offer = from the brand&rsquo;s Nykaa product page tonight; Nykaa-wide = a category, members or new-customer offer that also shows there. Price moves = listings sold at least 5% cheaper or dearer over the {spanLabel(m.period.days)}, same printed price. Every brand on the top 100s is further down.</>,
           <>Innisfree와 주요 브랜드(관리 › 브랜드 등급), 국적별. 할인 = 오늘 상위 100위 제품의 정가(MRP) 대비 판매가 차이 (보통 = 중앙값, 최대 = 가장 큰 값). 자체 프로모션 = 오늘 브랜드 Nykaa 상품 페이지 기준. Nykaa 전체 = 카테고리·회원·신규 고객 행사. 가격 변동 = {spanLabel(m.period.days)} 동안 정가가 같고 판매가가 5% 이상 내리거나 오른 제품. 전체 브랜드는 아래에.</>)}>
         <Card className="overflow-x-auto">
-          <table className="w-full min-w-[980px] text-[13px]">
-            <thead><tr className="border-b border-line text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+          <table className="w-full min-w-[980px] text-[14px]">
+            <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted">
               <th className="px-4 py-2.5">{tr("Brand", "브랜드")}</th><th className="px-2 py-2.5">{tr("Typical discount", "보통 할인")}</th><th className="px-2 py-2.5">{tr("Deepest", "최대")}</th>
               <th className="px-2 py-2.5">{tr("Own offer tonight", "오늘 자체 프로모션")}</th><th className="px-2 py-2.5">{tr("Nykaa-wide on its page", "Nykaa 전체 프로모션")}</th>
               <th className="px-2 py-2.5">{tr("Price moves", "가격 변동")}</th><th className="px-2 py-2.5 pr-4">{tr("Nights with an offer", "프로모션 일수")}</th>
             </tr></thead>
             <tbody>{GROUPS.map(([g, label]) => { const xs = main.filter((x) => x.group === g); if (!xs.length) return null; return (
               <Fragment key={g}>
-                <tr className="border-b border-line bg-page/60"><td colSpan={7} className="px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">{label}</td></tr>
+                <tr className="border-b border-line bg-page/60"><td colSpan={7} className="px-4 py-1.5 text-[13px] font-medium text-muted">{label}</td></tr>
                 {xs.map((x) => (
                   <tr key={x.brand} className={`border-b border-line/60 align-top last:border-0 ${norm(x.brand) === norm(tiers.pinned) ? "bg-accent-soft/40" : ""}`}>
-                    <td className="px-4 py-2.5 font-medium">{x.brand}{x.banner && <div><span className="rounded bg-[#fce8f1] px-1.5 py-px text-[10px] font-semibold uppercase text-[#b03a72]" title={x.banner.label}>{tr("homepage banner", "홈페이지 배너")}</span></div>}</td>
-                    <td className="px-2 py-2.5 tabular">{x.med === null ? <span className="text-[12px] text-muted">{tr("not in a top 100 tonight", "오늘 상위 100위 없음")}</span> : <><b>{pct(x.med)}</b><span className="block text-[11px] text-muted">{tr(`${x.n} listing${x.n === 1 ? "" : "s"}${x.tagged ? ` · ${x.tagged} with an offer tag` : ""}`, `제품 ${x.n}개${x.tagged ? ` · 프로모션 표시 ${x.tagged}개` : ""}`)}</span></>}</td>
+                    <td className="px-4 py-2.5 font-medium">{x.brand}{x.banner && <div><span className="rounded bg-[#fce8f1] px-1.5 py-px text-[12px] font-medium text-[#b03a72]" title={x.banner.label}>{tr("homepage banner", "홈페이지 배너")}</span></div>}</td>
+                    <td className="px-2 py-2.5 tabular">{x.med === null ? <span className="text-[13px] text-muted">{tr("not in a top 100 tonight", "오늘 상위 100위 없음")}</span> : <><b>{pct(x.med)}</b><span className="block text-[12px] text-muted">{tr(`${x.n} listing${x.n === 1 ? "" : "s"}${x.tagged ? ` · ${x.tagged} with an offer tag` : ""}`, `제품 ${x.n}개${x.tagged ? ` · 프로모션 표시 ${x.tagged}개` : ""}`)}</span></>}</td>
                     <td className="px-2 py-2.5 tabular">{x.max === null ? "–" : pct(x.max)}</td>
-                    <td className="px-2 py-2.5">{x.o?.own.length ? <ul className="space-y-1">{x.o.own.map((c) => <li key={c.o.offer_id}><span className={`mr-1.5 rounded px-1.5 py-px text-[10px] font-semibold uppercase ${KIND_CHIP[c.kind]}`}>{OFFER_KIND_LABEL()[c.kind]}</span>{c.o.description || c.o.title}</li>)}</ul> : <span className="text-[12px] text-muted">{x.o?.tonight ? tr("none", "없음") : tr("not checked tonight", "오늘 미확인")}</span>}</td>
-                    <td className="px-2 py-2.5 text-[12px] text-ink-2">{x.o ? x.o.now.filter((c) => !c.brandOwn).map((c) => c.o.title).filter((t, i, a) => a.indexOf(t) === i).join(" · ") || "–" : "–"}</td>
-                    <td className="px-2 py-2.5 text-[12px] tabular">{x.c ? <>{x.c.cut ? <span className="text-good">{tr(`${x.c.cut} cheaper`, `${x.c.cut}개 인하`)}</span> : null}{x.c.cut && x.c.raised ? " · " : ""}{x.c.raised ? <span className="text-bad">{tr(`${x.c.raised} dearer`, `${x.c.raised}개 인상`)}</span> : null}{!x.c.cut && !x.c.raised ? <span className="text-muted">{tr("no change", "변동 없음")}</span> : null}<span className="block text-[11px] text-muted">{tr(`of ${x.c.listings} checked`, `${x.c.listings}개 중`)}</span></> : <span className="text-muted">–</span>}</td>
+                    <td className="px-2 py-2.5">{x.o?.own.length ? <ul className="space-y-1">{x.o.own.map((c) => <li key={c.o.offer_id}><span className={`mr-1.5 rounded px-1.5 py-px text-[12px] font-medium ${KIND_CHIP[c.kind]}`}>{OFFER_KIND_LABEL()[c.kind]}</span>{c.o.description || c.o.title}</li>)}</ul> : <span className="text-[13px] text-muted">{x.o?.tonight ? tr("none", "없음") : tr("not checked tonight", "오늘 미확인")}</span>}</td>
+                    <td className="px-2 py-2.5 text-[13px] text-ink-2">{x.o ? x.o.now.filter((c) => !c.brandOwn).map((c) => c.o.title).filter((t, i, a) => a.indexOf(t) === i).join(" · ") || "–" : "–"}</td>
+                    <td className="px-2 py-2.5 text-[13px] tabular">{x.c ? <>{x.c.cut ? <span className="text-good">{tr(`${x.c.cut} cheaper`, `${x.c.cut}개 인하`)}</span> : null}{x.c.cut && x.c.raised ? " · " : ""}{x.c.raised ? <span className="text-bad">{tr(`${x.c.raised} dearer`, `${x.c.raised}개 인상`)}</span> : null}{!x.c.cut && !x.c.raised ? <span className="text-muted">{tr("no change", "변동 없음")}</span> : null}<span className="block text-[12px] text-muted">{tr(`of ${x.c.listings} checked`, `${x.c.listings}개 중`)}</span></> : <span className="text-muted">–</span>}</td>
                     <td className="px-2 py-2.5 pr-4 tabular">{x.o ? `${x.o.nights} / ${x.o.checked}` : "–"}</td>
                   </tr>))}
               </Fragment>); })}</tbody>
           </table>
         </Card>
-        <div className="mt-6 border-t border-line pt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{tr("Every brand on the top 100s", "상위 100위 전체 브랜드")}</div>
+        <div className="mt-6 border-t border-line pt-3 text-[13px] font-medium text-muted">{tr("Every brand on the top 100s", "상위 100위 전체 브랜드")}</div>
       </ActionSection>
 
       <ActionSection id="discounts" kicker={tr("Who discounts most · every brand", "할인 폭 · 전체 브랜드")} title={tr(`${disc.deepest[0]?.brand ?? "–"} sells deepest below its printed price (${pct(disc.deepest[0]?.med ?? 0)} off, typical across its listings)`, `정가 대비 할인 폭이 가장 큰 브랜드: ${disc.deepest[0]?.brand ?? "–"} (보통 ${pct(disc.deepest[0]?.med ?? 0)})`)}
         note={tr("Discount = how far the selling price is below the printed price (MRP) on today's top-100 listings. Typical = the middle value of a brand's listings (3 or more). \"vs category\" compares each listing with the middle discount of its own category.", "할인 = 오늘 상위 100위 제품의 정가(MRP) 대비 판매가 차이. 보통 = 브랜드 제품(3개 이상)의 중앙값. \"카테고리 대비\" = 각 제품을 해당 카테고리 중앙값과 비교.")}>
         <div className="grid gap-3 md:grid-cols-3">
           {(["kbeauty", "local", "global"] as const).map((o) => (
-            <Card key={o} className="px-5 py-4"><div className="text-[12.5px] text-muted">{ORIGIN_LABEL[o]}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{pct(disc.byOrigin[o].med)}</div>
+            <Card key={o} className="px-5 py-4"><div className="text-[13.5px] text-muted">{ORIGIN_LABEL[o]}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{pct(disc.byOrigin[o].med)}</div>
               <Basis>{tr(`typical discount · ${pct(disc.byOrigin[o].none)} of ${disc.byOrigin[o].n} listings sell at the printed price`, `보통 할인율 · ${disc.byOrigin[o].n}개 중 ${pct(disc.byOrigin[o].none)} 정가 판매`)}</Basis></Card>))}
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {[{ t: tr("Deepest discounts", "할인 폭이 가장 큰 브랜드"), rows: disc.deepest }, { t: tr("Closest to the printed price", "정가에 가장 가까운 브랜드"), rows: disc.shallowest }].map((g) => (
             <Card key={g.t} className="px-5 py-4">
-              <div className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{g.t}</div>
+              <div className="text-[13px] font-medium text-muted">{g.t}</div>
               <ul className="mt-2 divide-y divide-line/60">{g.rows.map((b) => (
-                <li key={b.brand} className="flex items-center justify-between gap-3 py-1.5 text-[13px]"><span><b className="font-medium">{b.brand}</b> <span className="rounded px-1.5 py-px text-[10px] font-semibold uppercase" style={{ background: ORIGIN_COLOR[b.origin]?.soft, color: ORIGIN_COLOR[b.origin]?.ink }}>{ORIGIN_LABEL[b.origin]}</span></span>
-                  <span className="tabular"><b>{pct(b.med)}</b> <span className="text-[11.5px] text-muted">{tr(`${b.rel >= 0 ? "+" : ""}${Math.round(b.rel * 100)} pts vs category · ${b.xs.length} listings`, `카테고리 대비 ${b.rel >= 0 ? "+" : ""}${Math.round(b.rel * 100)}%p · ${b.xs.length}개`)}</span></span></li>))}</ul>
+                <li key={b.brand} className="flex items-center justify-between gap-3 py-1.5 text-[14px]"><span><b className="font-medium">{b.brand}</b> <span className="rounded px-1.5 py-px text-[12px] font-medium" style={{ background: ORIGIN_COLOR[b.origin]?.soft, color: ORIGIN_COLOR[b.origin]?.ink }}>{ORIGIN_LABEL[b.origin]}</span></span>
+                  <span className="tabular"><b>{pct(b.med)}</b> <span className="text-[12.5px] text-muted">{tr(`${b.rel >= 0 ? "+" : ""}${Math.round(b.rel * 100)} pts vs category · ${b.xs.length} listings`, `카테고리 대비 ${b.rel >= 0 ? "+" : ""}${Math.round(b.rel * 100)}%p · ${b.xs.length}개`)}</span></span></li>))}</ul>
             </Card>))}
         </div>
       </ActionSection>
@@ -220,12 +220,12 @@ function OffersPage() {
       {cuts && <ActionSection id="cuts" kicker={tr("Price cuts in the period · main brands first", "기간 중 가격 인하 · 주요 브랜드 우선")} title={cuts.brands[0] ? tr(`Every brand: ${cuts.brands[0].brand} cut the price on the most listings (${cuts.brands[0].cut})`, `가격을 내린 제품이 가장 많은 브랜드: ${cuts.brands[0].brand} (${cuts.brands[0].cut}개)`) : tr("No price cuts of 5% or more in the period", "기간 중 5% 이상 가격 인하 없음")}
         note={tr(`Listings on the shelf at the start and end of the ${spanLabel(m.period.days)} with the same printed price, sold at least 5% cheaper (cut) or dearer (raised) by the end. A changed printed price means a new pack, so it is left out.`, `${spanLabel(m.period.days)} 시작·끝에 모두 있고 정가가 같은 제품 중 판매가가 5% 이상 내리거나(인하) 오른(인상) 제품. 정가가 바뀐 경우는 새 포장으로 보고 제외.`)}>
         <Card className="overflow-x-auto">
-          <table className="w-full min-w-[620px] text-[13px]">
-            <thead><tr className="border-b border-line text-left text-[11.5px] uppercase tracking-[0.08em] text-muted"><th className="px-4 py-2.5">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Sold cheaper", "인하")}</th><th className="px-2">{tr("Sold dearer", "인상")}</th><th className="px-2 pr-4">{tr("Listings checked", "확인 제품")}</th></tr></thead>
+          <table className="w-full min-w-[620px] text-[14px]">
+            <thead><tr className="border-b border-line text-left text-[13px] text-muted"><th className="px-4 py-2.5">{tr("Brand", "브랜드")}</th><th className="px-2">{tr("Sold cheaper", "인하")}</th><th className="px-2">{tr("Sold dearer", "인상")}</th><th className="px-2 pr-4">{tr("Listings checked", "확인 제품")}</th></tr></thead>
             <tbody>{(allCuts ? cuts.brands : cuts.brands.filter((b) => tiers.inSet(b.brand))).map((b) => (
-              <tr key={b.brand} className="border-b border-line/60 last:border-0"><td className="px-4 py-2 font-medium">{b.brand} <span className="rounded px-1.5 py-px text-[10px] font-semibold uppercase" style={{ background: ORIGIN_COLOR[b.origin]?.soft, color: ORIGIN_COLOR[b.origin]?.ink }}>{ORIGIN_LABEL[b.origin]}</span></td><td className="px-2 py-2 tabular text-good">{b.cut || "–"}</td><td className="px-2 py-2 tabular text-bad">{b.raised || "–"}</td><td className="px-2 py-2 pr-4 tabular">{b.listings}</td></tr>))}</tbody>
+              <tr key={b.brand} className="border-b border-line/60 last:border-0"><td className="px-4 py-2 font-medium">{b.brand} <span className="rounded px-1.5 py-px text-[12px] font-medium" style={{ background: ORIGIN_COLOR[b.origin]?.soft, color: ORIGIN_COLOR[b.origin]?.ink }}>{ORIGIN_LABEL[b.origin]}</span></td><td className="px-2 py-2 tabular text-good">{b.cut || "–"}</td><td className="px-2 py-2 tabular text-bad">{b.raised || "–"}</td><td className="px-2 py-2 pr-4 tabular">{b.listings}</td></tr>))}</tbody>
           </table>
-          <div className="border-t border-line px-4 py-2.5"><button onClick={() => setAllCuts(!allCuts)} className="text-[12.5px] font-medium text-accent-strong">{allCuts ? tr("Main brands only", "주요 브랜드만") : tr(`Show all ${cuts.brands.length} brands with a price move`, `가격 변동 브랜드 ${cuts.brands.length}개 모두 보기`)}</button></div>
+          <div className="border-t border-line px-4 py-2.5"><button onClick={() => setAllCuts(!allCuts)} className="text-[13.5px] font-medium text-accent-strong">{allCuts ? tr("Main brands only", "주요 브랜드만") : tr(`Show all ${cuts.brands.length} brands with a price move`, `가격 변동 브랜드 ${cuts.brands.length}개 모두 보기`)}</button></div>
         </Card>
       </ActionSection>}
 
@@ -233,18 +233,18 @@ function OffersPage() {
         note={tr("Sales and campaigns from Nykaa's homepage (read nightly), brand banners in its carousel, and the event log below. Past sales from deal-site calendars stay marked estimated until confirmed.", "Nykaa 홈페이지(매일 수집)의 세일·캠페인, 배너 속 브랜드, 아래 이벤트 기록. 딜 사이트 달력에서 가져온 과거 세일은 확인 전까지 '추정'으로 표시.")}>
         <Card className="overflow-x-auto px-4 py-4">
           <div className="min-w-[760px]">
-            <div className="ml-[220px] flex justify-between text-[11px] text-muted"><span>{dayMonth(win.start)}</span><span>{dayMonth(win.days[Math.floor(win.days.length / 2)])}</span><span>{dayMonth(win.end)}</span></div>
+            <div className="ml-[220px] flex justify-between text-[12px] text-muted"><span>{dayMonth(win.start)}</span><span>{dayMonth(win.days[Math.floor(win.days.length / 2)])}</span><span>{dayMonth(win.end)}</span></div>
             {calRows.length ? calRows.map((r, i) => {
               const a = dayIdx(r.start); const b = dayIdx(r.end); const n = Math.max(1, win.days.length - 1);
               return (
-                <div key={i} className="mt-1.5 flex items-center gap-3 text-[12.5px]">
-                  <div className="w-[208px] shrink-0 truncate" title={r.label}>{r.label} <span className="text-[10.5px] uppercase text-muted">{r.tag}</span></div>
+                <div key={i} className="mt-1.5 flex items-center gap-3 text-[13.5px]">
+                  <div className="w-[208px] shrink-0 truncate" title={r.label}>{r.label} <span className="text-[12px] text-muted">{r.tag}</span></div>
                   <div className="relative h-4 flex-1 rounded bg-sunken">
                     <div className="absolute top-0 h-4 rounded" style={{ left: `${(a / n) * 100}%`, width: `${Math.max(1.2, ((b - a) / n) * 100)}%`, background: r.color }} title={`${dayMonth(r.start)} – ${dayMonth(r.end)}`} />
                   </div>
                 </div>
               );
-            }) : <p className="text-[13px] text-muted">{tr("Nothing logged or seen on the homepage in this period.", "이 기간에 기록됐거나 홈페이지에 뜬 이벤트 없음.")}</p>}
+            }) : <p className="text-[14px] text-muted">{tr("Nothing logged or seen on the homepage in this period.", "이 기간에 기록됐거나 홈페이지에 뜬 이벤트 없음.")}</p>}
           </div>
         </Card>
       </ActionSection>
@@ -253,37 +253,37 @@ function OffersPage() {
         note={tr(<>From each brand&rsquo;s Nykaa product page on {today ? dayMonth(today) : "–"}. <b>Brand offer</b> = run on that brand; <b>Nykaa-wide</b> = a category, Luxe, members or new-customer offer that also shows on its page. Nights with an offer count from 17 Oct.</>, <>{today ? dayMonth(today) : "–"} 각 브랜드 Nykaa 상품 페이지 기준. <b>브랜드 프로모션</b> = 해당 브랜드 단독 행사, <b>Nykaa 전체</b> = 카테고리·Luxe·회원·신규 고객 행사가 페이지에 함께 뜬 것. 프로모션 일수는 10월 17일부터 집계.</>)}
 >
         <Card className="overflow-x-auto">
-          <table className="w-full min-w-[860px] text-[13px]">
-            <thead><tr className="border-b border-line text-left text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+          <table className="w-full min-w-[860px] text-[14px]">
+            <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted">
               <th className="px-4 py-2.5">{tr("Brand", "브랜드")}</th><th className="px-2 py-2.5">{tr("Brand offers tonight", "오늘 브랜드 프로모션")}</th><th className="px-2 py-2.5">{tr("Nykaa-wide", "Nykaa 전체")}</th>
               <th className="px-2 py-2.5">{tr("Deepest", "최대")}</th><th className="px-2 py-2.5">{tr("Nights with an offer", "프로모션 일수")}</th>
             </tr></thead>
             <tbody>{shown.filter((b) => b.own.length && (allOffers || tiers.inSet(b.brand))).map((b) => (
               <tr key={b.brand} className={`border-b border-line/60 align-top last:border-0 ${tiers.inSet(b.brand) ? "bg-accent-soft/30" : ""}`}>
-                <td className="px-4 py-2.5 font-medium">{b.brand}<div><span className="rounded px-1.5 py-px text-[10px] font-semibold uppercase" style={{ background: ORIGIN_COLOR[b.origin]?.soft, color: ORIGIN_COLOR[b.origin]?.ink }}>{ORIGIN_LABEL[b.origin]}</span></div></td>
-                <td className="px-2 py-2.5">{b.own.length ? <ul className="space-y-1">{b.own.map((c) => <li key={c.o.offer_id}><span className={`mr-1.5 rounded px-1.5 py-px text-[10px] font-semibold uppercase ${KIND_CHIP[c.kind]}`}>{OFFER_KIND_LABEL()[c.kind]}</span>{c.o.description || c.o.title}</li>)}</ul> : <span className="text-muted">{tr("none", "없음")}</span>}</td>
-                <td className="px-2 py-2.5 text-[12px] text-ink-2">{b.now.filter((c) => !c.brandOwn).map((c) => c.o.title).filter((t, i, a) => a.indexOf(t) === i).join(" · ") || "–"}</td>
+                <td className="px-4 py-2.5 font-medium">{b.brand}<div><span className="rounded px-1.5 py-px text-[12px] font-medium" style={{ background: ORIGIN_COLOR[b.origin]?.soft, color: ORIGIN_COLOR[b.origin]?.ink }}>{ORIGIN_LABEL[b.origin]}</span></div></td>
+                <td className="px-2 py-2.5">{b.own.length ? <ul className="space-y-1">{b.own.map((c) => <li key={c.o.offer_id}><span className={`mr-1.5 rounded px-1.5 py-px text-[12px] font-medium ${KIND_CHIP[c.kind]}`}>{OFFER_KIND_LABEL()[c.kind]}</span>{c.o.description || c.o.title}</li>)}</ul> : <span className="text-muted">{tr("none", "없음")}</span>}</td>
+                <td className="px-2 py-2.5 text-[13px] text-ink-2">{b.now.filter((c) => !c.brandOwn).map((c) => c.o.title).filter((t, i, a) => a.indexOf(t) === i).join(" · ") || "–"}</td>
                 <td className="px-2 py-2.5 tabular">{b.depth ? `${b.depth}%` : "–"}</td>
                 <td className="px-2 py-2.5 tabular">{b.nights} / {b.checked}</td>
               </tr>))}</tbody>
           </table>
-          <div className="border-t border-line px-4 py-2.5"><button onClick={() => setAllOffers(!allOffers)} className="text-[12.5px] font-medium text-accent-strong">{allOffers ? tr("Main brands only", "주요 브랜드만") : tr(`Show all ${running.length} brands with an offer`, `프로모션 브랜드 ${running.length}개 모두 보기`)}</button></div>
+          <div className="border-t border-line px-4 py-2.5"><button onClick={() => setAllOffers(!allOffers)} className="text-[13.5px] font-medium text-accent-strong">{allOffers ? tr("Main brands only", "주요 브랜드만") : tr(`Show all ${running.length} brands with an offer`, `프로모션 브랜드 ${running.length}개 모두 보기`)}</button></div>
         </Card>
         {shown.some((b) => !b.own.length) && <Card className="mt-3 px-5 py-4">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.1em] text-muted">{tr(`No offer of their own tonight · ${shown.filter((b) => !b.own.length && b.tonight).length} brands`, `오늘 자체 프로모션 없음 · ${shown.filter((b) => !b.own.length && b.tonight).length}개 브랜드`)}</div>
-          <p className="mt-1 text-[12px] text-muted">{tr("Main brands first. Shown with any Nykaa-wide offer on their page tonight and the nights their page showed any offer.", "주요 브랜드 먼저. 오늘 페이지에 뜬 Nykaa 전체 프로모션과 프로모션이 있던 날 수 함께 표시.")}</p>
+          <div className="text-[13px] font-medium text-muted">{tr(`No offer of their own tonight · ${shown.filter((b) => !b.own.length && b.tonight).length} brands`, `오늘 자체 프로모션 없음 · ${shown.filter((b) => !b.own.length && b.tonight).length}개 브랜드`)}</div>
+          <p className="mt-1 text-[13px] text-muted">{tr("Main brands first. Shown with any Nykaa-wide offer on their page tonight and the nights their page showed any offer.", "주요 브랜드 먼저. 오늘 페이지에 뜬 Nykaa 전체 프로모션과 프로모션이 있던 날 수 함께 표시.")}</p>
           <div className="mt-2.5 flex flex-wrap gap-1.5">{shown.filter((b) => !b.own.length && b.tonight).map((b) => {
             const wide = b.now.filter((c) => !c.brandOwn).map((c) => c.o.title).filter((t, i, a) => a.indexOf(t) === i).join(" · ");
             return (
-              <span key={b.brand} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] ring-1 ring-line ${tiers.inSet(b.brand) ? "bg-accent-soft/40" : "bg-surface"}`} title={wide ? tr(`Nykaa-wide: ${wide}`, `Nykaa 전체: ${wide}`) : undefined}>
+              <span key={b.brand} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] ring-1 ring-line ${tiers.inSet(b.brand) ? "bg-accent-soft/40" : "bg-surface"}`} title={wide ? tr(`Nykaa-wide: ${wide}`, `Nykaa 전체: ${wide}`) : undefined}>
                 <span className="h-2 w-2 rounded-full" style={{ background: ORIGIN_COLOR[b.origin]?.ink }} aria-label={ORIGIN_LABEL[b.origin]} />
                 <b className="font-medium">{b.brand}</b>
                 {wide && <span className="text-ink-2">{wide.length > 34 ? wide.slice(0, 32) + "…" : wide}</span>}
                 <span className="tabular text-muted">{b.nights}/{b.checked}</span>
               </span>);
           })}</div>
-          {shown.some((b) => !b.tonight) && <p className="mt-2 text-[12px] text-ink-2">{tr(`Not checked on the latest night (seen on earlier nights only): ${shown.filter((b) => !b.tonight).map((b) => b.brand).join(", ")}.`, `최근 밤엔 확인 안 됨 (이전 밤에만 확인): ${shown.filter((b) => !b.tonight).map((b) => b.brand).join(", ")}.`)}</p>}
-          <p className="mt-2 text-[11.5px] text-muted">{tr("Dot = origin (K-beauty, Indian, global, as in the table). n/m = nights its page showed any offer, of the nights checked since 17 Oct (same as the table's last column). Hover for the full Nykaa-wide offer.", "점 = 국적 (표와 같음). n/m = 10월 17일 이후 확인한 날 중 페이지에 프로모션이 있던 날 (표 마지막 열과 같음). 마우스를 올리면 Nykaa 전체 프로모션 전문.")}</p>
+          {shown.some((b) => !b.tonight) && <p className="mt-2 text-[13px] text-ink-2">{tr(`Not checked on the latest night (seen on earlier nights only): ${shown.filter((b) => !b.tonight).map((b) => b.brand).join(", ")}.`, `최근 밤엔 확인 안 됨 (이전 밤에만 확인): ${shown.filter((b) => !b.tonight).map((b) => b.brand).join(", ")}.`)}</p>}
+          <p className="mt-2 text-[12.5px] text-muted">{tr("Dot = origin (K-beauty, Indian, global, as in the table). n/m = nights its page showed any offer, of the nights checked since 17 Oct (same as the table's last column). Hover for the full Nykaa-wide offer.", "점 = 국적 (표와 같음). n/m = 10월 17일 이후 확인한 날 중 페이지에 프로모션이 있던 날 (표 마지막 열과 같음). 마우스를 올리면 Nykaa 전체 프로모션 전문.")}</p>
         </Card>}
       </ActionSection>
 
@@ -303,9 +303,9 @@ function OffersPage() {
           title={effect.n ? tr(<>When an offer tag appears, the listing moves up in {pct(effect.up)} of cases, against {pct(effect.baseUp)} for listings without one</>, <>프로모션 표시가 붙으면 {pct(effect.up)} 확률로 순위 상승 (표시 없는 제품 {pct(effect.baseUp)})</>) : tr("Not enough offer switches in this period yet", "이 기간엔 프로모션 변화가 아직 적음")}
           note={tr(<>Rank the day before the tag appeared vs three collected days later, for {effect.n} switches in the {spanLabel(m.period.days)}; the comparison is every other listing over spans of the same length ({effect.baseN.toLocaleString("en-IN")}). It shows association, not proof.</>, <>{spanLabel(m.period.days)} 동안 프로모션 표시가 새로 생긴 {effect.n}건에 대해 전날 순위와 3일 뒤 순위를 비교. 비교군 = 같은 길이 구간의 다른 모든 제품({effect.baseN.toLocaleString("en-IN")}건). 연관성일 뿐 인과 증명은 아님.</>)}>
           <div className="grid gap-3 md:grid-cols-3">
-            <Card className="px-5 py-4"><div className="text-[12.5px] text-muted">{tr("Median places gained, with a new offer", "새 프로모션 제품의 순위 상승 중앙값")}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{effect.med === null ? "–" : `${effect.med > 0 ? "+" : ""}${effect.med}`}</div><Basis>{tr(`${effect.n} offer switches`, `프로모션 변화 ${effect.n}건`)}</Basis></Card>
-            <Card className="px-5 py-4"><div className="text-[12.5px] text-muted">{tr("Median places gained, all others", "기타 제품의 순위 상승 중앙값")}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{effect.baseMed === null ? "–" : `${effect.baseMed > 0 ? "+" : ""}${effect.baseMed}`}</div><Basis>{tr("same-length spans", "같은 길이 구간")}</Basis></Card>
-            <Card className="px-5 py-4"><div className="text-[12.5px] text-muted">{tr("Moved up", "순위 상승 비율")}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{pct(effect.up)} <span className="text-[15px] text-muted">vs {pct(effect.baseUp)}</span></div><Basis>{tr("with a new offer vs all others", "새 프로모션 vs 기타")}</Basis></Card>
+            <Card className="px-5 py-4"><div className="text-[13.5px] text-muted">{tr("Median places gained, with a new offer", "새 프로모션 제품의 순위 상승 중앙값")}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{effect.med === null ? "–" : `${effect.med > 0 ? "+" : ""}${effect.med}`}</div><Basis>{tr(`${effect.n} offer switches`, `프로모션 변화 ${effect.n}건`)}</Basis></Card>
+            <Card className="px-5 py-4"><div className="text-[13.5px] text-muted">{tr("Median places gained, all others", "기타 제품의 순위 상승 중앙값")}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{effect.baseMed === null ? "–" : `${effect.baseMed > 0 ? "+" : ""}${effect.baseMed}`}</div><Basis>{tr("same-length spans", "같은 길이 구간")}</Basis></Card>
+            <Card className="px-5 py-4"><div className="text-[13.5px] text-muted">{tr("Moved up", "순위 상승 비율")}</div><div className="mt-1 font-display text-[28px] font-semibold tabular">{pct(effect.up)} <span className="text-[16px] text-muted">vs {pct(effect.baseUp)}</span></div><Basis>{tr("with a new offer vs all others", "새 프로모션 vs 기타")}</Basis></Card>
           </div>
         </ActionSection>
       )}

@@ -45,7 +45,7 @@ export function MonthOnMonth({ values, win, color, open = false }: { values: (nu
     <div>
       <Sparkline values={values} color={color} width={140} height={26} />
       {steps.length > 0 && (
-        <table className="mt-1 text-[11.5px] tabular leading-[1.45]">
+        <table className="mt-1 text-[12.5px] tabular leading-[1.45]">
           <tbody>{steps.map((s) => (
             <tr key={s.month}><td className="pr-2 text-muted">{monthShort(s.month)}</td><td className="pr-2 text-right font-medium">{s.n}</td><td className="text-right"><Pct s={s} /></td></tr>
           ))}</tbody>
@@ -74,23 +74,23 @@ export function MonthOnMonthButton({ values, win, color, open = false, kicker, t
           {[...products].sort((a, b) => total(b.values) - total(a.values)).slice(0, 12).map((p) => {
             const last = monthSteps(p.values, win, 3, open);
             return (
-              <div key={p.pid} className="grid grid-cols-[minmax(0,1fr)_96px_44px_minmax(150px,auto)] items-center gap-2 px-1 py-1 text-[12px]">
+              <div key={p.pid} className="grid grid-cols-[minmax(0,1fr)_96px_44px_minmax(150px,auto)] items-center gap-2 px-1 py-1 text-[13px]">
                 <span className="truncate" title={p.name}>{p.name}</span>
                 <Sparkline values={p.values} color={color} width={90} height={20} />
                 <span className="text-right tabular"><b className="font-medium">{all ? Math.round((total(p.values) / all) * 100) : 0}%</b></span>
-                <span className="whitespace-nowrap text-right text-[11px] tabular text-muted">{last.map((s) => `${monthShort(s.month)} ${s.n}`).join(" · ")}</span>
+                <span className="whitespace-nowrap text-right text-[12px] tabular text-muted">{last.map((s) => `${monthShort(s.month)} ${s.n}`).join(" · ")}</span>
               </div>
             );
           })}
         </div>
-        <p className="mt-2 text-[11.5px] text-muted">{tr("% = the product's part of the brand's reviews over these 12 months.", "% = 12개월 동안 브랜드 리뷰 중 이 제품 비중.")}</p>
+        <p className="mt-2 text-[12.5px] text-muted">{tr("% = the product's part of the brand's reviews over these 12 months.", "% = 12개월 동안 브랜드 리뷰 중 이 제품 비중.")}</p>
       </>)}
     </>),
   });
   return (
     <button type="button" onClick={panel} className="group w-full rounded-lg text-left hover:bg-sunken/60" title={tr("Open the 12-month chart", "12개월 차트 보기")}>
       <MonthOnMonth values={values} win={win} color={color} open={open} />
-      <span className="mt-0.5 block text-[11px] font-medium text-accent-strong group-hover:underline">{tr("12 months ›", "12개월 ›")}</span>
+      <span className="mt-0.5 block text-[12px] font-medium text-accent-strong group-hover:underline">{tr("12 months ›", "12개월 ›")}</span>
     </button>
   );
 }
@@ -103,7 +103,7 @@ export function MonthBars({ values, win, color, open = false }: { values: (numbe
     <div className="overflow-x-auto">
       <div className="grid min-w-[520px] items-end gap-1.5" style={{ gridTemplateColumns: `repeat(${win.length}, minmax(0, 1fr))` }}>
         {win.map((m, i) => { const v = values[i]; const s = steps.get(m); return (
-          <div key={m} className="flex flex-col items-center gap-1 text-[11px] tabular">
+          <div key={m} className="flex flex-col items-center gap-1 text-[12px] tabular">
             <span className="font-medium">{v ?? "–"}</span>
             <span className="flex h-28 w-full items-end rounded-sm bg-sunken/60">{v !== null && v !== undefined && <span className="block w-full rounded-sm" style={{ height: `${Math.max(2, (v / max) * 100)}%`, background: color, opacity: s?.open ? 0.45 : 0.85 }} />}</span>
             <span className="text-muted">{monthShort(m)}</span>
@@ -111,7 +111,7 @@ export function MonthBars({ values, win, color, open = false }: { values: (numbe
           </div>
         ); })}
       </div>
-      <p className="mt-2 text-[11.5px] text-muted">{tr(`Written reviews per month; under each bar, the change on the month before. * = under ${SMALL} reviews the month before. – = before our history starts.`, `월별 리뷰. 막대 아래 = 전월 대비. * = 전월 리뷰 ${SMALL}건 미만. – = 이력 시작 전.`)}</p>
+      <p className="mt-2 text-[12.5px] text-muted">{tr(`Written reviews per month; under each bar, the change on the month before. * = under ${SMALL} reviews the month before. – = before our history starts.`, `월별 리뷰. 막대 아래 = 전월 대비. * = 전월 리뷰 ${SMALL}건 미만. – = 이력 시작 전.`)}</p>
     </div>
   );
 }
@@ -124,8 +124,8 @@ export function MoMStrip({ values, win, open = false }: { values: (number | null
   const steps = monthSteps(values, win, 3, open);
   if (!steps.length) return null;
   return (
-    <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-line pt-2.5 text-[12.5px] tabular">
-      <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-muted" title={momHelp()}>{tr("Month on month", "전월 대비")}</span>
+    <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border-t border-line pt-2.5 text-[13.5px] tabular">
+      <span className="text-[13px] font-medium text-muted" title={momHelp()}>{tr("Month on month", "전월 대비")}</span>
       {steps.map((s) => <span key={s.month}><span className="text-muted">{monthShort(s.month)}</span> <b className="font-medium">{s.n}</b> <Pct s={s} /></span>)}
     </div>
   );
@@ -135,5 +135,5 @@ export function MoMStrip({ values, win, open = false }: { values: (number | null
 export function MoMInline({ values, win, open = false }: { values: (number | null)[]; win: string[]; open?: boolean }) {
   const s = monthSteps(values, win, 1, open)[0];
   if (!s) return null;
-  return <span className="block text-[10.5px] text-muted" title={momHelp()}>{monthShort(s.month)} {s.n} · <Pct s={s} />{tr(" m/m", " 전월비")}</span>;
+  return <span className="block text-[11.5px] text-muted" title={momHelp()}>{monthShort(s.month)} {s.n} · <Pct s={s} />{tr(" m/m", " 전월비")}</span>;
 }

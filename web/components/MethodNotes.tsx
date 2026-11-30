@@ -24,14 +24,14 @@ export default function MethodNotes({ parts, id = "method", full = false }: { pa
     [tr("Limits", "한계"), own(parts.limits)],
   ];
   return (
-    <section id={id} className="mt-14 scroll-mt-32 border-t border-line pt-8">
-      <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent-strong">{tr("How this page works", "이 페이지의 계산 방법")}</div>
-      <h2 className="mt-1 font-display text-[22px] font-semibold tracking-tight">{tr("Sources, calculations, assumptions and limits", "출처, 계산, 가정, 한계")}</h2>
+    <section id={id} className="mt-14 scroll-mt-28 border-t border-line pt-9">
+      <div className="flex items-center gap-2 text-[13.5px] font-medium text-brand-2"><span className="chapter-no grid h-5 min-w-5 place-items-center rounded-md bg-brand px-1 text-[11.5px] font-semibold text-on-brand tabular" />{tr("How this page works", "이 페이지의 계산 방법")}</div>
+      <h2 className="mt-3 text-[24px] font-semibold leading-[1.22] tracking-[-0.025em] md:text-[29px]">{tr("Sources, calculations, assumptions and limits", "출처, 계산, 가정, 한계")}</h2>
       <div className="mt-4 grid gap-3 md:grid-cols-2">
         {cols.filter(([, xs]) => xs.length).map(([t, xs]) => (
-          <div key={t} className="rounded-[16px] bg-sunken px-5 py-4">
-            <div className="text-[13px] font-semibold text-ink">{t}</div>
-            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[13px] leading-relaxed text-ink-2">{xs.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          <div key={t} className="rounded-xl bg-sunken px-5 py-4">
+            <div className="text-[14px] font-semibold text-ink">{t}</div>
+            <ul className="mt-2 list-disc space-y-1.5 pl-4 text-[14px] leading-relaxed text-ink-2">{xs.map((x, i) => <li key={i}>{x}</li>)}</ul>
           </div>
         ))}
       </div>

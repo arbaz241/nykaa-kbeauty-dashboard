@@ -79,28 +79,28 @@ function AdminPage() {
       {isAdmin && (
         <div className="mt-6 flex gap-1.5">
           {([["people", tr("People", "사용자")], ["tiers", tr("Brand tiers", "브랜드 등급")], ["notes", tr("Data notes", "데이터 메모")], ["brands", tr("Brand classification", "브랜드 분류")]] as const).map(([k, l]) => (
-            <button key={k} onClick={() => setTab(k)} className={`rounded-full px-3.5 py-1.5 text-[13px] ring-1 ${tab === k ? "bg-brand text-on-brand ring-brand" : "text-ink-2 ring-line hover:text-ink"}`}>{l}</button>
+            <button key={k} onClick={() => setTab(k)} className={`rounded-full px-3.5 py-1.5 text-[14px] ring-1 ${tab === k ? "bg-brand text-on-brand ring-brand" : "text-ink-2 ring-line hover:text-ink"}`}>{l}</button>
           ))}
         </div>
       )}
-      {!isAdmin ? <p className="mt-8 text-[14px] text-muted">{tr("Only admins can open this page.", "관리자 전용 페이지.")}</p>   : tab === "people" ? <><Access /><People /></> : tab === "tiers" ? <TiersAdmin known={[...slots.keys()]} /> : tab === "notes" ? <NotesAdmin /> : !brands.data ? <Loading what={tr("brands", "브랜드")} /> : (
+      {!isAdmin ? <p className="mt-8 text-[15px] text-muted">{tr("Only admins can open this page.", "관리자 전용 페이지.")}</p>   : tab === "people" ? <><Access /><People /></> : tab === "tiers" ? <TiersAdmin known={[...slots.keys()]} /> : tab === "notes" ? <NotesAdmin /> : !brands.data ? <Loading what={tr("brands", "브랜드")} /> : (
         <>
           <div className="mt-6 flex flex-wrap items-center gap-2">
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Search brand", "브랜드 검색")} className="w-56 rounded-xl border border-line bg-surface px-3.5 py-2 text-[13px] outline-none focus:border-accent-strong" />
-            <button onClick={() => setOnlyOpen(!onlyOpen)} className={`rounded-full px-3.5 py-1.5 text-[12.5px] ring-1 ${onlyOpen ? "bg-brand text-on-brand ring-brand" : "text-ink-2 ring-line"}`}>{tr("Needs your check", "확인 필요")} ({counts.open})</button>
-            <span className="basis-full text-[12px] text-muted">{tr("17 Oct: brands with clear evidence (the seed list, or Nykaa's country of origin agreeing on 2+ products, 3+ for Korea) were confirmed automatically, marked \"auto-rule\". What is left is doubtful: one product to judge from, no signal, made in Korea by a possibly non-Korean brand, or brands marketed as Korean.", "10월 17일: 근거가 분명한 브랜드(초기 목록, 또는 Nykaa 원산지가 2개 이상 제품에서 일치, K-뷰티는 3개 이상)는 자동 확인(\"auto-rule\" 표시). 남은 것은 판단이 필요한 브랜드: 제품 1개뿐, 근거 없음, 한국 제조지만 K-뷰티 브랜드가 아닐 수 있음, K-스타일 마케팅 브랜드.")}</span>
-            <select value={origin} onChange={(e) => setOrigin(e.target.value)} className="rounded-xl border border-line bg-surface px-3 py-2 text-[13px]">
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Search brand", "브랜드 검색")} className="w-56 rounded-xl border border-line bg-surface px-3.5 py-2 text-[14px] outline-none focus:border-accent-strong" />
+            <button onClick={() => setOnlyOpen(!onlyOpen)} className={`rounded-full px-3.5 py-1.5 text-[13.5px] ring-1 ${onlyOpen ? "bg-brand text-on-brand ring-brand" : "text-ink-2 ring-line"}`}>{tr("Needs your check", "확인 필요")} ({counts.open})</button>
+            <span className="basis-full text-[13px] text-muted">{tr("17 Oct: brands with clear evidence (the seed list, or Nykaa's country of origin agreeing on 2+ products, 3+ for Korea) were confirmed automatically, marked \"auto-rule\". What is left is doubtful: one product to judge from, no signal, made in Korea by a possibly non-Korean brand, or brands marketed as Korean.", "10월 17일: 근거가 분명한 브랜드(초기 목록, 또는 Nykaa 원산지가 2개 이상 제품에서 일치, K-뷰티는 3개 이상)는 자동 확인(\"auto-rule\" 표시). 남은 것은 판단이 필요한 브랜드: 제품 1개뿐, 근거 없음, 한국 제조지만 K-뷰티 브랜드가 아닐 수 있음, K-스타일 마케팅 브랜드.")}</span>
+            <select value={origin} onChange={(e) => setOrigin(e.target.value)} className="rounded-xl border border-line bg-surface px-3 py-2 text-[14px]">
               <option value="all">{tr("All origins", "전체 국적")}</option>{ORIGINS.map((o) => <option key={o} value={o}>{ORIGIN_LABEL[o]}{o === "unknown" ? ` (${counts.unknown})` : ""}</option>)}
             </select>
-            <span className="text-[12.5px] text-muted">{tr(`${list.length} of ${counts.all} brands`, `브랜드 ${counts.all}개 중 ${list.length}개`)}</span>
-            <button disabled={!changed.length || busy} onClick={save} className="ml-auto rounded-xl bg-brand px-4 py-2 text-[13px] font-medium text-on-brand disabled:opacity-40">
+            <span className="text-[13.5px] text-muted">{tr(`${list.length} of ${counts.all} brands`, `브랜드 ${counts.all}개 중 ${list.length}개`)}</span>
+            <button disabled={!changed.length || busy} onClick={save} className="ml-auto rounded-xl bg-brand px-4 py-2 text-[14px] font-medium text-on-brand disabled:opacity-40">
               {busy ? tr("Saving…", "저장 중…") : tr(`Save ${changed.length} change${changed.length === 1 ? "" : "s"}`, `변경 ${changed.length}건 저장`)}
             </button>
           </div>
-          {msg && <p className={`mt-3 text-[13px] ${msg.kind === "ok" ? "text-good" : "text-bad"}`}>{msg.text}</p>}
+          {msg && <p className={`mt-3 text-[14px] ${msg.kind === "ok" ? "text-good" : "text-bad"}`}>{msg.text}</p>}
           <Card className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[1080px] text-[13px]">
-              <thead><tr className="border-b border-line text-left text-[11px] font-semibold uppercase tracking-[0.06em] text-muted">
+            <table className="w-full min-w-[1080px] text-[14px]">
+              <thead><tr className="border-b border-line text-left text-[13px] font-medium text-muted">
                 <th className="px-4 py-3">{tr("Brand", "브랜드")}</th><th className="px-3 py-3">{tr("Origin", "국적")}</th><th className="px-3 py-3">{tr("Confirmed", "확인")}</th><th className="px-3 py-3" title={tr("An Indian or global brand marketing itself as Korean", "K-뷰티 브랜드처럼 마케팅하는 인도·글로벌 브랜드")}>{tr("Korean-style marketing", "K-스타일 마케팅")}</th>
                 <th className="px-3 py-3 text-right">{tr("Top-100 slots today", "오늘 상위 100위 제품")}</th><th className="px-3 py-3">{tr("Why the classifier chose it", "자동 분류 근거")}</th><th className="px-3 py-3">{tr("Note", "메모")}</th><th className="px-4 py-3">{tr("Last change", "최근 변경")}</th>
               </tr></thead>
@@ -109,14 +109,14 @@ function AdminPage() {
                   const dirty = changed.some(([x]) => x === b.brand); const verify = /VERIFY/.test(b.evidence ?? "");
                   return (
                     <tr key={b.brand} className={`border-b border-line/70 align-top ${dirty ? "bg-[#fffbe8]" : verify ? "bg-[#fdf3ef]" : ""}`}>
-                      <td className="px-4 py-2.5 font-medium">{b.brand}{verify && <div className="text-[10.5px] font-semibold uppercase text-[#b4501f]">{tr("check: sources disagree", "확인 필요: 출처 불일치")}</div>}</td>
-                      <td className="px-3 py-2"><select value={val(b, "origin")} onChange={(e) => set(b.brand, { origin: e.target.value })} className="rounded-lg border border-line bg-surface px-2 py-1 text-[12.5px]">{ORIGINS.map((o) => <option key={o} value={o}>{ORIGIN_LABEL[o]}</option>)}</select></td>
+                      <td className="px-4 py-2.5 font-medium">{b.brand}{verify && <div className="text-[12px] font-medium text-[#b4501f]">{tr("check: sources disagree", "확인 필요: 출처 불일치")}</div>}</td>
+                      <td className="px-3 py-2"><select value={val(b, "origin")} onChange={(e) => set(b.brand, { origin: e.target.value })} className="rounded-lg border border-line bg-surface px-2 py-1 text-[13.5px]">{ORIGINS.map((o) => <option key={o} value={o}>{ORIGIN_LABEL[o]}</option>)}</select></td>
                       <td className="px-3 py-2.5"><input type="checkbox" checked={val(b, "confirmed")} onChange={(e) => set(b.brand, { confirmed: e.target.checked })} className="h-4 w-4 accent-black" /></td>
                       <td className="px-3 py-2.5"><input type="checkbox" checked={val(b, "k_marketing")} onChange={(e) => set(b.brand, { k_marketing: e.target.checked })} className="h-4 w-4 accent-black" title={b.k_marketing_evidence ?? ""} /></td>
                       <td className="px-3 py-2.5 text-right tabular">{slots.get(b.brand) ?? 0}</td>
-                      <td className="max-w-[340px] px-3 py-2.5 text-[12px] leading-snug text-ink-2">{tx(b.evidence) ?? "–"}<div className="text-[11px] text-muted">{tr("source", "출처")}: {b.source}</div></td>
-                      <td className="px-3 py-2"><input value={val(b, "note") ?? ""} onChange={(e) => set(b.brand, { note: e.target.value || null })} placeholder="–" className="w-44 rounded-lg border border-line bg-surface px-2 py-1 text-[12.5px]" /></td>
-                      <td className="px-4 py-2.5 text-[11.5px] text-muted">{dayMonth(b.updated_at)}<div>{b.updated_by ?? ""}</div></td>
+                      <td className="max-w-[340px] px-3 py-2.5 text-[13px] leading-snug text-ink-2">{tx(b.evidence) ?? "–"}<div className="text-[12px] text-muted">{tr("source", "출처")}: {b.source}</div></td>
+                      <td className="px-3 py-2"><input value={val(b, "note") ?? ""} onChange={(e) => set(b.brand, { note: e.target.value || null })} placeholder="–" className="w-44 rounded-lg border border-line bg-surface px-2 py-1 text-[13.5px]" /></td>
+                      <td className="px-4 py-2.5 text-[12.5px] text-muted">{dayMonth(b.updated_at)}<div>{b.updated_by ?? ""}</div></td>
                     </tr>
                   );
                 })}

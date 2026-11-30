@@ -74,9 +74,9 @@ export default function Presentation({
       note={<>{mine.length} {anchor} images against {rivals.length} rival images in {cats.map((c) => CATEGORY_LABEL[c] ?? c).slice(0, 4).join(", ")}{cats.length > 4 ? " and more" : ""}, and the {winners.length} rival images in a top 20 today. A gap of 25 points or more is marked; it says the products are shot differently, not that the image caused the rank.</>}>
       <Card>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[560px] text-[13px]">
+          <table className="w-full min-w-[560px] text-[14px]">
             <thead>
-              <tr className="border-b border-line bg-sunken text-[11.5px] uppercase tracking-[0.08em] text-muted">
+              <tr className="border-b border-line bg-sunken text-[13px] text-muted">
                 <th className="px-5 py-2.5 text-left font-semibold">Image treatment</th>
                 <th className="px-5 py-2.5 text-right font-semibold">{anchor}</th>
                 <th className="px-5 py-2.5 text-right font-semibold">All rivals</th>
@@ -106,12 +106,12 @@ export default function Presentation({
 
       {topClaims.length > 0 && (
         <div className="mt-3">
-          <p className="mb-2 text-[13px] text-muted">
+          <p className="mb-2 text-[14px] text-muted">
             What the rivals winning those shelves print on their images:
           </p>
           <div className="flex flex-wrap gap-1.5">
             {topClaims.map(([claim, n]) => (
-              <span key={claim} className="rounded-full bg-surface px-3 py-1 text-[12.5px] text-ink-2 ring-1 ring-line">
+              <span key={claim} className="rounded-full bg-surface px-3 py-1 text-[13.5px] text-ink-2 ring-1 ring-line">
                 {claim} <span className="text-muted">×{n}</span>
               </span>
             ))}

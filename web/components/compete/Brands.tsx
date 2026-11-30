@@ -91,8 +91,8 @@ export function Brands({ facts, anchor, cat, colors, brands, known, rows, isDefa
 
   const cols: GridCol[] = facts.map((f) => ({ key: f.brand, anchor: f.brand === anchor, short: f.brand, head: (
     <div>
-      <div className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colors[f.brand] }} /><span className="text-[14px] font-semibold">{f.brand}</span>{!inSet(f.brand) && <span className="whitespace-nowrap rounded bg-sunken px-1 text-[10px] font-normal text-muted ring-1 ring-line">{tr("not in focus set", "주요 브랜드 외")}</span>}</div>
-      <div className="mt-0.5 text-[11px] leading-snug text-muted">{ORIGIN_LABEL[f.origin]}{f.madeIn ? tr(` · made in ${f.madeIn}`, ` · ${tx(f.madeIn)} 생산`) : ""}{f.kMarketing ? tr(" · sells as Korean", " · K-뷰티 브랜드로 마케팅") : ""}{f.basket.source === "shelf" ? tr(" · prices from today's top 100 until its full range is crawled", " · 전체 라인업 수집 전까지 오늘 상위 100위 가격 사용") : ""}</div>
+      <div className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colors[f.brand] }} /><span className="text-[15px] font-semibold">{f.brand}</span>{!inSet(f.brand) && <span className="whitespace-nowrap rounded bg-sunken px-1 text-[11px] font-normal text-muted ring-1 ring-line">{tr("not in focus set", "주요 브랜드 외")}</span>}</div>
+      <div className="mt-0.5 text-[12px] leading-snug text-muted">{ORIGIN_LABEL[f.origin]}{f.madeIn ? tr(` · made in ${f.madeIn}`, ` · ${tx(f.madeIn)} 생산`) : ""}{f.kMarketing ? tr(" · sells as Korean", " · K-뷰티 브랜드로 마케팅") : ""}{f.basket.source === "shelf" ? tr(" · prices from today's top 100 until its full range is crawled", " · 전체 라인업 수집 전까지 오늘 상위 100위 가격 사용") : ""}</div>
     </div>
   ) }));
   const extra: ExtraRow<BrandFacts>[] = [
@@ -104,14 +104,14 @@ export function Brands({ facts, anchor, cat, colors, brands, known, rows, isDefa
     <ActionSection id="brands" kicker={tr("Brand scorecard · Innisfree vs the main rival brands", "브랜드 스코어카드 · Innisfree vs 주요 경쟁 브랜드")} title={title}
       note={isDefault ? tr("Opens on the main brands with the most top-100 places in Innisfree's categories (3 Korean, 1 Indian, 1 global). Change the set below; the brand names stay pinned at the top as you scroll the table.", "기본값: Innisfree 카테고리에서 상위 100위 제품 수가 가장 많은 주요 브랜드 (K-뷰티 3, 인도 1, 글로벌 1). 아래에서 변경 가능, 표를 내려도 브랜드 이름은 위에 고정.") : tr("Your brand set. The brand names stay pinned at the top as you scroll the table.", "직접 고른 브랜드. 표를 내려도 브랜드 이름은 위에 고정.")}>
       <Card className="mb-4 px-4 py-3">
-        <div className="mb-2 flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-muted">
+        <div className="mb-2 flex items-center justify-between gap-2 text-[13px] font-medium text-muted">
           <span>{tr("Brands compared · up to 6, Innisfree always included", "비교 브랜드 · 최대 6개, Innisfree 항상 포함")}</span>
           {!isDefault && <button onClick={onReset} className="normal-case tracking-normal text-ink-2 underline decoration-line-2 underline-offset-2 hover:text-ink">{tr("Back to the default brands", "기본 브랜드로 되돌리기")}</button>}
         </div>
         <BrandPicker focus={focus} all={all} selected={brands} colors={colors} onToggle={onToggle} max={6} />
       </Card>
       <CompareGrid cols={cols} items={facts} criteria={criteria} extra={extra} groups={GROUPS()} colors={facts.map((f) => colors[f.brand])} labelWidth={160} />
-      <p className="mt-2 text-[11.5px] text-muted">{tr("Shelf, rating and paid figures are from today’s top-100 listings; prices from each brand’s full Nykaa range where tracked. Hover a row name for its definition.", "랭킹·평점·광고 수치는 오늘 상위 100위 제품 기준, 가격은 추적 브랜드의 Nykaa 전체 라인업 기준. 행 이름에 마우스를 올리면 정의 표시.")}</p>
+      <p className="mt-2 text-[12.5px] text-muted">{tr("Shelf, rating and paid figures are from today’s top-100 listings; prices from each brand’s full Nykaa range where tracked. Hover a row name for its definition.", "랭킹·평점·광고 수치는 오늘 상위 100위 제품 기준, 가격은 추적 브랜드의 Nykaa 전체 라인업 기준. 행 이름에 마우스를 올리면 정의 표시.")}</p>
     </ActionSection>
   );
 }
@@ -158,17 +158,17 @@ export function WhereCompete({ anchor, rows, catalog, colors, brands, onPickCat 
       {un.length > 0 && (
         <Card className="px-4 py-3.5">
           <ul className="space-y-1.5">{un.map((l) => (
-            <li key={l.c}><button onClick={() => onPickCat(l.c)} className="w-full text-left text-[13.5px] leading-snug hover:underline"><b className="font-medium">{CATEGORY_LABEL[l.c]}</b> <span className="text-ink-2">· {G[2].line(l)}</span></button></li>))}</ul>
+            <li key={l.c}><button onClick={() => onPickCat(l.c)} className="w-full text-left text-[14.5px] leading-snug hover:underline"><b className="font-medium">{CATEGORY_LABEL[l.c]}</b> <span className="text-ink-2">· {G[2].line(l)}</span></button></li>))}</ul>
         </Card>
       )}
       <details className="mt-3">
-        <summary className="cursor-pointer text-[13px] font-medium text-accent-strong">{tr(`Every category: ${rest.map((g) => `${g.t.toLowerCase()} (${n(g.k).length})`).join(", ")}, and the full grid`, `전체 카테고리: ${rest.map((g) => `${g.t} (${n(g.k).length})`).join(", ")}, 전체 표`)}</summary>
+        <summary className="cursor-pointer text-[14px] font-medium text-accent-strong">{tr(`Every category: ${rest.map((g) => `${g.t.toLowerCase()} (${n(g.k).length})`).join(", ")}, and the full grid`, `전체 카테고리: ${rest.map((g) => `${g.t} (${n(g.k).length})`).join(", ")}, 전체 표`)}</summary>
         <div className="mt-3 grid items-start gap-3 md:grid-cols-2">
           {rest.map((g) => (
             <Card key={g.k} className="px-4 py-3.5">
-              <div className="flex items-center justify-between gap-2"><span className="text-[13.5px] font-semibold">{g.t}</span><span className={`rounded-full px-2 py-0.5 text-[11.5px] font-semibold tabular ${g.tone}`}>{n(g.k).length}</span></div>
+              <div className="flex items-center justify-between gap-2"><span className="text-[14.5px] font-semibold">{g.t}</span><span className={`rounded-full px-2 py-0.5 text-[12.5px] font-semibold tabular ${g.tone}`}>{n(g.k).length}</span></div>
               <ul className="mt-2 space-y-1.5">{n(g.k).map((l) => (
-                <li key={l.c}><button onClick={() => onPickCat(l.c)} className="w-full text-left text-[13px] leading-snug hover:underline"><b className="font-medium">{CATEGORY_LABEL[l.c]}</b> <span className="text-ink-2">· {g.line(l)}</span></button></li>))}</ul>
+                <li key={l.c}><button onClick={() => onPickCat(l.c)} className="w-full text-left text-[14px] leading-snug hover:underline"><b className="font-medium">{CATEGORY_LABEL[l.c]}</b> <span className="text-ink-2">· {g.line(l)}</span></button></li>))}</ul>
             </Card>))}
         </div>
         <div className="mt-3"><PresenceMatrix shelf={rows} catalog={catalog} anchor={anchor} brands={brands} colors={colors} onPick={onPickCat} categories={cats} /></div>
@@ -185,15 +185,15 @@ export function HeadToHead({ anchor, uspBy, comps, colors, onPick }: {
   if (!comps.length) return null;
   return (
     <details className="mt-4 rounded-2xl bg-surface px-4 py-3 shadow-card ring-1 ring-line">
-      <summary className="cursor-pointer text-[13px] font-semibold text-ink">{tr(`Every analysed pairing: ${comps.length} ${anchor} heroes and the rival products set against them`, `분석된 모든 짝: ${anchor} 히어로 ${comps.length}개와 맞붙인 경쟁 제품`)} <span className="font-normal text-muted">{tr("· click one to compare it below", "· 누르면 아래에서 비교")}</span></summary>
+      <summary className="cursor-pointer text-[14px] font-semibold text-ink">{tr(`Every analysed pairing: ${comps.length} ${anchor} heroes and the rival products set against them`, `분석된 모든 짝: ${anchor} 히어로 ${comps.length}개와 맞붙인 경쟁 제품`)} <span className="font-normal text-muted">{tr("· click one to compare it below", "· 누르면 아래에서 비교")}</span></summary>
       <div className="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {comps.map((g) => (
           <button key={g.anchor_product_id} onClick={() => onPick(shelfCat(g.category), g.anchor_product_id)} className="rounded-xl px-3 py-2.5 text-left ring-1 ring-line transition hover:bg-page hover:ring-brand">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">{CATEGORY_LABEL[shelfCat(g.category)]}</div>
-            <div className="mt-0.5 text-[12.5px] font-semibold leading-snug">{shortTitle(g.anchor_name, anchor)}</div>
+            <div className="text-[13px] font-medium text-muted">{CATEGORY_LABEL[shelfCat(g.category)]}</div>
+            <div className="mt-0.5 text-[13.5px] font-semibold leading-snug">{shortTitle(g.anchor_name, anchor)}</div>
             <ul className="mt-1.5 space-y-1">{g.products.filter((id) => id !== g.anchor_product_id).map((id) => { const p = uspBy.get(id); if (!p) return null;
               const benefit = [...p.analysis.key_benefits].sort((x, y) => y.emphasis - x.emphasis)[0]?.benefit;
-              return <li key={id} className="text-[12px] leading-snug"><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: colors[p.brand] ?? "#8a8880" }} /><b className="font-medium">{p.brand}</b> {shortTitle(p.name, p.brand)}{benefit && <span className="block pl-3 text-[11.5px] text-ink-2">{tr("Leads on", "대표 효능")}: {tx(benefit)}</span>}</li>; })}</ul>
+              return <li key={id} className="text-[13px] leading-snug"><span className="mr-1 inline-block h-2 w-2 rounded-full" style={{ background: colors[p.brand] ?? "#8a8880" }} /><b className="font-medium">{p.brand}</b> {shortTitle(p.name, p.brand)}{benefit && <span className="block pl-3 text-[12.5px] text-ink-2">{tr("Leads on", "대표 효능")}: {tx(benefit)}</span>}</li>; })}</ul>
           </button>
         ))}
       </div>
@@ -222,9 +222,9 @@ export function PriceBasket({ facts, anchor }: { facts: BrandFacts[]; anchor: st
   return (
     <ActionSection id="basket" kicker={tr("Price · like for like, on MRP", "가격 · 정가 기준 동일 조건 비교")} title={title} note={tr(`What the scorecard's core basket is made of: median full-size MRP in each core category (${basketLabel()}). "×" compares with Innisfree on the categories both sell; click a price for how it was built.`, `스코어카드 핵심 바스켓의 구성: 핵심 카테고리별 정규 용량 정가 중앙값 (${basketLabel()}). "×" = 둘 다 판매하는 카테고리에서 Innisfree 대비 값, 가격을 누르면 계산 방법 표시.`)}>
       <Card className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-[12.5px] tabular">
+        <table className="w-full min-w-[640px] text-[13.5px] tabular">
           <thead>
-            <tr className="border-b border-line text-left text-[11px] uppercase tracking-[0.08em] text-muted">
+            <tr className="border-b border-line text-left text-[13px] text-muted">
               <th className="px-4 py-2.5 font-semibold">{tr("Brand", "브랜드")}</th>
               {PRICE_BASKET.map((c) => <th key={c} className="px-3 py-2.5 font-semibold">{CATEGORY_LABEL[c]}</th>)}
             </tr>
@@ -235,15 +235,15 @@ export function PriceBasket({ facts, anchor }: { facts: BrandFacts[]; anchor: st
                 <td className="px-4 py-2 font-medium">{f.brand}</td>
                 {PRICE_BASKET.map((c) => { const v = f.basket.byCategory[c]; const av = a?.basket.byCategory[c]; return (
                   <td key={c} className="px-3 py-2">{v ? <button onClick={() => open(cellDetail(f, c))} className="text-left hover:underline">
-                    <b>{inr(v.price)}</b>{av && f.brand !== anchor && <span className={`ml-1 text-[10.5px] ${v.price > av.price * 1.05 ? "text-bad" : v.price < av.price * 0.95 ? "text-good" : "text-muted"}`}>{(v.price / av.price).toFixed(2)}×</span>}
-                    {v.perHundred ? <span className="block text-[10.5px] text-muted">₹{Math.round(v.perHundred).toLocaleString("en-IN")}/100 ml</span> : null}</button> : <Missing>{gap(f)}</Missing>}</td>
+                    <b>{inr(v.price)}</b>{av && f.brand !== anchor && <span className={`ml-1 text-[11.5px] ${v.price > av.price * 1.05 ? "text-bad" : v.price < av.price * 0.95 ? "text-good" : "text-muted"}`}>{(v.price / av.price).toFixed(2)}×</span>}
+                    {v.perHundred ? <span className="block text-[11.5px] text-muted">₹{Math.round(v.perHundred).toLocaleString("en-IN")}/100 ml</span> : null}</button> : <Missing>{gap(f)}</Missing>}</td>
                 ); })}
               </tr>
             ))}
           </tbody>
         </table>
       </Card>
-      <p className="mt-2 text-[11.5px] text-muted">{tr("“Not sold”: the brand has no full-size product in that category on Nykaa. “Crawl pending”: brands outside the 22 tracked K-beauty brands are priced from today’s top 100 until the weekly catalogue run (first run 12 Oct) collects their full range. Green/red ×: cheaper/dearer than Innisfree.", "“미판매”: 해당 카테고리에 Nykaa 정규 용량 제품 없음. “수집 대기”: 추적 중인 K-뷰티 22개 브랜드 외 브랜드는 주간 카탈로그 수집(첫 수집 10월 12일)이 전체 라인업을 모을 때까지 오늘 상위 100위 가격 사용. 초록/빨강 ×: Innisfree보다 저렴/비쌈.")}</p>
+      <p className="mt-2 text-[12.5px] text-muted">{tr("“Not sold”: the brand has no full-size product in that category on Nykaa. “Crawl pending”: brands outside the 22 tracked K-beauty brands are priced from today’s top 100 until the weekly catalogue run (first run 12 Oct) collects their full range. Green/red ×: cheaper/dearer than Innisfree.", "“미판매”: 해당 카테고리에 Nykaa 정규 용량 제품 없음. “수집 대기”: 추적 중인 K-뷰티 22개 브랜드 외 브랜드는 주간 카탈로그 수집(첫 수집 10월 12일)이 전체 라인업을 모을 때까지 오늘 상위 100위 가격 사용. 초록/빨강 ×: Innisfree보다 저렴/비쌈.")}</p>
     </ActionSection>
   );
 }

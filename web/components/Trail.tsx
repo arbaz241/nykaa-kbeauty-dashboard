@@ -19,7 +19,7 @@ export default function TrailBar({ trail }: { trail: TrailT | null }) {
   if (!trail || trail.crumbs.length < 2) return <div className="h-7" />;
   const prev = trail.crumbs[trail.crumbs.length - 2];
   return (
-    <nav aria-label={tr("You came from", "이동 경로")} className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px]">
+    <nav aria-label={tr("You came from", "이동 경로")} className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[14px]">
       <button type="button" onClick={() => (window.history.length > 1 ? router.back() : router.push(prev.href))}
         className="mr-1 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium text-accent-strong ring-1 ring-line hover:bg-sunken">
         <span aria-hidden>←</span>{tr("Back", "뒤로")}

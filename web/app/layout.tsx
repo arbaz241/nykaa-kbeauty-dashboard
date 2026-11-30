@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Inter_Tight } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
-const display = Inter_Tight({ variable: "--font-display-face", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
+// v5 (owner 29 Nov 2026: "cleaner, minimalist … still nice and easy to navigate"): one family, Inter, with its
+// optical-size axis, so titles and big numbers draw in Inter Display (tighter, sharper) and text in Inter.
+// Self-hosted by Next at build time, so pages make no extra requests.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap", axes: ["opsz"] });
 
 export const metadata: Metadata = {
   title: "Nykaa Market Intelligence",
@@ -14,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} h-full antialiased`}>
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       {/* Korean font, split by unicode range so a page only downloads the Hangul it shows (public/fonts/pretendard) */}
       {/* eslint-disable-next-line @next/next/no-css-tags -- a static file in public/, not a module */}
       <head><link rel="stylesheet" href="/fonts/pretendard/pretendard.css" /></head>

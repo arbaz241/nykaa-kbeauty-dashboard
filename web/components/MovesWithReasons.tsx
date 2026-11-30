@@ -41,7 +41,7 @@ export default function MovesWithReasons() {
     return { up, down };
   }, [win, flow, scope, tiers, ix, events.data, runs, offers.data, dims]);
 
-  if (!m.ready || !win) return <div className="skeleton mt-8 h-48 rounded-[16px]" />;
+  if (!m.ready || !win) return <div className="skeleton mt-8 h-48 rounded-xl" />;
   const explained = [...moves.up, ...moves.down].filter((x) => x.why.length).length;
   const total = moves.up.length + moves.down.length;
 
@@ -62,17 +62,17 @@ export default function MovesWithReasons() {
   const row = (x: { r: FlowRow; d: number; why: Reason[] }) => (
     <li key={`${x.r.subcategory}|${x.r.product_id}`} className="grid grid-cols-1 gap-2 py-2.5 md:grid-cols-[minmax(0,1.3fr)_120px_110px_minmax(0,1.6fr)] md:items-center">
       <div className="min-w-0">
-        <button onClick={() => open({ product_id: x.r.product_id, name: x.r.name, brand: x.r.brand, url: x.r.url })} className="max-w-full truncate text-left text-[13px] underline decoration-line-2 underline-offset-2 hover:decoration-ink">
+        <button onClick={() => open({ product_id: x.r.product_id, name: x.r.name, brand: x.r.brand, url: x.r.url })} className="max-w-full truncate text-left text-[14px] underline decoration-line-2 underline-offset-2 hover:decoration-ink">
           <b className="font-medium">{x.r.brand}</b> {shortName(x.r.name, x.r.brand)}
         </button>
-        <div className="mt-0.5 flex items-center gap-1.5 text-[11.5px] text-muted"><span className="h-2 w-2 rounded-full" style={{ background: ORIGIN_COLOR[x.r.origin]?.fill }} />{ORIGIN_LABEL[x.r.origin]} · {CATEGORY_LABEL[x.r.subcategory]}</div>
+        <div className="mt-0.5 flex items-center gap-1.5 text-[12.5px] text-muted"><span className="h-2 w-2 rounded-full" style={{ background: ORIGIN_COLOR[x.r.origin]?.fill }} />{ORIGIN_LABEL[x.r.origin]} · {CATEGORY_LABEL[x.r.subcategory]}</div>
       </div>
       {spark(x.r)}
-      <div className="tabular text-[12.5px] text-ink-2">#{x.r.rankStart} → <b className="text-ink">#{x.r.rankEnd}</b> <span className={`ml-1 font-semibold ${x.d > 0 ? "text-good" : "text-bad"}`}>{x.d > 0 ? "▲" : "▼"}{Math.abs(x.d)}</span></div>
+      <div className="tabular text-[13.5px] text-ink-2">#{x.r.rankStart} → <b className="text-ink">#{x.r.rankEnd}</b> <span className={`ml-1 font-semibold ${x.d > 0 ? "text-good" : "text-bad"}`}>{x.d > 0 ? "▲" : "▼"}{Math.abs(x.d)}</span></div>
       <div className="flex flex-wrap gap-1.5">
         {x.why.length ? x.why.slice(0, 4).map((w, i) => (
-          <span key={i} className="rounded-md px-2 py-0.5 text-[11.5px] leading-snug" style={{ background: `${REASON_COLOR[w.kind]}18`, color: REASON_COLOR[w.kind] }}>{w.text}</span>
-        )) : <span className="text-[11.5px] italic text-muted">{tr("No clear cause on these dates: not a price, offer, stock, ad or event change we can see", "이 기간 보이는 원인 없음: 가격·프로모션·재고·광고·이벤트 변화 없음")}</span>}
+          <span key={i} className="rounded-md px-2 py-0.5 text-[12.5px] leading-snug" style={{ background: `${REASON_COLOR[w.kind]}18`, color: REASON_COLOR[w.kind] }}>{w.text}</span>
+        )) : <span className="text-[12.5px] italic text-muted">{tr("No clear cause on these dates: not a price, offer, stock, ad or event change we can see", "이 기간 보이는 원인 없음: 가격·프로모션·재고·광고·이벤트 변화 없음")}</span>}
       </div>
     </li>
   );
@@ -85,12 +85,12 @@ export default function MovesWithReasons() {
       right={<div className="flex flex-col items-end gap-2"><PeriodBar /><div className="flex gap-1.5"><button className={pill(scope === "set", "sm")} onClick={() => setScope("set")}>{tr("Focus & K-beauty", "주요·K-뷰티")}</button><button className={pill(scope === "all", "sm")} onClick={() => setScope("all")}>{tr("All brands", "전체 브랜드")}</button></div></div>}>
       <div className="grid gap-3">
         <Card className="px-5 py-3">
-          <div className="pt-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-good">{tr("Climbed", "상승")}</div>
-          <ul className="divide-y divide-line/60">{moves.up.length ? moves.up.map(row) : <li className="py-2 text-[12.5px] text-muted">{tr("No listing climbed 5+ places in this period.", "이 기간 5계단 이상 오른 제품 없음.")}</li>}</ul>
+          <div className="pt-1 text-[13px] font-medium text-good">{tr("Climbed", "상승")}</div>
+          <ul className="divide-y divide-line/60">{moves.up.length ? moves.up.map(row) : <li className="py-2 text-[13.5px] text-muted">{tr("No listing climbed 5+ places in this period.", "이 기간 5계단 이상 오른 제품 없음.")}</li>}</ul>
         </Card>
         <Card className="px-5 py-3">
-          <div className="pt-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-bad">{tr("Slipped", "하락")}</div>
-          <ul className="divide-y divide-line/60">{moves.down.length ? moves.down.map(row) : <li className="py-2 text-[12.5px] text-muted">{tr("No listing slipped 5+ places in this period.", "이 기간 5계단 이상 내린 제품 없음.")}</li>}</ul>
+          <div className="pt-1 text-[13px] font-medium text-bad">{tr("Slipped", "하락")}</div>
+          <ul className="divide-y divide-line/60">{moves.down.length ? moves.down.map(row) : <li className="py-2 text-[13.5px] text-muted">{tr("No listing slipped 5+ places in this period.", "이 기간 5계단 이상 내린 제품 없음.")}</li>}</ul>
         </Card>
       </div>
     </ActionSection>

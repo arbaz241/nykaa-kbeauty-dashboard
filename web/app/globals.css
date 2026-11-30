@@ -1,85 +1,160 @@
 @import "tailwindcss";
 
-/* Nykaa Market Intelligence design system (redesign v2).
- * Editorial consulting-grade look: clean white, deep forest green, ONE blue accent (owner: white, not warm paper, 12 Oct). Fonts stay Inter + Inter Tight.
- * Utilities read these as bg-surface, text-ink-2, border-line, bg-brand, bg-accent ...
+/* Nykaa Market Intelligence design system, v5 (owner 29 Nov 2026: "cleaner, minimalist … nice and easy to navigate,
+ * immersive"; references Linear, Particl, Stripe). Quiet chrome so the data carries the colour: one family (Inter,
+ * Display cut for titles and big numbers), near-black ink, hairline edges, an emerald brand, a fine dot grid as the
+ * only decoration. v4 kept: the light side menu grouped by job, rose/sky/sun for state only. Owner rules kept: white
+ * background (12 Oct), the four origin colours, green as the brand.
+ * Utilities read these as bg-surface, text-ink-2, border-line, bg-brand, bg-rose-soft ...
  * Components never use raw hex for UI chrome; data series may (lib/brands.ts SLOT_COLORS). */
 @theme {
   /* surfaces */
   --color-page: #ffffff;
   --color-surface: #ffffff;
-  --color-sunken: #f2f4f3;
-  --color-hero: #f7f9f8;
+  --color-sunken: #f4f6f5;
+  --color-hero: #f8faf9;
   /* text, four levels: ink, ink-2 (supporting), muted (metadata, AA on page and surface), faint (disabled only) */
-  --color-ink: #14201a;
-  --color-ink-2: #3d4a43;
-  --color-muted: #5f6b64;
-  --color-faint: #98a09b;
+  --color-ink: #0b1310;
+  --color-ink-2: #3a4540;
+  --color-muted: #5f6a65;
+  --color-faint: #a3aca8;
   /* edges */
-  --color-line: #e3e7e5;
-  --color-line-2: #ccd3cf;
-  /* brand: deep forest green carries the editorial weight (callouts, primary buttons, active states, the anchor brand) */
-  --color-brand: #0e3b2e;
-  --color-brand-2: #17503f;
-  --color-on-brand: #f5f8f6;
-  --color-on-brand-muted: #b9cdc4;
-  /* accent: the single blue. Fill = pale blue behind dark text; strong = links, focus rings, blue text on white (AA) */
-  --color-accent: #a9c8ff;
-  --color-accent-soft: #e4eeff;
-  --color-accent-strong: #2456c9;
-  /* meaning */
-  --color-good: #1b7f4b;
-  --color-good-soft: #e1f2e8;
-  --color-bad: #b8382e;
-  --color-bad-soft: #f8e4e1;
+  --color-line: #e9edeb;
+  --color-line-2: #d3dad6;
+  /* brand: emerald forest (active states, primary buttons, the anchor brand) */
+  --color-brand: #0f5a42;
+  --color-brand-2: #12704f;
+  --color-brand-soft: #e6f4ed;
+  --color-on-brand: #f5faf7;
+  --color-on-brand-muted: #b9d6c8;
+  /* kept for older code; the v4 menu is light */
+  --color-rail: #0b2a20;
+  --color-rail-2: #12382b;
+  --color-on-rail: #e9f1ec;
+  --color-on-rail-muted: #93ad9f;
+  /* blue: links, "new" badges, focus rings. Fill = pale blue behind dark text; strong = blue text on white (AA) */
+  --color-accent: #b9cffc;
+  --color-accent-soft: #ebf1ff;
+  --color-accent-strong: #2a5fd8;
+  /* rose: the lively accent (active tab marker, chapter numbers, highlights). Strong = text on white (AA) */
+  --color-rose: #e0457f;
+  --color-rose-soft: #fdedf3;
+  --color-rose-strong: #b8245d;
+  /* sun: warm highlight for sponsored slots and offers */
+  --color-sun: #f4b63a;
+  --color-sun-soft: #fff5dc;
+  /* mint: highlights and the key-finding panel. Fill only, never text on white */
+  --color-tea: #d5ece0;
+  --color-tea-soft: #f3faf6;
+  /* meaning: up = green, down = orange (told apart by lightness too) */
+  --color-good: #138049;
+  --color-good-soft: #e1f5e9;
+  --color-bad: #c2410c;
+  --color-bad-soft: #fdeee3;
   --color-warn: #96610f;
   --color-warn-soft: #f8ecd2;
 
-  /* Korean letters fall through to Pretendard (public/fonts/pretendard, loaded in pieces by unicode range), drawn to sit with Inter */
+  /* Korean letters fall through to Pretendard (public/fonts/pretendard, loaded in pieces by unicode range) */
   --font-sans: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-display-face), var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
+  /* no serif since v4: older code that still says font-serif gets the display face */
+  --font-serif: var(--font-inter), "Pretendard Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 16px;
-  --radius-inner: 12px;
-  --shadow-card: 0 1px 2px rgba(20, 32, 26, 0.04);
-  --shadow-lift: 0 14px 34px -14px rgba(20, 32, 26, 0.22), 0 2px 6px rgba(20, 32, 26, 0.05);
-  --shadow-pop: 0 18px 44px -12px rgba(20, 32, 26, 0.24), 0 2px 8px rgba(20, 32, 26, 0.06);
+  --radius-card: 14px;
+  --radius-inner: 8px;
+  --shadow-card: 0 1px 2px rgba(11, 19, 16, 0.04), 0 0 0 1px rgba(11, 19, 16, 0.02);
+  --shadow-lift: 0 8px 24px -12px rgba(15, 26, 20, 0.18), 0 1px 3px rgba(15, 26, 20, 0.05);
+  --shadow-pop: 0 24px 48px -16px rgba(15, 26, 20, 0.28), 0 2px 8px rgba(15, 26, 20, 0.08);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-html { background: var(--color-page); color: var(--color-ink); -webkit-font-smoothing: antialiased; scroll-padding-top: 128px; }
-body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss01"; }
-h1 { text-wrap: balance; }
-h2, h3, p { text-wrap: pretty; }
+html { background: var(--color-page); color: var(--color-ink); -webkit-font-smoothing: antialiased; scroll-padding-top: 112px; }
+body { font-family: var(--font-sans); font-feature-settings: "cv11", "ss03"; font-optical-sizing: auto; }
+:lang(ko) .font-serif { font-weight: 650; letter-spacing: -0.01em; }
+h1, h2 { text-wrap: balance; letter-spacing: -0.025em; }
+/* titles and big numbers: Inter's Display cut (optical size follows the font size), semibold, tight */
+h1, h2, .display { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 600; }
+h1 { letter-spacing: -0.035em; }
+:lang(ko) :is(h1, h2, .display) { font-family: var(--font-sans); }
+h3, p { text-wrap: pretty; }
 .tabular { font-variant-numeric: tabular-nums; }
 /* Korean breaks between words, never inside one; very long English names may still wrap */
 :lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
-/* small caps-style eyebrows: Hangul has no case, so the wide Latin letter-spacing only pulls the syllables apart */
-:lang(ko) .uppercase { letter-spacing: 0.02em; }
 ::selection { background: var(--color-brand); color: #fff; }
 
 /* One focus language everywhere: blue ring, never removed. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-accent-strong); outline-offset: 2px; border-radius: 8px;
+  outline: 2px solid var(--color-accent-strong); outline-offset: 2px; border-radius: 6px;
 }
 
-/* Page grid: content sits in the centre column (max 1272px, 24px gutters); a hero band (.bleed) spans all three. */
-.page-grid { display: grid; grid-template-columns: minmax(24px, 1fr) minmax(0, 1272px) minmax(24px, 1fr); }
+/* The search box's field sits inside its own framed panel: no second ring. */
+[cmdk-input]:focus-visible { outline: none; }
+
+/* App frame: a fixed side menu on wide screens, the page to its right. */
+.app { min-height: 100vh; }
+@media (min-width: 1024px) { .app { padding-left: 240px; } }
+.rail { background: var(--color-hero); border-right: 1px solid var(--color-line); }
+.rail-link { position: relative; }
+
+/* Page grid: content sits in the centre column (max 1280px, 32px gutters); a header band (.bleed) spans all three. */
+.page-grid { display: grid; grid-template-columns: minmax(20px, 1fr) minmax(0, 1280px) minmax(20px, 1fr); }
+@media (min-width: 768px) { .page-grid { grid-template-columns: minmax(32px, 1fr) minmax(0, 1280px) minmax(32px, 1fr); } }
 .page-grid > * { grid-column: 2; min-width: 0; }
 .page-grid > .bleed { grid-column: 1 / -1; }
-.page-grid > :first-child:not(.bleed) { margin-top: 32px; }
+.page-grid > :first-child:not(.bleed) { margin-top: 28px; }
+
+/* Page header (v5): white, with a fine dot grid that fades in from the right, a measured-paper texture for a data
+ * site and the one decorative moment per page (the v4 colour glow read as decoration). */
+.page-head { position: relative; overflow: hidden; }
+.page-head::after { content: ""; position: absolute; inset: 0 0 0 auto; width: min(760px, 62%); pointer-events: none;
+  background-image: radial-gradient(rgba(15, 90, 66, 0.30) 1.1px, transparent 1.4px); background-size: 16px 16px;
+  -webkit-mask-image: radial-gradient(120% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  mask-image: radial-gradient(130% 120% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%); }
+.page-head > * { position: relative; z-index: 1; }
+
+/* Section number: SectionNav writes the same number the tab strip shows (kept off when there is no strip). */
+.chapter-no:not([data-n]) { display: none; }
+.chapter-no::before { content: attr(data-n); }
+
+/* Reading progress under the top bar (browsers without scroll timelines show nothing). */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .progress { display: block; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--color-brand); transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll(root); }
+}
 
 /* Motion: fast, transform + opacity only, off for reduced-motion users. */
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes shimmer { to { background-position: -200% 0; } }
-.rise { animation: rise 260ms var(--ease-out) both; }
-.lift { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
-.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 220ms var(--ease-out) both; }
+.lift { transition: border-color 160ms, box-shadow 200ms var(--ease-out); }
+.lift:hover { box-shadow: var(--shadow-lift); }
 .press:active { transform: scale(0.97); }
-.skeleton { background: linear-gradient(90deg, var(--color-sunken) 25%, #f6f4ef 50%, var(--color-sunken) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(27, 127, 75, 0.45); } 70%, 100% { box-shadow: 0 0 0 6px rgba(27, 127, 75, 0); } }
+.live-dot { animation: live 2.4s ease-out infinite; }
+.skeleton { background: linear-gradient(90deg, var(--color-sunken) 25%, #fafbfa 50%, var(--color-sunken) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.cmdk-overlay { animation: fade 140ms ease-out both; }
+.cmdk-panel { animation: pop 180ms var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
-  .rise, .skeleton { animation: none; }
+  .progress { display: none; }
+  .rise, .skeleton, .live-dot, .cmdk-overlay, .cmdk-panel { animation: none; }
   .lift, .press { transition: none; }
-  .lift:hover { transform: none; }
   html { scroll-behavior: auto; }
+}
+
+/* The first section sits right under the tab strip: no rule above it, less air. */
+[data-section-nav] + section { margin-top: 24px; border-top: 0; padding-top: 8px; }
+
+/* Key finding panel: a pale mint surface, nothing else. */
+.verdict { position: relative; }
+
+/* Tables: quiet header row, hairline rows, a soft mint highlight under the pointer (utilities on a row still win). */
+thead th { background: var(--color-surface); font-weight: 500; color: var(--color-muted); box-shadow: inset 0 -1px 0 var(--color-line); }
+thead tr:first-child th:first-child { border-top-left-radius: 11px; }
+thead tr:first-child th:last-child { border-top-right-radius: 11px; }
+@layer base {
+  tbody tr { transition: background-color 120ms; }
+  tbody tr:hover { background: #f6f9f7; }
 }

@@ -16,9 +16,9 @@ export function Mrp({ p }: { p: ProductFacts }) {
   const off = p.discount && p.discount >= 1 ? Math.round(p.discount) : 0;
   return (
     <div className="tabular">
-      <div className="text-[15px] font-semibold">{inr(p.mrp ?? p.price)}<span className="ml-1 text-[10.5px] font-normal text-muted">{p.mrp ? tr("MRP", "정가") : tr("price", "가격")}</span></div>
-      <div className="text-[11.5px] text-ink-2">{off ? <>{tr("sells at", "판매가")} {inr(p.price)} · <span className="text-good">{tr(`${off}% off`, `${off}% 할인`)}</span></> : tr("no discount today", "오늘 할인 없음")}</div>
-      {p.priceNote && <div className="text-[11px] text-muted">{p.priceNote}</div>}
+      <div className="text-[16px] font-semibold">{inr(p.mrp ?? p.price)}<span className="ml-1 text-[11.5px] font-normal text-muted">{p.mrp ? tr("MRP", "정가") : tr("price", "가격")}</span></div>
+      <div className="text-[12.5px] text-ink-2">{off ? <>{tr("sells at", "판매가")} {inr(p.price)} · <span className="text-good">{tr(`${off}% off`, `${off}% 할인`)}</span></> : tr("no discount today", "오늘 할인 없음")}</div>
+      {p.priceNote && <div className="text-[12px] text-muted">{p.priceNote}</div>}
     </div>
   );
 }
@@ -28,11 +28,11 @@ function sizesDetail(p: ProductFacts, std: number | null, perSheet = false) {
     kicker: tr(`${p.brand} · sizes and prices`, `${p.brand} · 용량과 가격`), title: shortTitle(p.name, p.brand),
     body: (<>
       {p.sizes.length ? (
-        <table className="w-full text-left text-[12.5px] tabular">
-          <thead><tr className="border-b border-line text-[11px] uppercase tracking-[0.08em] text-muted"><th className="py-1.5 font-semibold">{tr("Size", "용량")}</th><th className="font-semibold">{tr("MRP", "정가")}</th><th className="font-semibold">{tr("Per 100 ml/g", "100 ml/g당")}</th><th className="font-semibold">{tr("Sells at", "판매가")}</th></tr></thead>
+        <table className="w-full text-left text-[13.5px] tabular">
+          <thead><tr className="border-b border-line text-[13px] text-muted"><th className="py-1.5 font-semibold">{tr("Size", "용량")}</th><th className="font-semibold">{tr("MRP", "정가")}</th><th className="font-semibold">{tr("Per 100 ml/g", "100 ml/g당")}</th><th className="font-semibold">{tr("Sells at", "판매가")}</th></tr></thead>
           <tbody>{p.sizes.map((s) => (
             <tr key={s.pack + s.mrp} className={`border-b border-line last:border-0 ${p.sizeUsed && s.ml === p.sizeUsed.ml ? "font-semibold" : ""}`}>
-              <td className="py-1.5">{s.pack}{s.ml !== null && s.ml < 15 ? <span className="ml-1 text-[11px] font-normal text-muted">{tr("mini", "미니")}</span> : null}</td>
+              <td className="py-1.5">{s.pack}{s.ml !== null && s.ml < 15 ? <span className="ml-1 text-[12px] font-normal text-muted">{tr("mini", "미니")}</span> : null}</td>
               <td>{inr(s.mrp)}</td><td>{s.ml && s.mrp ? r100((s.mrp / s.ml) * 100) : <Missing>{tr("size unclear", "용량 불명")}</Missing>}</td><td>{s.price ? inr(s.price) : <Missing>{tr("not listed", "표시 없음")}</Missing>}</td>
             </tr>))}</tbody>
         </table>
@@ -65,7 +65,7 @@ export function pricePart({ products, bench, std, cat, leaderName }: { products:
   ];
   const extra: ExtraRow<ProductFacts>[] = [
     { key: "more", after: "vslead", label: tr("Sizes and offer", "용량·프로모션"), render: (p) => (
-      <div className="space-y-1 text-[12px]">
+      <div className="space-y-1 text-[13px]">
         <Opens detail={sizesDetail(p, std, perSheet)}><span className="text-ink-2">{p.sizes.length > 1 ? tr(`${p.sizes.length} sizes`, `용량 ${p.sizes.length}종`) : p.sizes[0] ? tr(`1 size (${p.sizes[0].pack})`, `용량 1종 (${p.sizes[0].pack})`) : tr("Size not listed", "용량 표시 없음")}</span></Opens>
         <div className="leading-snug">{p.offer ? <Opens detail={{ kicker: tr(`${p.brand} · offer on the listing`, `${p.brand} · 상품 프로모션`), title: shortTitle(p.name, p.brand), body: <p>{p.offer}</p> }}><span className="text-good">{tr("Offer on listing", "프로모션 있음")}</span></Opens> : <span className="text-muted">{tr("No offer", "프로모션 없음")}</span>}</div>
       </div>) },

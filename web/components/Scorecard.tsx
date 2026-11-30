@@ -38,9 +38,9 @@ const GROUPS: Group[] = [
   ]},
 ];
 
-function Sub({ children }: { children: React.ReactNode }) { return <span className="ml-2 text-[12px] font-normal text-muted">{children}</span>; }
+function Sub({ children }: { children: React.ReactNode }) { return <span className="ml-2 text-[13px] font-normal text-muted">{children}</span>; }
 function Delta({ v }: { v: number | null }) {
-  if (v === null) return <span className="text-[12px] text-muted">–</span>;
+  if (v === null) return <span className="text-[13px] text-muted">–</span>;
   return <b className={v > 0.02 ? "text-good" : v < -0.02 ? "text-bad" : "text-ink-2"}>{v > 0 ? "▲" : v < 0 ? "▼" : ""} {signed(v).replace(/^[+-]/, "")}</b>;
 }
 
@@ -54,13 +54,13 @@ export default function Scorecard({ scores, colors }: { scores: BrandScore[]; co
           {scores.map((s) => (
             <div key={s.brand} className="px-5 py-4">
               <div className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-full" style={{ background: colors[s.brand] }} /><span className="font-display text-[16px] font-semibold tracking-tight">{s.brand}</span></div>
-              <div className="mt-1 text-[12px] text-muted">{ORIGIN_LABEL[s.origin]}{s.madeIn ? ` · Made in ${s.madeIn}` : ""}{s.kMarketing ? " · sells as Korean" : ""}</div>
+              <div className="mt-1 text-[13px] text-muted">{ORIGIN_LABEL[s.origin]}{s.madeIn ? ` · Made in ${s.madeIn}` : ""}{s.kMarketing ? " · sells as Korean" : ""}</div>
             </div>
           ))}
         </div>
         {GROUPS.map((g) => (
           <div key={g.title} className="border-b border-line last:border-0">
-            <div className="px-5 pb-1 pt-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-muted">{g.title}</div>
+            <div className="px-5 pb-1 pt-4 text-[13px] font-medium text-muted">{g.title}</div>
             {g.rows.map((r) => {
               const vals = scores.map(r.value); const present = vals.filter((v): v is number => v !== null);
               const max = present.length ? Math.max(...present.map(Math.abs)) : 0;
@@ -68,16 +68,16 @@ export default function Scorecard({ scores, colors }: { scores: BrandScore[]; co
               return (
                 <div key={r.label} className="grid items-center hover:bg-sunken/60" style={{ gridTemplateColumns: cols }}>
                   <div className="px-5 py-3" title={r.help}>
-                    <div className="text-[13px] text-ink-2">{r.label}</div>
+                    <div className="text-[14px] text-ink-2">{r.label}</div>
                   </div>
                   {scores.map((s, i) => {
                     const v = vals[i]; const isBest = best !== null && v === best;
                     return (
-                      <div key={s.brand} className="px-5 py-3 text-[14px] tabular">
+                      <div key={s.brand} className="px-5 py-3 text-[15px] tabular">
                         {r.label === "12-month trend" ? <Sparkline values={s.spark} color={colors[s.brand]} /> : (
                           <div className="flex items-baseline">
                             {r.show(s)}
-                            {isBest && <span className="ml-2 rounded-full bg-accent px-1.5 py-px text-[10px] font-semibold uppercase tracking-wide text-ink">lead</span>}
+                            {isBest && <span className="ml-2 rounded-full bg-accent px-1.5 py-px text-[13px] font-medium text-ink">lead</span>}
                           </div>
                         )}
                         {r.bar && v !== null && max > 0 && (
