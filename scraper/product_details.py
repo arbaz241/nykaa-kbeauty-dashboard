@@ -112,6 +112,11 @@ def parse_details(resp: dict) -> dict:
     }
 
 
+class DetailsUnavailable(RuntimeError):
+    """The details API answers 403 while Nykaa's pages still load (since 26 Nov 2026): Nykaa closed that address to
+    us, it is not a site-wide block, so callers stop asking it and the rest of the run carries on."""
+
+
 async def fetch_details(page: Page, product_id: str) -> dict:
     url = DETAILS_URL.format(product_id=product_id)
     for attempt in range(6):   # back off on 429 Too Many Requests
@@ -122,7 +127,7 @@ async def fetch_details(page: Page, product_id: str) -> dict:
         log.warning("details 429 for %s; backing off %ss", product_id, 15 * (attempt + 1))
         await asyncio.sleep(15 * (attempt + 1))
     if status == 403 or "Access Denied" in body[:300]:
-        raise BlockedError(f"details API 403 for {product_id}")
+        raise DetailsUnavailable(f"details API 403 for {product_id}")
     if status != 200:
         raise RuntimeError(f"details HTTP {status} for {product_id}: {body[:100]!r}")
     d = json.loads(body)
@@ -151,6 +156,9 @@ async def enrich_details(page: Page, product_ids: list[str], max_products: int |
             resp = await fetch_details(page, pid)
         except BlockedError:
             raise
+        except DetailsUnavailable as e:
+            stats["unavailable"] = str(e); log.error("details API closed, skipping product details: %s", e)
+            break
         except Exception as e:  # noqa: BLE001
             stats["errors"] += 1
             log.warning("details %s failed: %s", pid, e)

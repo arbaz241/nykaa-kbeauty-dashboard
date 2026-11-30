@@ -30,7 +30,7 @@ from playwright.async_api import Page, async_playwright
 from . import config
 from .db import _upsert, connect, fetch_all
 from .nykaa import BlockedError, open_browser
-from .product_details import fetch_details
+from .product_details import DetailsUnavailable, fetch_details
 
 log = logging.getLogger("market")
 
@@ -215,6 +215,9 @@ async def read_offers(page: Page, targets: list[tuple[str, str]]) -> tuple[list[
             resp = await fetch_details(page, pid)
         except BlockedError:
             raise
+        except DetailsUnavailable as e:
+            stats["unavailable"] = str(e); log.error("details API closed, skipping brand offers: %s", e)
+            break
         except Exception as e:  # noqa: BLE001
             stats["errors"] += 1; log.warning("offers for %s (%s) failed: %s", brand, pid, e)
             await asyncio.sleep(config.DETAILS_DELAY_SEC); continue
