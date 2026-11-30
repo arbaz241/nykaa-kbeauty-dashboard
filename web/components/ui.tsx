@@ -32,7 +32,7 @@ export function PageHead({ title, sub, right, eyebrow }: { title: string; sub: R
  *  under the headline. */
 export function Verdict({ eyebrow, children, points, foot }: { eyebrow: React.ReactNode; children: React.ReactNode; points?: React.ReactNode[]; foot?: React.ReactNode }) {
   return (
-    <section className="verdict rise rounded-[18px] bg-tea-soft px-6 py-6 ring-1 ring-tea md:px-8 md:py-8">
+    <section className="verdict rise rounded-[18px] bg-gradient-to-br from-tea-soft via-surface to-surface px-6 py-6 shadow-card ring-1 ring-tea md:px-8 md:py-8">
       <div className="text-[13px] font-medium text-brand-2">{eyebrow}</div>
       <p className="display mt-2 max-w-[80ch] text-[20px] leading-[1.35] tracking-[-0.02em] text-ink md:text-[23px]">{children}</p>
       {!!points?.length && (
@@ -60,7 +60,7 @@ export function Insight({ children }: { children: React.ReactNode }) {
 }
 
 export function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <div className={`rounded-[14px] bg-surface shadow-card ring-1 ring-line ${className}`}>{children}</div>;
+  return <div className={`rounded-[14px] bg-surface shadow-card ring-1 ring-line transition-shadow duration-200 hover:shadow-lift ${className}`}>{children}</div>;
 }
 
 /** Pill toggle used for every filter (categories, keywords, heroes). Selected = forest green. */
