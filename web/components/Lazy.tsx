@@ -9,3 +9,8 @@ export const BarsChart = dynamic(() => import("./charts/BarsChart"), {
   ssr: false,
   loading: () => <div className="skeleton h-[200px] w-full rounded-xl" />,
 });
+
+export const BrandTreemap = dynamic(() => import("./charts/BrandTreemap"), {
+  ssr: false,
+  loading: () => <div className="skeleton h-[300px] w-full rounded-xl" />,
+});

@@ -4,7 +4,7 @@ import MethodNotes, { BUYING_METHOD } from "@/components/MethodNotes";
 import { useMemo, useState } from "react";
 import AuthGate from "@/components/AuthGate";
 import { DetailHead, Missing, Opens, Points, useDetail, type DetailContent } from "@/components/Detail";
-import { GoodToKnow, KCategories, KRanking, KSummary, goodToKnow, useKBeauty, type Good } from "@/components/KBeautyOverview";
+import { GoodToKnow, KCategories, KRanking, KSummary, KVisual, goodToKnow, useKBeauty, type Good } from "@/components/KBeautyOverview";
 import { useOpenProduct } from "@/components/ProductDrawer";
 import { ActionSection, SectionNav, type NavItem } from "@/components/Report";
 import Shell from "@/components/Shell";
@@ -139,6 +139,8 @@ function Analysis() {
         right={<BrandSelect value={anchor} onChange={setPicked} tiers={tiers} all={known} />} />
       <ScopeLine uses={["top100", "followed"]} measure={tr("share of buying in each category's top 100; review growth on the same products, a year apart.", "카테고리 상위 100위 판매 점유율, 동일 제품 리뷰의 전년 대비 성장.")} />
       <SectionNav items={NAV()} />
+
+      <KVisual k={k} anchor={anchor} />
 
       <section id="summary" className="mt-6 scroll-mt-32"><KSummary k={k} anchor={anchor} /></section>
 

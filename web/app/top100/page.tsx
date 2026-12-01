@@ -20,6 +20,7 @@ import { onePerRatingPool } from "@/lib/pools";
 import { dayMonth, josa, tr } from "@/lib/i18n";
 import { ChevronDown } from "lucide-react";
 import { tx } from "@/lib/dict";
+import PlacesGrid from "@/components/PlacesGrid";
 
 type OriginKey = "all" | "kbeauty" | "local" | "global";
 type Badge = "all" | "bestseller" | "new" | "paid";
@@ -175,7 +176,8 @@ function TopPage() {
               return tr(`${by[0].o.title} hold ${by[0].n} of the ${summaryRows.length} places (the ${tiers.focus.length + 1} focus brands hold ${fN})${best ? `; the top K-beauty product is ${best.brand} at #${bestPos}` : "; no K-beauty product ranks"}${anchorPos ? `, and ${set.anchor}'s best is #${anchorPos}` : `, and ${set.anchor} is not in this top 100`}.`,
                 `상위 ${summaryRows.length}개 중 ${by[0].n}개가 ${by[0].o.title} (주요 브랜드 ${tiers.focus.length + 1}곳 ${fN}개)${best ? `. K-뷰티 최고 순위 제품은 ${best.brand} (#${bestPos})` : ". 순위에 든 K-뷰티 제품 없음"}${anchorPos ? `, ${set.anchor} 최고 순위는 #${anchorPos}` : `, ${josa(set.anchor, "은/는")} 이 상위 100위에 없음`}`);
             })()}>
-          <section className="grid gap-4 lg:grid-cols-3">
+          <PlacesGrid rows={base} anchor={set.anchor} onOpen={(r) => open(ref(r))} />
+          <section className="mt-5 grid gap-4 lg:grid-cols-3">
             {ORIGIN_CARDS().map((o) => {
               const g = summaryRows.filter((r) => r.origin === o.key); const s = originSummary(g, summaryRows.length, isSun);
               const anchorHere = o.key === "kbeauty" ? anchorRows.filter((r) => !noAds || !r.is_ad) : [];
