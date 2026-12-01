@@ -27,6 +27,7 @@ import { useUspComparisons, useUspProducts, type UspComparison } from "@/lib/usp
 import { push } from "@/lib/group";
 import { dayMonth, dayMonthYear, tr } from "@/lib/i18n";
 import { ScopeLine } from "@/components/Scope";
+import Faceoff from "@/components/compete/Faceoff";
 
 /** Competitive Analysis: the old USP and Compare tabs as one report (docs/restructure-v2-plan.md), layered in round 2
  *  (docs/competitive-round2-plan.md). Owner 19 Oct 2026: no view switch (few would find it); one page, brand to
@@ -206,6 +207,7 @@ function CompetitivePage() {
           <SectionNav items={NAV()} />
 
           <PartHead id="part-brands" n={1} kind="brands" title={tr("Brand to brand", "브랜드 대 브랜드")} sub={tr(<>Innisfree against up to five main brands, across every category: the scorecard, the categories where they meet, and a like-for-like price basket. It opens on the main brands with the most top-100 places in Innisfree&rsquo;s categories; change them in the scorecard.</>, <>Innisfree vs 주요 브랜드 최대 5곳, 전체 카테고리 기준: 스코어카드, 맞붙는 카테고리, 동일 조건 가격 바스켓. 기본값은 Innisfree 카테고리에서 상위 100위 제품 수가 가장 많은 주요 브랜드, 스코어카드에서 변경 가능.</>)} />
+          <Faceoff facts={bfacts} anchor={anchor} colors={colors} buy={buy} />
           <Brands facts={bfacts} anchor={anchor} cat={cat} colors={colors} brands={brands} known={known} rows={rows} isDefault={!brandOverride} focusSet={[tiers.pinned, ...tiers.focus]} inSet={tiers.inSet} buy={buy} productsOf={productsOf}
             onToggle={toggleBrand} onReset={() => setBrandOverride(null)} />
           <WhereCompete anchor={anchor} rows={rows} catalog={cat0} colors={colors} brands={brands}

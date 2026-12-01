@@ -14,6 +14,8 @@ import { reviewTrend } from "@/lib/profile";
 import { brandGrowth, estNote, fillContext } from "@/lib/fill";
 import { useMarket } from "@/lib/useMarket";
 import { dayMonth, tr } from "@/lib/i18n";
+import { BrandTreemap } from "./Lazy";
+import { HeroFigure } from "./MarketVisuals";
 
 /** K-beauty on Nykaa (owner 21 Oct 2026): the tab is about Korean brands as a whole, not a second comparison page.
  *  How big K-beauty is, where it sells, which Korean brand leads each category, then every Korean brand in one list.
@@ -262,5 +264,65 @@ export function GoodToKnow({ items }: { items: Good[] }) {
         ))}
       </div>
     </ActionSection>
+  );
+}
+
+/** The graphic panel at the top of K-beauty (v6, owner 1 Dec 2026: "more graphics, something tangible"): every Korean
+ *  brand as a tile sized by its part of all K-beauty buying, the anchor in rose; beside it, K-beauty's share of each
+ *  category as bars; under them four headline figures. Same numbers as the ranking and category tables below. */
+export function KVisual({ k, anchor }: { k: KBeauty; anchor: string }) {
+  const [hover, setHover] = useState<string | null>(null);
+  const sold = k.brands.filter((b) => b.value > 0);
+  const top = sold.slice(0, 14); const rest = sold.slice(14);
+  const me = sold.findIndex((b) => same(b.b, anchor));
+  const tiles = [...top, ...(me >= 14 ? [sold[me]] : [])].map((b) => ({ name: b.b, size: b.value, label: pct(b.ofKorean, 1), mark: same(b.b, anchor),
+    tip: tr(`#${sold.indexOf(b) + 1} Korean brand · ${pct(b.ofAll, 1)} of all buying${b.strong ? ` · strongest in ${catName(b.strong.c).toLowerCase()}` : ""}`, `K-뷰티 ${sold.indexOf(b) + 1}위 · 전체 판매의 ${pct(b.ofAll, 1)}${b.strong ? ` · 최강 카테고리 ${catName(b.strong.c)}` : ""}`) }));
+  const restV = rest.filter((b) => !same(b.b, anchor)).reduce((a, b) => a + b.value, 0);
+  if (restV > 0) tiles.push({ name: tr(`${rest.length - (me >= 14 ? 1 : 0)} other brands`, `기타 ${rest.length - (me >= 14 ? 1 : 0)}곳`), size: restV, label: pct(restV / (k.kValue || 1), 1), mark: false, tip: tr("Smaller Korean brands together", "소규모 K-뷰티 브랜드 합계") });
+  const cats = [...k.cats].filter((c) => c.total > 0).sort((a, b) => b.kShare - a.kShare);
+  const max = Math.max(...cats.map((c) => c.kShare), 0.01);
+  const lead = sold[0]; const mine = me >= 0 ? sold[me] : null;
+  return (
+    <section className="rise mt-8 overflow-hidden rounded-[20px] bg-surface shadow-lift ring-1 ring-line">
+      <div className="grid gap-0 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+        <div className="min-w-0 p-5 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-[15px] font-semibold">{tr("Who sells K-beauty on Nykaa", "Nykaa K-뷰티 판매 브랜드")}</h3>
+            <span className="text-[12.5px] text-muted">{tr("tile size = part of all K-beauty buying", "타일 크기 = K-뷰티 전체 판매 비중")}</span>
+          </div>
+          <div className="mt-3"><BrandTreemap data={tiles} height={320} /></div>
+          <div className="mt-2 flex items-center gap-2 text-[12.5px] text-ink-2"><span className="h-3 w-3 rounded-[4px] bg-rose" />{anchor}{mine ? tr(` · #${me + 1} of ${sold.length}, ${pct(mine.ofKorean, 1)}`, ` · ${sold.length}곳 중 ${me + 1}위, ${pct(mine.ofKorean, 1)}`) : ""}</div>
+        </div>
+        <div className="min-w-0 border-t border-line bg-hero/60 p-5 sm:p-6 xl:border-l xl:border-t-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 className="text-[15px] font-semibold">{tr("K-beauty's share of each category", "카테고리별 K-뷰티 점유율")}</h3>
+            <span className="text-[12.5px] text-muted">{tr("of buying in the top 100", "상위 100위 판매 기준")}</span>
+          </div>
+          <ul className="mt-4 space-y-[7px]">
+            {cats.map((c, i) => {
+              const a = c.anchor.share; const on = hover === c.cat;
+              return (
+                <li key={c.cat} onMouseEnter={() => setHover(c.cat)} onMouseLeave={() => setHover(null)} className="grid grid-cols-[122px_minmax(0,1fr)_42px] items-center gap-3 text-[13px]">
+                  <span className={`truncate ${on ? "font-medium text-ink" : "text-ink-2"}`}>{catName(c.cat)}</span>
+                  <span className="relative h-[14px] rounded-full bg-sunken">
+                    <span className="bar-grow absolute inset-y-0 left-0 rounded-full" style={{ width: `${(c.kShare / max) * 100}%`, background: "#2c6e5a", opacity: on ? 1 : 0.85, animationDelay: `${i * 35}ms` }} />
+                    {a > 0 && <span className="absolute inset-y-[3px] left-[3px] rounded-full bg-rose" style={{ width: `max(6px, calc(${(a / max) * 100}% - 6px))` }} title={`${anchor} ${pct(a, 1)}`} />}
+                  </span>
+                  <b className="text-right font-semibold tabular">{pct(c.kShare, 0)}</b>
+                  {on && <span className="col-span-3 -mt-0.5 text-[12px] text-muted">{tr(`${c.brands} Korean brands · ${c.products} products · led by ${c.korean[0]?.brand ?? "–"}${a > 0 ? ` · ${anchor} ${pct(a, 1)}` : ""}`, `K-뷰티 ${c.brands}곳 · 제품 ${c.products}개 · 1위 ${c.korean[0]?.brand ?? "–"}${a > 0 ? ` · ${anchor} ${pct(a, 1)}` : ""}`)}</span>}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-3 flex items-center gap-4 text-[12px] text-ink-2"><span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#2c6e5a]" />K-beauty</span><span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-rose" />{anchor}</span></div>
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-5 border-t border-line px-5 py-5 sm:px-6 lg:grid-cols-4">
+        <HeroFigure label={tr("K-beauty's share of buying", "K-뷰티 판매 점유율")} value={pct(k.kShare, 0)} sub={tr(`across our ${CATEGORIES.length} categories`, `추적 ${CATEGORIES.length}개 카테고리`)} />
+        <HeroFigure label={tr("Korean brands selling", "판매 중인 K-뷰티 브랜드")} value={String(sold.length)} sub={tr(`${k.products} products in today's top 100s`, `오늘 상위 100위 제품 ${k.products}개`)} />
+        <HeroFigure label={tr("#1 Korean brand", "K-뷰티 1위")} value={pct(lead?.ofKorean ?? 0, 0)} sub={lead ? tr(`${lead.b}, of all K-beauty`, `${lead.b}, K-뷰티 전체 중`) : ""} />
+        <HeroFigure label={tr("Review growth, a year apart", "리뷰 성장 (전년 대비)")} value={k.kGrowth !== null ? signed(k.kGrowth) : "–"} sub={tr(`Korean products; ${signed(k.allGrowth)} for everything we follow`, `K-뷰티 제품, 추적 제품 전체 ${signed(k.allGrowth)}`)} />
+      </div>
+    </section>
   );
 }

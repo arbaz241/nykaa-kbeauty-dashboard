@@ -20,6 +20,8 @@ import { useMarket } from "@/lib/useMarket";
 import { dayMonth, tr } from "@/lib/i18n";
 import type { BrandOffer } from "@/lib/types";
 import { ScopeLine } from "@/components/Scope";
+import Hint from "@/components/Hint";
+import OffersVisual from "@/components/OffersVisual";
 
 const NAV = (): NavItem[] => [
   { id: "summary", label: tr("In one line", "요약") }, { id: "main", label: tr("Main brands", "주요 브랜드") }, { id: "discounts", label: tr("Who discounts most", "할인 폭") }, { id: "cuts", label: tr("Price cuts in the period", "기간 중 가격 인하") },
@@ -152,6 +154,9 @@ function OffersPage() {
       <ScopeLine uses={["top100"]} measure={tr("Nykaa's homepage banners and each brand's offers, read nightly, set against moves in the top 100s.", "매일 밤 수집한 Nykaa 홈페이지 배너와 브랜드별 프로모션을 상위 100위 변동과 함께.")} />
       <SectionNav items={NAV()} />
 
+      <OffersVisual anchor={tiers.pinned} live={[...liveSales].sort((a, b) => Number(b.kind === "sale") - Number(a.kind === "sale") || Number(/k-?beauty|korean/i.test(b.label)) - Number(/k-?beauty|korean/i.test(a.label))).map((r) => r.label)} byOrigin={disc.byOrigin}
+        bars={main.map((x) => ({ brand: x.brand, group: x.group, n: x.n, med: x.med, max: x.max, own: !!x.o?.own.length, banner: !!x.banner }))} />
+
       <section id="summary" className="mt-8 scroll-mt-32">
         <Verdict eyebrow={tr(`In one line · ${spanLabel(m.period.days)}`, `요약 · ${spanLabel(m.period.days)}`)}
           points={[
@@ -185,7 +190,7 @@ function OffersPage() {
                 <tr className="border-b border-line bg-page/60"><td colSpan={7} className="px-4 py-1.5 text-[13px] font-medium text-muted">{label}</td></tr>
                 {xs.map((x) => (
                   <tr key={x.brand} className={`border-b border-line/60 align-top last:border-0 ${norm(x.brand) === norm(tiers.pinned) ? "bg-accent-soft/40" : ""}`}>
-                    <td className="px-4 py-2.5 font-medium">{x.brand}{x.banner && <div><span className="rounded bg-[#fce8f1] px-1.5 py-px text-[12px] font-medium text-[#b03a72]" title={x.banner.label}>{tr("homepage banner", "홈페이지 배너")}</span></div>}</td>
+                    <td className="px-4 py-2.5 font-medium">{x.brand}{x.banner && <div><Hint text={x.banner.label}><span tabIndex={0} className="cursor-help rounded bg-[#fce8f1] px-1.5 py-px text-[12px] font-medium text-[#b03a72]">{tr("homepage banner", "홈페이지 배너")}</span></Hint></div>}</td>
                     <td className="px-2 py-2.5 tabular">{x.med === null ? <span className="text-[13px] text-muted">{tr("not in a top 100 tonight", "오늘 상위 100위 없음")}</span> : <><b>{pct(x.med)}</b><span className="block text-[12px] text-muted">{tr(`${x.n} listing${x.n === 1 ? "" : "s"}${x.tagged ? ` · ${x.tagged} with an offer tag` : ""}`, `제품 ${x.n}개${x.tagged ? ` · 프로모션 표시 ${x.tagged}개` : ""}`)}</span></>}</td>
                     <td className="px-2 py-2.5 tabular">{x.max === null ? "–" : pct(x.max)}</td>
                     <td className="px-2 py-2.5">{x.o?.own.length ? <ul className="space-y-1">{x.o.own.map((c) => <li key={c.o.offer_id}><span className={`mr-1.5 rounded px-1.5 py-px text-[12px] font-medium ${KIND_CHIP[c.kind]}`}>{OFFER_KIND_LABEL()[c.kind]}</span>{c.o.description || c.o.title}</li>)}</ul> : <span className="text-[13px] text-muted">{x.o?.tonight ? tr("none", "없음") : tr("not checked tonight", "오늘 미확인")}</span>}</td>
@@ -238,7 +243,7 @@ function OffersPage() {
               const a = dayIdx(r.start); const b = dayIdx(r.end); const n = Math.max(1, win.days.length - 1);
               return (
                 <div key={i} className="mt-1.5 flex items-center gap-3 text-[13.5px]">
-                  <div className="w-[208px] shrink-0 truncate" title={r.label}>{r.label} <span className="text-[12px] text-muted">{r.tag}</span></div>
+                  <Hint text={r.label}><div tabIndex={0} className="w-[208px] shrink-0 truncate">{r.label} <span className="text-[12px] text-muted">{r.tag}</span></div></Hint>
                   <div className="relative h-4 flex-1 rounded bg-sunken">
                     <div className="absolute top-0 h-4 rounded" style={{ left: `${(a / n) * 100}%`, width: `${Math.max(1.2, ((b - a) / n) * 100)}%`, background: r.color }} title={`${dayMonth(r.start)} – ${dayMonth(r.end)}`} />
                   </div>

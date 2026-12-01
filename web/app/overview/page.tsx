@@ -5,6 +5,9 @@ import Link from "next/link";
 import AuthGate from "@/components/AuthGate";
 import Shell from "@/components/Shell";
 import { Card, Loading, PageHead } from "@/components/ui";
+import { BarsChart } from "@/components/Lazy";
+import { CountUp } from "@/components/Motion";
+import { HeroFigure, Ring, RingLegend, originParts } from "@/components/MarketVisuals";
 import { ActionSection, SectionNav, type NavItem } from "@/components/Report";
 import { Def } from "@/components/Tiered";
 import { BrandQuick, DetailsButton, ProductQuick, useMoveContext } from "@/components/Quick";
@@ -191,6 +194,35 @@ function BriefPage() {
         sub={tr("What we track, Nykaa's own results, what the shelf shows backed by Nykaa's own statements, then what changed: Innisfree first, then K-beauty brands, then the whole market.", "추적 범위, Nykaa 공식 실적, 랭킹 데이터와 이를 뒷받침하는 Nykaa 발표, 그리고 달라진 점(Innisfree → K-뷰티 브랜드 → 시장 전체).")} />
       <SectionNav items={NAV()} />
 
+      {/* v6 (owner 30 Nov 2026: "more graphics and depth"): the page's three headline facts as pictures first */}
+      <section className="rise mt-8 grid gap-6 rounded-[20px] bg-surface p-5 shadow-lift ring-1 ring-line md:p-7 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="text-[13px] font-medium text-muted">{tr("Nykaa beauty GMV by year (Apr–Mar)", "Nykaa 뷰티 GMV, 연도별 (4월–3월)")}</div>
+            <div className="text-[12.5px] text-muted">{tr(`${pct(threeYear, 0)} a year since FY23`, `FY23 이후 연 ${pct(threeYear, 0)}`)}</div>
+          </div>
+          <div className="mt-3">
+            <BarsChart height={230} fmt={(v) => `₹${v.toLocaleString("en-IN")} cr`}
+              data={years.map((y) => ({ key: y.fy, label: y.fy, value: y.gmv, top: `₹${(y.gmv / 1000).toFixed(1)}k cr`, tip: y.value !== null ? tr(`${signed(y.value)} on the year before · ${eok(y.gmv)}`, `전년 대비 ${signed(y.value)} · ${eok(y.gmv)}`) : eok(y.gmv) }))} />
+          </div>
+          <div className="mt-2 text-[12px] text-muted">{tr("Nykaa's investor presentations; latest quarter ", "Nykaa 투자자 자료; 최근 분기 ")}{lastQ.label} {signed(lastQ.value)}</div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-6 xl:border-l xl:border-line xl:pl-7">
+          <div>
+            <div className="text-[13px] font-medium text-muted">{tr(`Who leads each of the ${cats.length} categories, by brand origin`, `${cats.length}개 카테고리 1위 브랜드의 출신`)}</div>
+            <div className="mt-4 flex flex-wrap items-center gap-6">
+              <Ring size={150} stroke={20} parts={originParts((o) => cats.filter((c) => brandsIn(c).ranked[0]?.o === o).length)} center={`${korLead.length}/${cats.length}`} centerLabel={tr("led by K-beauty", "K-뷰티 1위")} />
+              <div className="min-w-[150px] flex-1"><RingLegend parts={originParts((o) => cats.filter((c) => brandsIn(c).ranked[0]?.o === o).length)} fmt={(v) => tr(`${v} ${v === 1 ? "category" : "categories"}`, `${v}개`)} /></div>
+            </div>
+          </div>
+          <div className="grid gap-5 border-t border-line pt-5 sm:grid-cols-3">
+            <HeroFigure label={tr("Korean share of top-100 products", "상위 100위 중 K-뷰티 제품")} value={pct(kProducts, 0)} sub={tr("all lists, today", "전체 목록, 오늘")} />
+            <HeroFigure label={tr("Nykaa's own brands", "Nykaa 자체 브랜드")} value={pct(hon, 0)} sub={tr("of daily buying", "일 판매 비중")} />
+            <HeroFigure label={tr("Brands selling", "판매 브랜드")} value={allBrands.toLocaleString("en-IN")} sub={tr(`${koreanInLists} Korean`, `K-뷰티 ${koreanInLists}개`)} />
+          </div>
+        </div>
+      </section>
+
       <ActionSection id="scope" kicker={tr("What we track", "추적 범위")}
         title={scope ? tr(`Inside ${scope.lists} Nykaa categories: ${scope.selling.brands.toLocaleString("en-IN")} brands sell, ${scope.top100.brands} reach a top 100 today, ${scope.followed.brands} are followed month by month`, `Nykaa 카테고리 ${scope.lists}개 안: 판매 브랜드 ${scope.selling.brands.toLocaleString("en-IN")}개, 오늘 상위 100위 안 ${scope.top100.brands}개, 월별 추적 ${scope.followed.brands}개`) : tr("What we track", "추적 범위")}
         note={tr(<>We count two things, brands and products, in three groups. Every number on every tab comes from one of these groups, and each tab says which at the top. Read nightly since 13 Sep 2026{scope?.day ? `; latest ${dayMonth(scope.day)}` : ""}.</>,
@@ -245,7 +277,7 @@ function BriefPage() {
             <Card key={f.key} className="flex flex-col px-5 py-4">
               <div className="text-[13px] font-medium text-brand-2">{f.topic}</div>
               <div className="mt-1 flex items-start gap-4">
-                {f.big && <div className="shrink-0 font-display text-[30px] font-semibold leading-none tabular">{f.big}</div>}
+                {f.big && <div className="shrink-0 font-display text-[30px] font-semibold leading-none tabular"><CountUp text={f.big} /></div>}
                 <p className="text-[14.5px] leading-relaxed text-ink">{f.ours}</p>
               </div>
               <div className="mt-3 rounded-xl bg-sunken px-4 py-3 text-[14px] leading-relaxed text-ink-2">

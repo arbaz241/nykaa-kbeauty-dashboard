@@ -6,12 +6,14 @@ import CategoryGlance from "@/components/CategoryGlance";
 import AuthGate from "@/components/AuthGate";
 import Shell from "@/components/Shell";
 import PeriodBar from "@/components/PeriodBar";
-import { Card, Loading, PageHead, pill } from "@/components/ui";
+import { Card, Loading, PageHead } from "@/components/ui";
 import { ActionSection, SectionNav, type NavItem } from "@/components/Report";
 import { Basis, Def } from "@/components/Tiered";
 import { Missing } from "@/components/Detail";
 import { BrandQuick, DetailsButton } from "@/components/Quick";
 import { Thumb } from "@/components/RankHistory";
+import { HeroFigure, Ring, RingLegend, ShareStrip, originParts, shade, tint } from "@/components/MarketVisuals";
+import { ChevronDown } from "lucide-react";
 import { ANCHOR_BRAND, ORIGIN_COLOR, ORIGIN_LABEL, norm } from "@/lib/brands";
 import { CATEGORIES, CATEGORY_LABEL, CATEGORY_URL, inr, pct, shortName, signed } from "@/lib/format";
 import { aggregate } from "@/lib/market";
@@ -28,14 +30,13 @@ import { useScope } from "@/lib/scope";
  *  and its brands, its products and what moved are together. Details open in place under each row. */
 
 const ORIGINS = ["kbeauty", "local", "global", "unknown"] as const;
-const ORIGIN_CHIP: Record<string, string> = { kbeauty: "bg-[#e4f0eb] text-[#1f5646]", local: "bg-[#faefe2] text-[#8a5a22]", global: "bg-[#e9eff5] text-[#3d5670]", unknown: "bg-sunken text-muted" };
 const catName = (c: string) => CATEGORY_LABEL[c] ?? c;
 const pts = (v: number) => signed(v, 1).replace("%", tr(" pts", "%p"));
 
 function OriginBar({ agg, total }: { agg: Map<string, { value: number }>; total: number }) {
   return (
-    <div className="flex h-5 min-w-[220px] overflow-hidden rounded-md text-[11.5px] font-semibold">
-      {ORIGINS.map((o) => { const v = (agg.get(o)?.value ?? 0) / (total || 1); return v > 0.004 ? <div key={o} title={`${ORIGIN_LABEL[o]} ${pct(v, 1)}`} style={{ width: `${v * 100}%`, background: ORIGIN_COLOR[o].fill, color: ORIGIN_COLOR[o].text }} className="grid place-items-center">{v >= 0.12 ? pct(v) : ""}</div> : null; })}
+    <div className="flex h-7 min-w-[260px] overflow-hidden rounded-lg text-[12px] font-semibold ring-1 ring-black/5">
+      {ORIGINS.map((o) => { const v = (agg.get(o)?.value ?? 0) / (total || 1); return v > 0.004 ? <div key={o} title={`${ORIGIN_LABEL[o]} ${pct(v, 1)}`} style={{ width: `${v * 100}%`, background: ORIGIN_COLOR[o].fill, color: ORIGIN_COLOR[o].text, boxShadow: "inset -2px 0 0 #fff" }} className="grid place-items-center tabular">{v >= 0.09 ? pct(v) : ""}</div> : null; })}
     </div>
   );
 }
@@ -57,13 +58,19 @@ function MarketPage() {
 
   return (
     <Shell active="Top by category" asOf={m.latest ?? undefined}>
-      <PageHead eyebrow={tr("Market", "시장")} title={tr("Who is winning each category", "카테고리별 선두 브랜드")}
-        sub={tr("Pick one category, or all of them: how big each category is, who leads it, what moved and how Korean, Indian and global brands split it. Press \"Details\" on any row to see more without leaving the page.", "카테고리 하나 또는 전체 선택: 카테고리 규모, 선두 브랜드, 변동, K-뷰티·인도·글로벌 비중. 어느 행이든 \"자세히\"를 누르면 이 페이지에서 바로 더 보기.")} />
+      <PageHead eyebrow={tr("Market", "시장")} title={cat === "all" ? tr("Who is winning each category", "카테고리별 선두 브랜드") : tr(`Who is winning ${catName(cat).toLowerCase()}`, `${catName(cat)} 선두 브랜드`)}
+        sub={tr("Pick one category, or all of them: how big each category is, who leads it, what moved and how Korean, Indian and global brands split it. Press \"Details\" on any row to see more without leaving the page.", "카테고리 하나 또는 전체 선택: 카테고리 규모, 선두 브랜드, 변동, K-뷰티·인도·글로벌 비중. 어느 행이든 \"자세히\"를 누르면 이 페이지에서 바로 더 보기.")}
+        right={/* v5 (owner 30 Nov 2026): one dropdown in place of 16 category buttons, as on Top 100 */
+          <label className="flex flex-col gap-1.5"><span className="text-[12.5px] font-medium text-muted">{tr("Category", "카테고리")}</span>
+            <span className="relative">
+              <select value={cat} onChange={(e) => setCat(e.target.value)} className="h-11 min-w-[240px] cursor-pointer appearance-none rounded-xl bg-surface pl-4 pr-10 text-[15px] font-semibold text-ink shadow-card ring-1 ring-line-2 transition hover:ring-brand-2">
+                <option value="all">{tr(`All ${CATEGORIES.length} categories`, `${CATEGORIES.length}개 카테고리 전체`)}</option>
+                {CATEGORIES.map((c) => <option key={c} value={c}>{catName(c)}</option>)}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden />
+            </span>
+          </label>} />
       <ScopeLine uses={["selling", "top100"]} measure={tr(`share of buying (reviews ${dayMonth(span.start)}–${dayMonth(span.end)}, turned into buyers with each brand's review rate, × MRP, within one category) and places in each top 100; brand counts come from Nykaa's brand filter.`, `판매 점유율(${dayMonth(span.start)}–${dayMonth(span.end)} 리뷰를 브랜드별 리뷰 작성률로 구매자 수로 환산 × 정가(MRP), 카테고리 안)과 상위 100위 순위. 브랜드 수는 Nykaa 브랜드 필터 기준.`)} />
-      <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label={tr("Category", "카테고리")}>
-        <button className={pill(cat === "all")} onClick={() => setCat("all")}>{tr(`All ${CATEGORIES.length} categories`, `${CATEGORIES.length}개 카테고리 전체`)}</button>
-        {CATEGORIES.map((c) => <button key={c} className={pill(cat === c)} onClick={() => setCat(c)}>{catName(c)}</button>)}
-      </div>
       <SectionNav items={NAV} />
       {cat === "all" ? <AllView m={m} onPick={setCat} span={span} />
         : <CategoryView key={cat} cat={cat} m={m} tiers={tiers} span={span} />}
@@ -80,6 +87,23 @@ function MarketPage() {
 
 type M = ReturnType<typeof useMarket>;
 type T = ReturnType<typeof useTiers>;
+
+/** The page's graphic band (v5): a ring of the split by origin with its legend, a 100% strip of who holds the buying,
+ *  and three figures. Raised a step above the page, the one panel here with a lift shadow. */
+function Hero({ ring, legend, ringTitle, strip, stripTitle, figures }: { ring: React.ReactNode; legend: React.ReactNode; ringTitle: string; strip: React.ReactNode; stripTitle: string; figures: React.ReactNode }) {
+  return (
+    <section className="rise mt-8 grid gap-6 rounded-[20px] bg-surface p-5 shadow-lift ring-1 ring-line md:p-7 xl:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+      <div className="min-w-0">
+        <div className="text-[13px] font-medium text-muted">{ringTitle}</div>
+        <div className="mt-4 flex flex-wrap items-center gap-6">{ring}<div className="min-w-[150px] flex-1">{legend}</div></div>
+      </div>
+      <div className="flex min-w-0 flex-col gap-6 xl:border-l xl:border-line xl:pl-7">
+        <div><div className="mb-3 text-[13px] font-medium text-muted">{stripTitle}</div>{strip}</div>
+        <div className="grid gap-5 border-t border-line pt-5 sm:grid-cols-3">{figures}</div>
+      </div>
+    </section>
+  );
+}
 
 /* ------------------------------------------------------------------ all categories */
 
@@ -109,8 +133,24 @@ function AllView({ m, onPick, span }: { m: M; onPick: (c: string) => void; span:
     return { c, agg, tot, kLeader };
   }).sort((a, b) => b.tot - a.tot);
 
+  const allAgg = aggregate(m.flow.filter((r) => CATEGORIES.includes(r.subcategory)), (r) => r.origin);
+  const kBest = [...originRows].filter((r) => r.tot > 0).sort((a, b) => (b.agg.get("kbeauty")?.value ?? 0) / b.tot - (a.agg.get("kbeauty")?.value ?? 0) / a.tot)[0];
+  const sized = rows.filter((r) => r.size > 0);
   return (
     <>
+      {/* v5 hero (owner 30 Nov 2026: "more depth and graphics"): the split of all buying by origin, and how big each
+          category is, before the tables */}
+      <Hero
+        ring={<Ring parts={originParts((o) => allAgg.get(o)?.value ?? 0)} center={pct((allAgg.get("kbeauty")?.value ?? 0) / (grand || 1), 0)} centerLabel={tr("K-beauty", "K-뷰티")} />}
+        legend={<RingLegend parts={originParts((o) => allAgg.get(o)?.value ?? 0)} />}
+        ringTitle={tr(`Share of all buying by brand origin, ${CATEGORIES.length} categories`, `${CATEGORIES.length}개 카테고리 전체 판매의 브랜드 국적별 비중`)}
+        stripTitle={tr("How big each category is: its part of all buying", "카테고리 규모: 전체 판매 중 비중")}
+        strip={<ShareStrip parts={sized.slice(0, 8).map((r, i) => ({ key: r.c, label: catName(r.c), value: r.size, color: tint("#3c4a57", i) }))} rest={{ label: tr(`${Math.max(0, sized.length - 8)} more`, `외 ${Math.max(0, sized.length - 8)}개`), value: sized.slice(8).reduce((a, r) => a + r.size, 0) }} />}
+        figures={<>
+          <HeroFigure label={tr("Biggest category", "최대 카테고리")} value={rows[0] ? catName(rows[0].c) : "–"} sub={rows[0] ? tr(`${pct(rows[0].size, 1)} of all buying`, `전체 판매의 ${pct(rows[0].size, 1)}`) : undefined} />
+          <HeroFigure label={tr("Brands selling · in a top 100", "판매 브랜드 · 상위 100위")} value={`${scope?.selling.brands ?? "–"} · ${scope?.top100.brands ?? "–"}`} sub={tr("Nykaa's brand filter; today's top 100s", "Nykaa 브랜드 필터 · 오늘 상위 100위")} />
+          <HeroFigure label={tr("K-beauty strongest in", "K-뷰티 최강 카테고리")} value={kBest ? catName(kBest.c) : "–"} sub={kBest ? tr(`${pct((kBest.agg.get("kbeauty")?.value ?? 0) / (kBest.tot || 1), 0)} of its buying`, `판매의 ${pct((kBest.agg.get("kbeauty")?.value ?? 0) / (kBest.tot || 1), 0)}`) : undefined} />
+        </>} />
       <ActionSection id="snapshot" kicker={tr("Category snapshot", "카테고리 요약")}
         title={rows[0] ? tr(`${catName(rows[0].c)} is the biggest of our ${CATEGORIES.length} categories with ${pct(rows[0].size, 0)} of all buying; ${scope?.selling.brands ?? "–"} brands sell in them and ${scope?.top100.brands ?? "–"} reach a top 100 today`,
           `추적 ${CATEGORIES.length}개 카테고리 중 최대: ${catName(rows[0].c)} (전체 판매의 ${pct(rows[0].size, 0)}). 판매 브랜드 ${scope?.selling.brands ?? "–"}개, 오늘 상위 100위 진입 ${scope?.top100.brands ?? "–"}개`) : tr("Category snapshot", "카테고리 요약")}
@@ -126,7 +166,7 @@ function AllView({ m, onPick, span }: { m: M; onPick: (c: string) => void; span:
                 <tr className="border-b border-line/60 align-top">
                   <td className="px-4 py-2.5 tabular text-muted">{r.tracked ? i + 1 : "–"}</td>
                   <td className="px-2 py-2.5 font-medium">{catName(r.c)}</td>
-                  <td className="px-2 py-2.5">{r.tracked ? <span className="flex items-center gap-2"><b className="w-12 tabular">{pct(r.size, 1)}</b><span className="h-2 w-24 rounded-full bg-sunken"><span className="block h-2 rounded-full bg-brand/70" style={{ width: `${(r.size / maxSize) * 100}%` }} /></span></span> : <span className="text-muted">–</span>}</td>
+                  <td className="px-2 py-2.5">{r.tracked ? <span className="flex items-center gap-2"><b className="w-12 tabular">{pct(r.size, 1)}</b><span className="h-2 w-28 rounded-full bg-sunken"><span className="block h-2 rounded-full bg-gradient-to-r from-brand to-brand-2" style={{ width: `${(r.size / maxSize) * 100}%` }} /></span></span> : <span className="text-muted">–</span>}</td>
                   <td className="px-2 py-2.5 tabular">{r.inTop}</td>
                   <td className="px-2 py-2.5">{r.leader ? <><b className="font-medium">{r.leader.b}</b> <span className="tabular text-ink-2">{pct(r.leader.s, 0)}</span></> : <Missing>{tr("no buying counted", "판매 집계 없음")}</Missing>}</td>
                   <td className="px-2 py-2.5">{r.kLeader ? <>{r.kLeader.b} <span className="tabular text-ink-2">{pct(r.kLeader.s, 1)}</span></> : <span className="text-muted">{tr("none", "없음")}</span>}</td>
@@ -213,10 +253,26 @@ function CategoryView({ cat, m, tiers, span }: { cat: string; m: M; tiers: T; sp
   const top10 = brands.slice(0, 10).reduce((a, x) => a + x.share, 0);
   const leader = brands[0];
   const ours = brands.find((x) => tiers.isPinned(x.b));
-  const rivals = brands.filter((x) => x.origin === "kbeauty" && !tiers.isPinned(x.b));
+  // the top Korean brand other than the leader (30 Nov: with a Korean leader the title named it twice)
+  const rivals = brands.filter((x) => x.origin === "kbeauty" && !tiers.isPinned(x.b) && x.b !== brands[0]?.b && x.share > 0);
+  const img = useMemo(() => new Map(m.shelf.map((r) => [r.product_id, r.image_url])), [m.shelf]);
 
+  const catAgg = aggregate(sh.rows, (r) => r.origin);
+  const nth = new Map<string, number>(); const stripParts = brands.filter((x) => x.share > 0).slice(0, 8).map((x) => { const k = nth.get(x.origin) ?? 0; nth.set(x.origin, k + 1); return { key: x.b, label: x.b, value: x.share, color: shade(x.origin, k) }; });
+  const restShare = Math.max(0, 1 - stripParts.reduce((a, p) => a + p.value, 0));
   return (
     <>
+      {sh.total > 0 && <Hero
+        ring={<Ring parts={originParts((o) => catAgg.get(o)?.value ?? 0)} center={pct((catAgg.get("kbeauty")?.value ?? 0) / (sh.total || 1), 0)} centerLabel={tr("K-beauty", "K-뷰티")} />}
+        legend={<RingLegend parts={originParts((o) => catAgg.get(o)?.value ?? 0)} />}
+        ringTitle={tr(`${catName(cat)}: share of buying by brand origin`, `${catName(cat)}: 브랜드 국적별 판매 비중`)}
+        stripTitle={tr(`The top ${stripParts.length} brands' share of ${catName(cat).toLowerCase()} buying (colour = origin)`, `${catName(cat)} 상위 ${stripParts.length}개 브랜드의 판매 점유율 (색 = 국적)`)}
+        strip={<ShareStrip parts={stripParts} rest={{ label: tr(`${Math.max(0, withBuying - stripParts.length)} other brands`, `기타 브랜드 ${Math.max(0, withBuying - stripParts.length)}개`), value: restShare }} />}
+        figures={<>
+          <HeroFigure label={tr("Leader", "1위")} value={leader?.b ?? "–"} sub={leader ? tr(`${pct(leader.share, 1)} of buying`, `판매의 ${pct(leader.share, 1)}`) : undefined} />
+          <HeroFigure label={tr("Top 10 together", "상위 10개 합계")} value={pct(top10, 0)} sub={tr(`of ${withBuying} brands with buying counted`, `판매 집계 브랜드 ${withBuying}개 중`)} />
+          <HeroFigure label={ANCHOR_BRAND} value={ours && ours.share > 0 ? `#${brands.indexOf(ours) + 1}` : "–"} sub={ours && ours.share > 0 ? tr(`${pct(ours.share, 1)} of buying`, `판매의 ${pct(ours.share, 1)}`) : tr("no buying counted here", "판매 집계 없음")} />
+        </>} />}
       <section id="facts" className="mt-8 scroll-mt-32"><CategoryGlance cat={cat} part="facts" /></section>
 
       <ActionSection id="leaders" kicker={tr(`${catName(cat)} · who leads`, `${catName(cat)} · 선두`)}
@@ -249,10 +305,11 @@ function CategoryView({ cat, m, tiers, span }: { cat: string; m: M; tiers: T; sp
               <Fragment key={x.b}>
                 <tr className={`border-b border-line/60 align-top ${x.b === focus ? "bg-accent-soft" : tiers.isPinned(x.b) ? "bg-accent-soft/40" : ""}`}>
                   <td className="px-4 py-2.5 tabular text-muted">{x.share > 0 ? brands.indexOf(x) + 1 : "–"}</td>
-                  <td className="px-2 py-2.5"><b className="font-medium">{x.b}</b> <span className={`ml-1 rounded-full px-2 py-0.5 text-[11.5px] font-semibold ${ORIGIN_CHIP[x.origin] ?? ORIGIN_CHIP.unknown}`}>{ORIGIN_LABEL[x.origin] ?? x.origin}</span>{tiers.isPinned(x.b) ? <span className="ml-1 rounded bg-brand px-1.5 py-px text-[12px] font-medium text-on-brand">{tr("ours", "자사")}</span> : tiers.inSet(x.b) ? <span className="ml-1 text-[12px] font-medium text-accent-strong">{tiers.group(x.b) === "korean" ? tr("K-beauty rival", "K-뷰티 경쟁사") : tr("main brand", "주요 브랜드")}</span> : null}</td>
-                  <td className="px-2 py-2.5 tabular"><div className="flex items-center gap-2"><span className="w-12">{x.share > 0 ? pct(x.share, 1) : "–"}</span><span className="h-1.5 rounded-full bg-brand" style={{ width: `${Math.max(2, (x.share / (leader?.share || 1)) * 120)}px` }} /></div>{x.change !== null && <Basis>{pts(x.change)} {tr(`vs ${prevMonths}`, `${prevMonths} 대비`)}</Basis>}</td>
+                  <td className="px-2 py-2.5"><span className="flex items-center gap-2"><span className="h-2.5 w-2.5 shrink-0 rounded-full" title={ORIGIN_LABEL[x.origin] ?? x.origin} style={{ background: (ORIGIN_COLOR[x.origin] ?? ORIGIN_COLOR.unknown).fill }} /><b className="font-medium">{x.b}</b>{tiers.isPinned(x.b) ? <span className="rounded-full bg-ink px-2 py-px text-[11.5px] font-medium text-white">{tr("ours", "자사")}</span> : null}</span>
+                    <span className="ml-[18px] block text-[12px] text-muted">{ORIGIN_LABEL[x.origin] ?? x.origin}{!tiers.isPinned(x.b) && tiers.inSet(x.b) ? ` · ${tiers.group(x.b) === "korean" ? tr("K-beauty rival", "K-뷰티 경쟁사") : tr("main brand", "주요 브랜드")}` : ""}</span></td>
+                  <td className="px-2 py-2.5 tabular"><div className="flex items-center gap-3"><span className="w-12 font-semibold">{x.share > 0 ? pct(x.share, 1) : "–"}</span><span className="h-2 w-40 rounded-full bg-sunken"><span className="block h-2 rounded-full" style={{ width: `${Math.max(1.5, (x.share / (leader?.share || 1)) * 100)}%`, background: (ORIGIN_COLOR[x.origin] ?? ORIGIN_COLOR.unknown).fill }} /></span></div>{x.change !== null && <span className={`mt-1 block text-[12px] ${x.change > 0.0005 ? "text-good" : x.change < -0.0005 ? "text-bad" : "text-muted"}`}>{x.change > 0.0005 ? "▲ " : x.change < -0.0005 ? "▼ " : ""}{pts(x.change)} <span className="text-muted">{tr(`vs ${prevMonths}`, `${prevMonths} 대비`)}</span></span>}</td>
                   <td className="px-2 py-2.5 tabular">{x.places}</td>
-                  <td className="max-w-[300px] px-2 py-2.5">{x.seller ? <>{shortName(x.seller.name, x.b)} <span className="text-muted tabular">#{x.seller.rankEnd} · {inr(x.seller.price)}</span></> : <span className="text-muted">{x.places ? tr("no buying counted", "판매 집계 없음") : tr("left the top 100", "상위 100위 이탈")}</span>}</td>
+                  <td className="max-w-[340px] px-2 py-2">{x.seller ? <span className="flex items-center gap-3"><Thumb src={img.get(x.seller.product_id)} size={36} /><span className="min-w-0"><span className="line-clamp-2">{shortName(x.seller.name, x.b)}</span><span className="text-[12px] text-muted tabular">#{x.seller.rankEnd} · {inr(x.seller.price)}</span></span></span> : <span className="text-muted">{x.places ? tr("no buying counted", "판매 집계 없음") : tr("left the top 100", "상위 100위 이탈")}</span>}</td>
                   <td className="px-4 py-2.5 text-right"><DetailsButton open={openB === x.b} onClick={() => setOpenB(openB === x.b ? null : x.b)} /></td>
                 </tr>
                 {openB === x.b && <tr><td colSpan={6} className="px-4 pb-3"><BrandQuick brand={x.b} cat={cat} /></td></tr>}

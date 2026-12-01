@@ -73,11 +73,11 @@ export function ScopePanel() {
 export function ScopeLine({ uses, measure }: { uses: ScopeKey[]; measure: React.ReactNode }) {
   const s = useScope();
   return (
-    <div className="mt-5 rounded-xl bg-sunken/70 px-4 py-3 text-[13.5px] leading-snug">
+    <div className="mt-6 rounded-[14px] bg-surface px-4 py-3 text-[13.5px] leading-snug ring-1 ring-line">
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1.5">
         <span className="mr-1 text-[13px] font-medium text-muted">{s ? tr(`What we track · ${s.lists} categories`, `추적 범위 · 카테고리 ${s.lists}개`) : tr("What we track", "추적 범위")}</span>
         {s ? depths(s).map((d, i) => (
-          <span key={d.key} title={d.what} className={`rounded-full px-2.5 py-0.5 ${uses.includes(d.key) ? "bg-brand text-on-brand" : "text-ink-2 ring-1 ring-line"}`}>
+          <span key={d.key} title={d.what} className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 ${uses.includes(d.key) ? "bg-brand-soft text-ink" : "text-muted"}`}>{uses.includes(d.key) && <span className="h-1.5 w-1.5 rounded-full bg-brand" />}
             {i + 1}. {d.title}: <b className="tabular">{n(d.brands)}</b> {tr("brands", "브랜드")} · <b className="tabular">{n(d.products)}</b> {tr("products", "제품")}
           </span>
         )) : <span className="text-muted">…</span>}
