@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { CartesianGrid, LabelList, ReferenceLine, ResponsiveContainer, Scatter, ScatterChart, Tooltip, XAxis, YAxis, ZAxis } from "recharts";
 
 /** Size against growth (v6, owner 1 Dec 2026: "more graphics"): one bubble per brand, across = how many written
@@ -24,17 +25,17 @@ export default function BubbleChart({ data, avg, top, height = 320, fmtX, fmtY }
         <ScatterChart margin={{ top: 14, right: 20, bottom: 18, left: 0 }}>
           <CartesianGrid stroke="var(--color-line)" />
           <XAxis type="number" dataKey="x" scale="log" domain={["dataMin", "dataMax"]} padding={{ left: 16, right: 60 }} ticks={[100, 300, 1000, 3000, 10000].filter((t) => t >= Math.min(...data.map((d) => d.x)) * 0.8 && t <= Math.max(...data.map((d) => d.x)) * 1.2)} tickLine={false} axisLine={false} tick={{ fontSize: 11.5, fill: "var(--color-muted)" }} tickFormatter={fmtX}
-            label={{ value: "reviews, last 3 months →", position: "insideBottomRight", offset: -12, fontSize: 11.5, fill: "var(--color-muted)" }} />
+            label={{ value: tr("reviews, last 3 months →", "최근 3개월 리뷰 →"), position: "insideBottomRight", offset: -12, fontSize: 11.5, fill: "var(--color-muted)" }} />
           <YAxis type="number" dataKey="y" domain={[lo, hi]} ticks={yTicks} allowDataOverflow tickLine={false} axisLine={false} width={48} tick={{ fontSize: 11.5, fill: "var(--color-muted)" }} tickFormatter={fmtY} />
           <ZAxis range={[60, 60]} />
           <ReferenceLine y={0} stroke="var(--color-line-2)" />
-          {avg !== null && <ReferenceLine y={avg} stroke="#0f5a42" strokeDasharray="4 4" label={{ value: `all tracked ${fmtY(avg)}`, position: "insideTopLeft", fontSize: 11, fill: "#0f5a42" }} />}
+          {avg !== null && <ReferenceLine y={avg} stroke="#0f5a42" strokeDasharray="4 4" label={{ value: tr(`all tracked ${fmtY(avg)}`, `추적 제품 전체 ${fmtY(avg)}`), position: "insideTopLeft", fontSize: 11, fill: "#0f5a42" }} />}
           <Tooltip cursor={false} content={({ active, payload }) => {
             const d = active && (payload?.[0]?.payload as Bubble | undefined);
             return d ? (
               <div className="rounded-lg bg-surface px-3 py-2 text-[12.5px] shadow-lift ring-1 ring-line">
                 <div className="font-medium text-ink">{d.name}</div>
-                <div className="tabular text-ink-2">{fmtX(d.x)} reviews · {fmtY(d.real)}</div>
+                <div className="tabular text-ink-2">{tr(`${fmtX(d.x)} reviews`, `리뷰 ${fmtX(d.x)}건`)} · {fmtY(d.real)}</div>
                 {d.tip && <div className="mt-0.5 text-muted">{d.tip}</div>}
               </div>
             ) : null;
