@@ -150,9 +150,9 @@ function Analysis() {
 
       <ActionSection id="changes" kicker={tr("What changed", "주요 변동")} title={top5.length ? tr(`${top5.length} moves by Korean brands this fortnight.`, `최근 2주 K-뷰티 주요 변동 ${top5.length}건.`) : tr("No Korean brand crossed a threshold this fortnight.", "최근 2주 기준치를 넘은 K-뷰티 변동 없음.")}
         note={tr("Over the last 14 days: shelf moves, demand, ads, discounts and stock. A discount at an unchanged MRP is a promotion to watch, not a new price. Click a line for the numbers.", "최근 14일 기준: 랭킹·수요·광고·할인·재고. 정가 유지 할인은 가격 인하가 아닌 프로모션으로 분류. 항목 클릭 시 상세 수치.")}>
-        <div className="grid gap-2">
+        <div className="grid grid-cols-1 gap-2">
           {top5.map((f) => (
-            <Card key={f.id} className="lift px-5 py-3">
+            <Card key={f.id} className="lift min-w-0 px-5 py-3">
               <Opens detail={findingDetail(f)} className="w-full">
                 <span className="flex items-start gap-3">
                   <span className={`mt-[7px] h-2 w-2 shrink-0 rounded-full ${TONE_DOT[f.tone]}`} />

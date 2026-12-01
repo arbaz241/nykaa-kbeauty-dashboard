@@ -133,6 +133,8 @@ h3, p { text-wrap: pretty; }
 .cell-in { animation: cell-in 260ms var(--ease-out) both; }
 @keyframes bar-grow { from { transform: scaleX(0); } to { transform: none; } }
 .bar-grow { transform-origin: left; animation: bar-grow 600ms var(--ease-out) both; }
+@keyframes gauge-in { from { stroke-dasharray: 0 200; } }
+.gauge-in { animation: gauge-in 900ms var(--ease-out) both; }
 .lift { transition: border-color 160ms, box-shadow 200ms var(--ease-out); }
 .lift:hover { box-shadow: var(--shadow-lift); }
 .press:active { transform: scale(0.97); }
@@ -143,7 +145,7 @@ h3, p { text-wrap: pretty; }
 .cmdk-panel { animation: pop 180ms var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   .progress { display: none; }
-  .rise, .cell-in, .bar-grow, .skeleton, .live-dot, .cmdk-overlay, .cmdk-panel { animation: none; }
+  .rise, .cell-in, .bar-grow, .gauge-in, .skeleton, .live-dot, .cmdk-overlay, .cmdk-panel { animation: none; }
   .lift, .press { transition: none; }
   html { scroll-behavior: auto; }
 }

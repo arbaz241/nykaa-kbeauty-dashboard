@@ -21,6 +21,7 @@ import { dayMonth, tr } from "@/lib/i18n";
 import type { BrandOffer } from "@/lib/types";
 import { ScopeLine } from "@/components/Scope";
 import Hint from "@/components/Hint";
+import OffersVisual from "@/components/OffersVisual";
 
 const NAV = (): NavItem[] => [
   { id: "summary", label: tr("In one line", "요약") }, { id: "main", label: tr("Main brands", "주요 브랜드") }, { id: "discounts", label: tr("Who discounts most", "할인 폭") }, { id: "cuts", label: tr("Price cuts in the period", "기간 중 가격 인하") },
@@ -152,6 +153,9 @@ function OffersPage() {
         sub={tr("Nykaa's sales and homepage banners, read every night, and the offers each brand runs, so a move on the shelf can be read against them.", "매일 밤 수집한 Nykaa 세일·홈페이지 배너와 브랜드별 프로모션. 순위 변동 해석 시 참고.")} />
       <ScopeLine uses={["top100"]} measure={tr("Nykaa's homepage banners and each brand's offers, read nightly, set against moves in the top 100s.", "매일 밤 수집한 Nykaa 홈페이지 배너와 브랜드별 프로모션을 상위 100위 변동과 함께.")} />
       <SectionNav items={NAV()} />
+
+      <OffersVisual anchor={tiers.pinned} live={[...liveSales].sort((a, b) => Number(b.kind === "sale") - Number(a.kind === "sale") || Number(/k-?beauty|korean/i.test(b.label)) - Number(/k-?beauty|korean/i.test(a.label))).map((r) => r.label)} byOrigin={disc.byOrigin}
+        bars={main.map((x) => ({ brand: x.brand, group: x.group, n: x.n, med: x.med, max: x.max, own: !!x.o?.own.length, banner: !!x.banner }))} />
 
       <section id="summary" className="mt-8 scroll-mt-32">
         <Verdict eyebrow={tr(`In one line · ${spanLabel(m.period.days)}`, `요약 · ${spanLabel(m.period.days)}`)}

@@ -15,11 +15,11 @@ function Tile(p: { x?: number; y?: number; width?: number; height?: number; inde
   if (depth !== 1) return null;
   const fill = mark ? "#e0457f" : SHADES[Math.min(SHADES.length - 1, index)];
   const light = !mark && index >= 6;
-  const fits = w > 64 && h > 34; const big = w > 120 && h > 60;
+  const fits = w > 64 && h > 34; const big = w > 120 && h > 60; const cw = big ? 8.6 : 7.4; // rough width of one letter
   return (
     <g>
       <rect x={x + 1.5} y={y + 1.5} width={Math.max(0, w - 3)} height={Math.max(0, h - 3)} rx={8} fill={fill} />
-      {fits && <text x={x + 10} y={y + (big ? 24 : 20)} fill={light ? "#0b2a20" : "#fff"} fontSize={big ? 14 : 12} fontWeight={600}>{name.length * 7 > w - 14 ? `${name.slice(0, Math.max(3, Math.floor((w - 20) / 7)))}…` : name}</text>}
+      {fits && <text x={x + 10} y={y + (big ? 24 : 20)} fill={light ? "#0b2a20" : "#fff"} fontSize={big ? 14 : 12} fontWeight={600}>{name.length * cw > w - 16 ? `${name.slice(0, Math.max(3, Math.floor((w - 22) / cw)))}…` : name}</text>}
       {fits && <text x={x + 10} y={y + (big ? 44 : 34)} fill={light ? "#0b2a20" : "#fff"} fillOpacity={0.8} fontSize={big ? 13 : 11}>{label}</text>}
     </g>
   );

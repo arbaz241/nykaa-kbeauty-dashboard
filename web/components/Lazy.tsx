@@ -14,3 +14,8 @@ export const BrandTreemap = dynamic(() => import("./charts/BrandTreemap"), {
   ssr: false,
   loading: () => <div className="skeleton h-[300px] w-full rounded-xl" />,
 });
+
+export const LinesChart = dynamic(() => import("./charts/LinesChart"), {
+  ssr: false,
+  loading: () => <div className="skeleton h-[260px] w-full rounded-xl" />,
+});

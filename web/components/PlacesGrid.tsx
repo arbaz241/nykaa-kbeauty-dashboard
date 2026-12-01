@@ -30,8 +30,8 @@ export default function PlacesGrid({ rows, anchor, onOpen }: { rows: { r: ShelfR
                 aria-label={`#${p} ${r.brand}`}
                 style={{ background: o.fill, color: o.text, animationDelay: `${Math.min(i, 99) * 6}ms` }}
                 className={`cell-in relative aspect-square min-w-0 rounded-[7px] text-[11px] font-semibold tabular transition-transform duration-150 ${on ? "z-10 scale-[1.14] shadow-lift" : "hover:scale-105"} ${mine ? "ring-[2.5px] ring-ink ring-offset-[1.5px]" : ""}`}>
-                <span className="absolute left-1 top-0.5 opacity-80">{p}</span>
-                {r.is_ad && <span className="absolute bottom-0.5 right-1 text-[9px] font-medium opacity-80">Ad</span>}
+                <span className="absolute left-1 top-0.5 text-[9.5px] opacity-80 sm:text-[11px]">{p}</span>
+                {r.is_ad && <><span className="absolute bottom-0.5 right-1 hidden text-[9px] font-medium opacity-80 sm:block">Ad</span><span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-current opacity-70 sm:hidden" /></>}
               </button>
             );
           })}
@@ -86,7 +86,7 @@ export default function PlacesGrid({ rows, anchor, onOpen }: { rows: { r: ShelfR
             ))}
           </ul>
         </div>
-        <p className="text-[12px] leading-snug text-muted">{tr("Point at a square for the product; click to open it. Places in the order the Nykaa app shows them this morning.", "칸을 가리키면 제품 표시, 클릭 시 열기. 오늘 아침 Nykaa 앱 순서 기준.")}</p>
+        <p className="text-[12px] leading-snug text-muted">{tr("Point at a square for the product; click to open it. \"Ad\" (a dot on phones) marks a paid slot. Places in the order the Nykaa app shows them this morning.", "칸을 가리키면 제품 표시, 클릭 시 열기. \"Ad\"(휴대폰은 점) = 광고 구좌. 오늘 아침 Nykaa 앱 순서 기준.")}</p>
       </div>
     </div>
   );
