@@ -17,9 +17,9 @@ from __future__ import annotations
 import argparse
 import asyncio
 import collections
+import json
 import logging
 import os
-import json
 import re
 import sys
 from datetime import datetime, timezone
@@ -30,7 +30,6 @@ from playwright.async_api import Page, async_playwright
 from . import config
 from .db import _upsert, connect, fetch_all
 from .nykaa import BlockedError, open_browser
-from .product_details import DetailsUnavailable, fetch_details
 
 log = logging.getLogger("market")
 
@@ -208,33 +207,51 @@ def offer_targets(client, scrape_date: str, shelf_rows: list[dict] | None) -> li
     return [(b, best[b][1]) for b in order][:MAX_OFFER_BRANDS]
 
 
-async def read_offers(page: Page, targets: list[tuple[str, str]]) -> tuple[list[dict], dict]:
-    rows, stats = [], {"brands": len(targets), "ok": 0, "with_offers": 0, "errors": 0}
+OFFERS_URL = ("https://www.nykaa.com/gateway-api/offer/api/v2/product/customer/offer?app_version=2.5.9&customerGroupId="
+              "&deviceType=website&domain=nykaa&fetchUniversalOffers=true&isLoyal=0&productId={product_id}&source=react&variants=true")
+
+
+async def fetch_offers(page: Page, product_id: str) -> list[dict]:
+    """The offers Nykaa's product page shows (since 1 Dec 2026: the old details address that carried them is closed
+    to us, see product_details.DetailsUnavailable). Each has offerId, title, description."""
+    status, body = await page.evaluate(
+        "async (u) => { const r = await fetch(u, {credentials:'include'}); return [r.status, await r.text()]; }",
+        OFFERS_URL.format(product_id=product_id))
+    if status == 403 or "Access Denied" in body[:300]:
+        raise BlockedError(f"offers 403 for {product_id}")
+    if status != 200:
+        raise RuntimeError(f"offers HTTP {status} for {product_id}: {body[:100]!r}")
+    d = json.loads(body)
+    if not d.get("success"):
+        raise RuntimeError(f"offers not ok for {product_id}: {d.get('message')!r}")
+    return (d.get("data") or {}).get("offers") or []
+
+
+async def read_offers(page: Page, targets: list[tuple[str, str]]) -> tuple[list[dict], dict, list[str]]:
+    """Offers per brand, read from its best-ranked product. Returns rows, stats and the brands actually read, so a
+    brand that could not be read is never marked "no offer"."""
+    rows, stats, read = [], {"brands": len(targets), "ok": 0, "with_offers": 0, "errors": 0}, []
     for brand, pid in targets:
         try:
-            resp = await fetch_details(page, pid)
+            offers = await fetch_offers(page, pid)
         except BlockedError:
             raise
-        except DetailsUnavailable as e:
-            stats["unavailable"] = str(e); log.error("details API closed, skipping brand offers: %s", e)
-            break
         except Exception as e:  # noqa: BLE001
             stats["errors"] += 1; log.warning("offers for %s (%s) failed: %s", brand, pid, e)
             await asyncio.sleep(config.DETAILS_DELAY_SEC); continue
-        stats["ok"] += 1
-        offers = resp.get("offers") or []
+        stats["ok"] += 1; read.append(brand)
         if offers:
             stats["with_offers"] += 1
         seen = set()
         for o in offers:
-            oid = str(o.get("offer_id") or o.get("id") or (o.get("title") or "")[:60])
+            oid = str(o.get("offerId") or o.get("offer_id") or o.get("id") or (o.get("title") or "")[:60])
             if not oid or oid in seen:
                 continue
             seen.add(oid)
             rows.append({"brand": brand, "offer_id": oid, "title": (o.get("title") or "").strip()[:200],
                          "description": (o.get("description") or "").strip()[:400], "product_id": pid})
         await asyncio.sleep(config.DETAILS_DELAY_SEC)
-    return rows, stats
+    return rows, stats, read
 
 
 def save_offers(client, scrape_date: str, rows: list[dict], checked: list[str]) -> int:
@@ -260,8 +277,8 @@ async def run_market_signals(client, scrape_date: str, shelf_rows: list[dict] | 
                 log.error("homepage read failed (non-fatal): %s", e); stats["homepage"] = {"error": str(e)[:200]}
             if offers:
                 targets = offer_targets(client, scrape_date, shelf_rows)
-                rows, st = await read_offers(page, targets)
-                st["written"] = save_offers(client, scrape_date, rows, [b for b, _ in targets])
+                rows, st, read = await read_offers(page, targets)
+                st["written"] = save_offers(client, scrape_date, rows, read)
                 stats["offers"] = st
         finally:
             await browser.close()
