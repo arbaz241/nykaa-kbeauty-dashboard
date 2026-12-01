@@ -11,6 +11,7 @@ import LineChart from "@/components/LineChart";
 import { eventsInWindow } from "@/components/EventLog";
 import { useOpenProduct } from "@/components/ProductDrawer";
 import { ActionSection, SectionNav, type NavItem } from "@/components/Report";
+import DemandVisual from "@/components/DemandVisual";
 import { Missing, Opens, Points, useDetail } from "@/components/Detail";
 import Shell from "@/components/Shell";
 import Sparkline from "@/components/Sparkline";
@@ -249,6 +250,9 @@ function DemandPage() {
       {(!months.data || !hist.data || !demandView.data) ? <Loading what={tr("demand and search data", "수요·검색 데이터")} /> : (
         <>
           <SectionNav items={NAV()} />
+
+          <DemandVisual anchor={A} focus={(b) => tiers.inSet(b)} avg={market?.growth ?? null} places={places10} keywords={keywords.length} search={sov}
+            brands={brands.filter((b) => tiers.inSet(b.brand) || isA(b.brand)).map((b) => ({ brand: b.brand, last3: b.last3, growth: b.growth, origin: origin.get(b.brand) ?? "unknown" }))} />
 
           <section id="summary" className="mt-6 scroll-mt-32">
             {verdict && <Verdict eyebrow={tr(<>Verdict for {A}</>, <>{A} 종합 판단</>)} points={(tr([

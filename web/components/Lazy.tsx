@@ -19,3 +19,8 @@ export const LinesChart = dynamic(() => import("./charts/LinesChart"), {
   ssr: false,
   loading: () => <div className="skeleton h-[260px] w-full rounded-xl" />,
 });
+
+export const BubbleChart = dynamic(() => import("./charts/BubbleChart"), {
+  ssr: false,
+  loading: () => <div className="skeleton h-[320px] w-full rounded-xl" />,
+});
