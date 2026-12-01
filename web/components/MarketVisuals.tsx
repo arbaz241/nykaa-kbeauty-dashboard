@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ORIGIN_COLOR, ORIGIN_LABEL } from "@/lib/brands";
 import { pct } from "@/lib/format";
 import { tr } from "@/lib/i18n";
+import { CountUp } from "./Motion";
 
 /** Graphics for the Market share page (v5, owner 30 Nov 2026: "more depth and graphics"). Plain SVG and flex, no
  *  chart library: a ring for a split, a 100% strip for concentration, both drawn in the owner's origin colours. */
@@ -38,7 +39,7 @@ export function Ring({ parts, size = 168, stroke = 22, center, centerLabel }: { 
 }
 
 /** Legend for a ring: each part with its colour, name and share, biggest first. */
-export function RingLegend({ parts }: { parts: Part[] }) {
+export function RingLegend({ parts, fmt }: { parts: Part[]; fmt?: (v: number, tot: number) => string }) {
   const tot = parts.reduce((a, p) => a + p.value, 0) || 1;
   return (
     <ul className="space-y-2 text-[13.5px]">
@@ -46,7 +47,7 @@ export function RingLegend({ parts }: { parts: Part[] }) {
         <li key={p.key} className="flex items-center gap-2.5">
           <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: p.color }} />
           <span className="min-w-0 flex-1 text-ink-2">{p.label}{p.note ? <span className="ml-1 text-[12px] text-muted">{p.note}</span> : null}</span>
-          <b className="tabular font-semibold">{pct(p.value / tot, 1)}</b>
+          <b className="tabular font-semibold">{fmt ? fmt(p.value, tot) : pct(p.value / tot, 1)}</b>
         </li>
       ))}
     </ul>
@@ -112,7 +113,7 @@ export function HeroFigure({ label, value, sub }: { label: string; value: string
   return (
     <div className="min-w-0">
       <div className="text-[12.5px] text-muted">{label}</div>
-      <div className="display mt-1 text-[26px] leading-none tracking-[-0.035em] tabular">{value}</div>
+      <div className="display mt-1 text-[26px] leading-none tracking-[-0.035em] tabular"><CountUp text={value} /></div>
       {sub && <div className="mt-1.5 text-[12.5px] leading-snug text-ink-2">{sub}</div>}
     </div>
   );
