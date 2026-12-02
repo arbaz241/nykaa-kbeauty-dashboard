@@ -110,26 +110,25 @@ def _list(v):
 
 
 def parse_inventory(payload: dict) -> list[dict]:
+    from .banners import inventories    # both payload shapes (V2 since 26 Nov 2026 was missed before 2 Dec)
     out = []
-    for block in _list(_obj(payload).get("result")):
-        block = _obj(block)
-        for inv in _list(block.get("inventories")):
-            inv = _obj(inv)
-            section = inv.get("inventory_page_section") or inv.get("inventory_name") or ""
-            pos = 0
-            for w in _list(_obj(inv.get("widget_data")).get("children")):
-                w = _obj(w)
-                url = w.get("web_action_url") or w.get("actionlink")
-                if not url:
-                    params = _obj(w.get("parameters"))
-                    url = params.get("web_action_url") or params.get("actionlink")
-                    w = {**params, **w}
-                if not url:
-                    continue
-                pos += 1
-                kind, target, label = classify_link(url, w.get("app_link_type"), w.get("app_link_data"))
-                out.append({"section": section[:80], "position": pos, "kind": kind, "target": target[:120], "label": label[:120],
-                            "url": _clean_url(url)[:300], "is_ad": bool(w.get("ad_id"))})
+    for inv in inventories(payload):
+        section = inv.get("inventory_page_section") or inv.get("inventory_name") or ""
+        pos = 0
+        for w in _list(_obj(inv.get("widget_data")).get("children")):
+            w = _obj(w)
+            url = w.get("web_action_url") or w.get("actionlink")
+            if not url:
+                params = _obj(w.get("parameters"))
+                url = params.get("web_action_url") or params.get("actionlink")
+                w = {**params, **w}
+            if not url:
+                continue
+            pos += 1
+            kind, target, label = classify_link(url, w.get("app_link_type"), w.get("app_link_data"))
+            out.append({"section": section[:80], "position": pos, "kind": kind, "target": target[:120], "label": label[:120],
+                        "url": _clean_url(url)[:300],
+                        "is_ad": bool(w.get("ad_id")) or _obj(w.get("tracking_metadata")).get("funding_type") == "paid_brand_funded"})
     return out
 
 
@@ -275,6 +274,13 @@ async def run_market_signals(client, scrape_date: str, shelf_rows: list[dict] | 
                 raise
             except Exception as e:  # noqa: BLE001
                 log.error("homepage read failed (non-fatal): %s", e); stats["homepage"] = {"error": str(e)[:200]}
+            try:                                   # banner capture with pictures (owner OK 2 Dec 2026)
+                from .banners import run_banners
+                stats["banners"] = await run_banners(client, scrape_date, page)
+            except BlockedError:
+                raise
+            except Exception as e:  # noqa: BLE001
+                log.error("banner capture failed (non-fatal): %s", e); stats["banners"] = {"error": str(e)[:200]}
             if offers:
                 targets = offer_targets(client, scrape_date, shelf_rows)
                 rows, st, read = await read_offers(page, targets)
